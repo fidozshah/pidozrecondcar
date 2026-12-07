@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RodaPilih Recond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday showroom run by one sales advisor, plain-spoken Malay
+   IDEA a recond yard price board: asphalt bands, white figures, one red tag
+   PICTURE a drawn MPV on the showroom floor; every model and unit card has its own drawn car in its colour
+   COLOUR asphalt #1d1f23 bands, white ground, tag red #d7261e, WhatsApp green for chat buttons
+   TYPE Archivo 800 display + Inter text
+   LAYOUT follows the reference flow: promo, categories, guides, warranty, catalogue tabs, journey, videos, why us, showrooms, FAQ, articles, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141518,#eceef0);--mut:light-dark(#5d6068,#a3a7b0);--line:light-dark(#e3e4e7,#2b2d33);--soft:light-dark(#f3f3f5,#1a1b1f);--red:#d7261e;--redd:#b51d16;--asp:#1d1f23;--wa:#12a150;--in:#6b5bd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.soft{background:var(--soft)}
+.dark{background:var(--asp);color:#fff}
+.dark .mut{color:#c9ccd2}
+.nw{white-space:nowrap}
+.mut{color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.lead{font-size:17px;max-width:62ch;margin-top:12px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-h p{margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:var(--redd)}
+.b-wa{background:var(--wa);color:#fff}.b-wa:hover{filter:brightness(.92)}
+.b-line{background:transparent;color:inherit;border:1.5px solid currentColor}
+.b-line:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.b-white{background:#fff;color:#141518}
+.wa-ic{width:18px;height:18px;fill:currentColor;flex:none}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--asp);color:#fff;padding:8px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:800 21px Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo b{background:var(--red);padding:2px 8px;border-radius:4px}
+.nav{display:flex;gap:2px;align-items:center}
+.nav a,.nav button{text-decoration:none;padding:10px 11px;border-radius:6px;font:500 15px Inter,sans-serif;background:none;border:0;color:inherit;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav button:hover,.nav .on{background:#ffffff1c}
+.ddw{position:relative}
+.dd{position:absolute;top:100%;left:0;background:#fff;color:#141518;border-radius:10px;padding:8px;min-width:240px;box-shadow:0 10px 30px #0005;display:grid}
+.dd[hidden]{display:none}
+.dd a{padding:10px 12px;border-radius:6px}
+.dd a:hover{background:#f0f0f2}
+.burger{display:none;background:none;border:1.5px solid #ffffff55;color:#fff;border-radius:8px;min-height:44px;padding:0 14px;font:600 15px Inter,sans-serif;cursor:pointer}
+@media(max-width:1080px){.burger{display:inline-flex;align-items:center}.nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:8px 0}.nav.open{display:flex}.dd{position:static;box-shadow:none;background:#ffffff12;color:#fff}.dd a:hover{background:#ffffff1c}.top .hide-s{display:none}}
+/* hero */
+.hero{background:var(--asp);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:end}
+.hero .txt{padding-bottom:clamp(28px,4vw,56px)}
+.hero p{color:#c9ccd2}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stage{position:relative;height:clamp(200px,26vw,330px)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+/* promo */
+.promo{background:var(--red);color:#fff}
+.promo .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center}
+.cd{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cd div{background:#00000038;border-radius:8px;padding:8px 12px;text-align:center;min-width:72px}
+.cd b{display:block;font:800 28px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--red)}
+.pic{background:var(--soft);position:relative;aspect-ratio:16/8;display:block}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bd>b{font:700 19px Archivo,sans-serif}
+.go{font-weight:600;color:var(--red);margin-top:auto;padding-top:6px}
+.cnt{display:flex;gap:8px;flex-wrap:wrap}
+.cnt span{font-size:13px;font-weight:600;padding:3px 8px;border-radius:5px;background:color-mix(in srgb,var(--wa) 16%,transparent)}
+.cnt span.i{background:color-mix(in srgb,var(--in) 18%,transparent)}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-top:4px}
+.price b{font:800 22px Archivo,sans-serif;white-space:nowrap}
+.price span{font-size:14px;color:var(--mut);white-space:nowrap}
+.was{text-decoration:line-through}
+.tags{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:5px;background:var(--wa);color:#fff}
+.tag.in{background:var(--in)}.tag.bk{background:#b86e00}.tag.w{background:var(--asp)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.cat .pic{aspect-ratio:16/7}
+.cat p{font-size:14px;color:var(--mut)}
+/* articles */
+.arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.art{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--bg)}
+.art:hover{border-color:var(--red)}
+.art .k{align-self:start;font-size:13px;font-weight:600;padding:3px 9px;border-radius:5px;background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.art h3{font-size:20px}
+.art .d{font-size:13px;color:var(--mut);margin-top:auto}
+.post{max-width:720px;margin:0 auto}
+.post p{font-size:17px;line-height:1.65;margin:0 0 16px}
+.post h2{font-size:24px;margin:28px 0 10px}
+/* warranty */
+.wty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.ticks{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 5px var(--red),inset 0 0 0 7px #fff}
+.cover{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.cover div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-weight:600}
+.cover small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+/* tabs */
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.tab{flex:none;min-height:44px;padding:8px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:600 15px Inter,sans-serif;cursor:pointer}
+.tab.on{color:var(--ink);border-color:var(--red)}
+/* journey and why */
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;padding:0;margin:0;list-style:none}
+.journey li{background:var(--bg);border-radius:12px;padding:22px;border:1px solid var(--line)}
+.journey .n{font:800 44px Archivo,sans-serif;color:var(--red);line-height:1}
+.journey h3{margin:10px 0 6px}
+.journey p{color:var(--mut)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
+.why h3{margin:12px 0 6px}
+.why p{color:var(--mut);font-size:15px}
+.ico{width:44px;height:44px;border-radius:10px;background:color-mix(in srgb,var(--red) 14%,transparent);display:grid;place-items:center}
+.ico svg{width:24px;height:24px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* carousel */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.rail>*{scroll-snap-align:start;flex:0 0 min(78%,280px)}
+.rnav{display:flex;gap:8px}
+.rnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:18px;cursor:pointer}
+.step{border-top:4px solid #ffffff33;padding-top:14px}
+.step.on,.step:hover{border-color:var(--red)}
+.step .n{font-size:13px;color:#c9ccd2}
+.step b{display:block;font:700 19px Archivo,sans-serif;margin:4px 0}
+.step p{color:#c9ccd2;font-size:15px}
+.prog{height:4px;background:#ffffff22;border-radius:2px;margin-top:16px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);width:16%;transition:width .3s}
+.vid{border-radius:14px;aspect-ratio:9/14;background:var(--asp);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;position:relative;overflow:hidden;border:1px dashed #ffffff40}
+.vid svg{position:absolute;inset:0;width:100%;height:100%}
+.vid div{position:relative}
+/* showroom */
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.shop{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.shop svg{display:block;width:100%;height:130px}
+.shop div{padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+/* faq */
+details.q{border-bottom:1px solid var(--line)}
+details.q summary{cursor:pointer;font-weight:600;font-size:17px;padding:16px 0;min-height:44px}
+details.q p{margin:0 0 16px;color:var(--mut)}
+/* category and model */
+.crumb{font-size:14px;margin-bottom:14px;color:var(--mut)}
+.crumb a{color:inherit}
+.dark .crumb{color:#c9ccd2}
+.srch{max-width:420px;margin-top:18px}
+input,select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+.mhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.mhero .pic{background:none}
+.badge{display:inline-block;background:var(--red);color:#fff;font:800 15px Archivo,sans-serif;padding:4px 10px;border-radius:6px;margin-bottom:12px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.jump a{min-height:40px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;border:1.5px solid #ffffff55;text-decoration:none;font-size:14px;font-weight:500}
+.jump a:hover{border-color:#fff}
+.grp{margin-top:36px}
+.grp>h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.grp>h2 span{font:600 16px Inter,sans-serif;color:var(--mut)}
+.grp>p{margin:6px 0 0}
+.yr{border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:0 14px}
+.yr summary{font:700 18px Archivo,sans-serif;cursor:pointer;padding:14px 0;min-height:44px}
+.yr .grid{padding-bottom:14px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px;margin:4px 0}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.spec{font-size:14px;color:var(--mut)}
+.bkn{font-size:13px;font-weight:600;color:#b86e00}
+.uacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 14px}
+.uacts .btn{min-height:40px;padding:8px;font-size:14px}
+.uacts .full{grid-column:1/-1}
+.empty{padding:36px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.pl{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:28px;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:14px}
+/* calculator */
+.calcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.cbox{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res{background:var(--asp);color:#fff;border-radius:12px;padding:18px}
+.res small{color:#c9ccd2;font-size:14px}
+.res .big{font:800 clamp(30px,5vw,46px) Archivo,sans-serif;line-height:1.05;white-space:nowrap}
+.res table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.res td{padding:5px 0;border-top:1px solid #ffffff22}
+.res td:last-child{text-align:right;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.about svg{width:100%;height:auto;border-radius:16px}
+/* cta, footer */
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.foot{background:var(--asp);color:#c9ccd2}
+.foot h3{color:#fff;margin-bottom:10px;font-size:17px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:28px}
+.foot a{color:#fff;text-decoration:none;display:block;padding:5px 0}
+.foot a:hover{text-decoration:underline}
+.soc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.soc a{border:1px solid #ffffff40;border-radius:8px;padding:8px 12px;font-size:14px}
+.view[hidden]{display:none}
+.float{position:fixed;right:16px;bottom:16px;z-index:25;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 4px 14px #0004}
+.float svg{width:28px;height:28px;fill:#fff}
+@media(max-width:860px){.hero .wrap,.wty,.mhero .wrap,.calcs,.about,.promo .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.drive{animation:drive 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes drive{from{transform:translateX(-6%);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb4c8"/><stop offset="1" stop-color="#24303c"/></linearGradient>
+<radialGradient id="flr" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#3a3d44"/><stop offset="1" stop-color="#1d1f23"/></radialGradient>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#utama"><b>RP</b> RodaPilih Recond</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav">
+    <a href="#utama" data-v="utama">Utama</a>
+    <div class="ddw"><button type="button" id="ddb" aria-expanded="false" data-v="stok">Stok kereta ▾</button><div class="dd" id="dd" hidden></div></div>
+    <a href="#panduan" data-v="panduan">Panduan kereta</a>
+    <a href="#tentang" data-v="tentang">Tentang kami</a>
+    <a href="#waranti" data-v="waranti">Servis &amp; waranti</a>
+    <a href="#testimoni" data-v="testimoni">Testimoni</a>
+    <a href="#hubungi" data-v="hubungi">Hubungi</a>
+    <a href="#kalkulator" data-v="kalkulator">Kalkulator loan &amp; OTR</a>
+  </nav>
+  <a class="btn b-wa hide-s" data-wa="Salam, saya nak tanya pasal stok kereta recond."><svg class="wa-ic"><use href="#wa"/></svg>WhatsApp</a>
+</div></header>
+
+<main>
+<section class="view" id="v-utama">
+  <div class="band hero"><div class="wrap">
+    <div class="txt">
+      <h1>Kereta recond Jepun, stok dikemas kini setiap hari</h1>
+      <p class="lead">Semak unit ready dan dalam perjalanan ikut model, lengkap dengan gred auction, mileage, harga body dan gambar setiap unit.</p><p class="lead" id="hero-n" style="color:#fff;font-weight:600">Memuatkan stok…</p>
+      <div class="acts"><a class="btn b-red" href="#katalog">Lihat stok kereta</a><a class="btn b-line" href="#kalkulator">Kira loan &amp; OTR</a></div>
+    </div>
+    <div class="stage drive"><svg id="hero-car" viewBox="0 0 700 300" preserveAspectRatio="xMidYMax meet" aria-label="Lukisan MPV putih di bilik pameran"></svg></div>
+  </div></div>
+
+  <div class="band promo"><div class="wrap">
+    <div><h2>Servis percuma 2 tahun</h2><p class="lead">Untuk setiap tempahan dari 1 hingga 31 Disember 2026. Tertakluk terma dan syarat.</p><div class="cd" id="cd" aria-label="Masa berbaki promosi"></div></div>
+    <a class="btn b-white" data-wa="Salam, saya nak tahu pasal promosi servis percuma 2 tahun."><svg class="wa-ic"><use href="#wa"/></svg>Tanya promosi</a>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Cari kereta recond pilihan anda</h2><p class="mut">Pilih kategori untuk lihat semua model dan stok terkini.</p></div></div>
+    <div class="cats" id="cats"></div>
+  </div></div>
+
+  <div class="band soft"><div class="wrap">
+    <div class="sec-h"><div><h2>Info penting sebelum beli</h2><p class="mut">Panduan ringkas supaya anda faham apa yang anda bayar.</p></div><a class="btn b-line" href="#panduan">Semua panduan</a></div>
+    <div class="arts" id="info"></div>
+  </div></div>
+
+  <div class="band" id="waranti"><div class="wrap wty">
+    <div>
+      <h2>Waranti recond sehingga 5 tahun</h2>
+      <ul class="ticks"><li>Mileage tanpa had sepanjang tempoh waranti</li><li>Tuntutan tanpa had, ikut had setiap tuntutan</li><li>Boleh servis di mana-mana bengkel berdaftar</li><li>Kelulusan tuntutan dalam 3 hari bekerja</li></ul>
+      <a class="btn b-wa" data-wa="Salam, saya nak semak sijil waranti kereta saya."><svg class="wa-ic"><use href="#wa"/></svg>Semak sijil waranti</a>
+    </div>
+    <div><h3 style="margin-bottom:12px">Komponen dilindungi</h3><div class="cover">
+      <div>Enjin<small>Blok, kepala silinder, turbo</small></div><div>Gearbox<small>Auto, CVT, hybrid</small></div><div>Sistem hybrid<small>Inverter, motor</small></div><div>Penyejukan<small>Radiator, pam air</small></div><div>Elektrik<small>Alternator, starter</small></div><div>Stereng &amp; brek<small>Rack, ABS</small></div>
+    </div></div>
+  </div></div>
+
+  <div class="band soft" id="katalog"><div class="wrap">
+    <div class="sec-h"><div><h2>Cari MPV &amp; SUV pilihan anda</h2><p class="mut">Harga body, tidak termasuk insurans, cukai jalan dan caj proses.</p></div></div>
+    <div class="tabs" id="ctabs" role="tablist"></div>
+    <div class="grid" id="models"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2 style="margin-bottom:24px">Beli kereta dengan kami, 3 langkah</h2>
+    <ol class="journey">
+      <li><span class="n">1</span><h3>Pilih unit</h3><p>Tengok stok ikut model, bandingkan gred, mileage dan warna. Simpan nombor stok.</p></li>
+      <li><span class="n">2</span><h3>Rancang bajet</h3><p>Kira ansuran dan harga OTR. Ada kereta lama? Kami ambil sebagai trade-in.</p></li>
+      <li><span class="n">3</span><h3>Faham waranti</h3><p>Kami terangkan apa yang dilindungi sebelum anda booking, bukan selepas.</p></li>
+    </ol>
+  </div></div>
+
+  <div class="band dark" id="testimoni"><div class="wrap">
+    <div class="sec-h"><div><h2>Pelanggan &amp; video penghantaran</h2><p class="mut">Video TikTok dan YouTube pelanggan sebenar akan dipapar di sini.</p></div><div class="rnav"><button type="button" data-r="vids" data-d="-1" aria-label="Sebelum">‹</button><button type="button" data-r="vids" data-d="1" aria-label="Seterusnya">›</button></div></div>
+    <div class="rail" id="vids"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2 style="margin-bottom:26px">Kenapa pilih kami</h2>
+    <div class="why">
+      <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Kualiti unit</h3><p>Gred auction 4 ke atas. Laporan auction boleh diminta untuk setiap unit.</p></div>
+      <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>Harga telus</h3><p>Harga body dipapar untuk setiap unit. Pecahan OTR diberi bertulis.</p></div>
+      <div><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>Booking mudah</h3><p>Deposit booking dipulangkan penuh jika loan tidak lulus.</p></div>
+      <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 6l4 4-8 8H6v-4z"/></svg></div><h3>Servis selepas jualan</h3><p>Kami bantu urus tuntutan waranti dan servis pertama.</p></div>
+      <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg></div><h3>Senang dihubungi</h3><p>Satu nombor WhatsApp dari tanya stok sampai kereta di rumah.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band soft" id="hubungi"><div class="wrap">
+    <div class="sec-h"><div><h2>Showroom kami</h2><p class="mut">Unit disimpan di beberapa lokasi. Tanya dulu sebelum datang.</p></div><a class="btn b-wa" data-wa="Salam, unit yang saya minat ada di showroom mana?"><svg class="wa-ic"><use href="#wa"/></svg>Tanya lokasi unit</a></div>
+    <div class="shops" id="shops"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap" style="max-width:820px">
+    <h2 style="margin-bottom:12px">Soalan lazim</h2>
+    <details class="q" open><summary>Macam mana nak semak stok terkini?</summary><p>Tekan model di katalog untuk lihat unit ready dan dalam perjalanan. Stok disemak setiap hari, tetapi WhatsApp nombor stok untuk pengesahan akhir.</p></details>
+    <details class="q"><summary>Boleh trade-in dan buat loan?</summary><p>Boleh. Hantar model, tahun, mileage dan gambar kereta lama melalui WhatsApp. Nilai trade-in boleh dijadikan deposit, dan kami uruskan loan sehingga 9 tahun.</p></details>
+    <details class="q"><summary>Waranti cover apa?</summary><p>Enjin, gearbox, sistem hybrid dan komponen utama lain. Terma penuh diberi bersama sijil waranti semasa tempahan.</p></details>
+  </div></div>
+
+  <div class="band soft"><div class="wrap">
+    <div class="sec-h"><h2>Artikel terkini</h2><a class="btn b-line" href="#panduan">Semua artikel</a></div>
+    <div class="arts" id="blog"></div>
+  </div></div>
+</section>
+
+<section class="view" id="v-kategori" hidden></section>
+<section class="view" id="v-model" hidden></section>
+
+<section class="view band" id="v-panduan" hidden><div class="wrap">
+  <div class="crumb"><a href="#utama">Utama</a> / Panduan kereta</div>
+  <h1>Panduan kereta recond</h1>
+  <p class="lead mut" style="margin-bottom:28px">Perkara asas tentang gred auction, harga OTR, loan dan waranti.</p>
+  <div class="arts" id="allposts"></div>
+</div></section>
+<section class="view band" id="v-artikel" hidden><div class="wrap" id="post"></div></section>
+
+<section class="view band" id="v-tentang" hidden><div class="wrap about">
+  <svg viewBox="0 0 400 420" aria-hidden="true"><rect width="400" height="420" fill="#1d1f23"/><rect y="300" width="400" height="120" fill="url(#flr)"/><circle cx="200" cy="150" r="62" fill="#c99a76"/><path d="M138,140 Q140,80 200,80 Q262,80 262,140 Q250,108 200,106 Q150,108 138,140Z" fill="#2a1f1a"/><path d="M90,420 L100,300 Q110,240 200,232 Q290,240 300,300 L310,420Z" fill="#d7261e"/><path d="M90,420 L100,300 Q110,240 200,232 Q290,240 300,300 L310,420Z" fill="url(#sh)"/><path d="M180,236 L200,270 L220,236Z" fill="#fff"/></svg>
+  <div>
+    <div class="crumb"><a href="#utama">Utama</a> / Tentang kami</div>
+    <h1>Kenali Hafiz, penasihat jualan anda</h1>
+    <p class="lead">Saya bantu pembeli di seluruh Malaysia cari kereta recond yang sesuai dengan bajet dan keluarga. Setiap unit saya semak gred auction dan sejarahnya sebelum masuk senarai.</p>
+    <p class="lead">Dari soalan pertama di WhatsApp sampai kunci di tangan, anda berurusan dengan orang yang sama.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn b-wa" data-wa="Salam Hafiz, saya nak tanya pasal kereta."><svg class="wa-ic"><use href="#wa"/></svg>WhatsApp Hafiz</a><a class="btn b-line" href="#katalog">Lihat stok</a></div>
+    <p class="note" style="margin-top:16px">Nama, gambar dan cerita di page ini ialah contoh.</p>
+  </div>
+</div></section>
+
+<section class="view band" id="v-kalkulator" hidden><div class="wrap">
+  <div class="crumb"><a href="#utama">Utama</a> / Kalkulator loan &amp; OTR</div>
+  <h1>Kalkulator loan &amp; harga OTR</h1>
+  <p class="lead mut" style="margin-bottom:26px">Kira harga atas jalan dulu, kemudian ansuran bulanan. Semua dikira serta-merta.</p>
+  <div class="calcs">
+    <div class="cbox" id="otr">
+      <h2 style="font-size:24px">Kira harga OTR</h2>
+      <div><label for="o-p">Harga kereta (RM)</label><input id="o-p" type="number" inputmode="decimal" value="168000"></div>
+      <div class="two"><div><label for="o-i">Insurans selepas NCD (RM)</label><input id="o-i" type="number" inputmode="decimal" value="3850"></div><div><label for="o-r">Cukai jalan (RM)</label><input id="o-r" type="number" inputmode="decimal" value="380"></div></div>
+      <div><label for="o-o">Pendaftaran, proses &amp; lain-lain (RM)</label><input id="o-o" type="number" inputmode="decimal" value="1200"></div>
+      <div class="res" aria-live="polite"><small>Anggaran harga OTR</small><div class="big" id="o-out"></div></div>
+      <button class="btn b-line" type="button" id="o-use">Guna harga OTR ini untuk loan</button>
+      <p class="note">Masukkan RM0 untuk kos yang sudah termasuk dalam harga. Angka asal ialah contoh.</p>
+    </div>
+    <div class="cbox" id="loan">
+      <h2 style="font-size:24px">Kira ansuran bulanan</h2>
+      <div class="two"><div><label for="l-p">Harga kereta atau OTR (RM)</label><input id="l-p" type="number" inputmode="decimal" value="168000"></div><div><label for="l-d">Deposit (RM)</label><input id="l-d" type="number" inputmode="decimal" value="16800"></div></div>
+      <div><label>Kaedah faedah</label><div class="seg" id="l-m"><button type="button" class="on" data-m="flat">Kadar rata (flat)</button><button type="button" data-m="eir">Baki berkurangan (EIR)</button></div></div>
+      <div class="two"><div><label for="l-r">Kadar faedah (% setahun)</label><input id="l-r" type="number" step="0.01" inputmode="decimal" value="3.0"></div><div><label for="l-t">Tempoh pinjaman</label><select id="l-t"></select></div></div>
+      <div class="res" aria-live="polite"><small>Anggaran ansuran bulanan</small><div class="big" id="l-out"></div><table id="l-tab"></table></div>
+      <a class="btn b-wa" id="l-wa"><svg class="wa-ic"><use href="#wa"/></svg>Minta sebut harga sebenar</a>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">Anggaran sahaja. Kadar sebenar ditentukan oleh bank. Sewa beli kereta di Malaysia biasanya guna kadar rata; pilih EIR jika bank beri kadar baki berkurangan.</p>
+</div></section>
+</main>
+
+<section class="band cta dark" style="border-top:4px solid var(--red)"><div class="wrap">
+  <div><h2>Dah jumpa model yang berkenan?</h2><p class="mut" style="margin-top:8px">Hantar nombor stok, kami balas harga OTR, status unit dan lokasi.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-line" href="#katalog">Lihat stok</a><a class="btn b-wa" data-wa="Salam, saya nak tanya pasal stok kereta recond."><svg class="wa-ic"><use href="#wa"/></svg>WhatsApp kami</a></div>
+</div></section>
+
+<footer class="band foot" style="border-top:1px solid #ffffff1a"><div class="wrap">
+  <div class="fcols">
+    <div><a class="logo" href="#utama"><b>RP</b> RodaPilih Recond</a><p style="margin-top:10px">Penasihat jualan kereta recond Jepun. Bantu anda pilih, kira dan urus loan dari awal sampai kereta di rumah.</p>
+      <div class="soc"><a href="https://www.tiktok.com/">TikTok</a><a href="https://www.facebook.com/">Facebook</a><a href="https://www.instagram.com/">Instagram</a><a href="https://www.youtube.com/">YouTube</a></div></div>
+    <div><h3>Cari kereta</h3><div id="fcats"></div></div>
+    <div><h3>Panduan &amp; bantuan</h3><a href="#panduan">Panduan kereta</a><a href="#tentang">Tentang kami</a><a href="#waranti">Butiran waranti</a><a href="#kalkulator">Kalkulator loan &amp; OTR</a></div>
+    <div><h3>Hubungi kami</h3><p>Tel / WhatsApp <span class="nw">012-345 6789</span><br>Isnin hingga Sabtu, 10 pagi hingga 7 malam</p><a data-wa="Salam, saya nak tanya pasal stok kereta recond." style="color:#8fe0b0">WhatsApp sekarang →</a></div>
+  </div>
+  <p class="note" style="color:#a3a7b0;margin-top:30px">Harga, stok dan promosi boleh berubah. Sila sahkan dengan kami sebelum membuat sebarang bayaran. Stok dan harga ikut senarai harga 7 Dis 2026. Nama bisnes, penasihat, alamat, nombor telefon, promosi dan terma waranti di laman ini masih contoh. © 2026 RodaPilih Recond</p>
+</div></footer>
+
+<a class="float" data-wa="Salam, saya nak tanya pasal stok kereta recond." aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+{
+// Tetapan: isi PHOTO_API dengan URL web app Google Apps Script (gambar.gs) selepas website naik ke domain sendiri.
+const PHOTO_API='';
+const WA='60123456789';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const RM=(n,d=0)=>'RM'+Number(n).toLocaleString('en-MY',{minimumFractionDigits:d,maximumFractionDigits:d});
+const KM=n=>n.toLocaleString('en-MY')+' km';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TODAY=new Date();
+const fdate=d=>d.toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'});
+
+const CATS=[
+ {k:'mini-mpv',n:'Mini MPV',s:'MPV',hex:'#c9ccd2',d:'Voxy, Noah, Stepwgn, Odyssey dan kei car seperti N-Box.'},
+ {k:'mpv-premium',n:'MPV Premium',s:'MPV',hex:'#e9ebee',d:'Alphard, Vellfire dan Lexus LM. Kerusi pilot, kabin mewah.'},
+ {k:'suv',n:'SUV',s:'SUV',hex:'#7a7f87',d:'Harrier, Lexus RX, Crown, Macan, GLC dan banyak lagi.'},
+ {k:'mercedes-benz',n:'Mercedes-Benz',s:'Sedan',hex:'#8d9196',d:'A-Class, C-Class, E-Class, CLA, GLA, GLC dan model AMG.'},
+ {k:'sport',n:'Sports & Performance',s:'Sport',hex:'#d7261e',d:'Civic Type R, GR Yaris, GR Corolla, BMW M, Porsche 911.'},
+ {k:'4x4',n:'4x4 & Off-Road',s:'SUV',hex:'#4b5a3c',d:'Land Cruiser, Lexus GX, Defender, Wrangler, Jimny.'},
+ {k:'mini',n:'MINI Collection',s:'Sedan',hex:'#1f4fb5',d:'Cooper S, John Cooper Works dan Countryman.'},
+ {k:'sedan',n:'Sedan & Hatchback',s:'Sedan',hex:'#b9bdc3',d:'Lexus IS, Civic, BMW 1 Series, Golf R, Levorg.'}
+];
+let CARS=[];let COV={};
+const fid=c=>{const m=/folders\/([\w-]+)/.exec(c.l||'');return m?m[1]:''};
+const img=(id,alt)=>id&&/^[\w-]+$/.test(id)?`<img src="https://drive.google.com/thumbnail?id=${id}&sz=w800" loading="lazy" alt="${esc(alt)}" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+const photo=c=>img(COV[fid(c)],title(c));const PL_DATE='7 Dis 2026';
+const POSTS=[
+ {k:'gred-auction',t:'Cara baca gred auction kereta recond',c:'Panduan',d:'2 Dis 2026',b:['Setiap kereta recond dari Jepun dijual melalui rumah lelong, dan pemeriksa memberi gred keseluruhan serta gred dalaman.','Gred keseluruhan biasanya dari 1 hingga 6, dengan S untuk kereta hampir baru. Gred 4 bermaksud keadaan baik dengan kesan pakai kecil, 4.5 sangat baik, dan 5 hampir tiada cacat.','Huruf selepas nombor ialah gred dalaman: A sangat bersih, B bersih dengan kesan kecil, C ada kesan pakai yang jelas.','Minta salinan laporan auction dan semak peta badan kereta. Kod seperti A1 (calar kecil) atau U1 (kemik kecil) menunjukkan lokasi dan saiz kesan.']},
+ {k:'harga-otr',t:'Beza harga body dan harga OTR',c:'Harga',d:'28 Nov 2026',b:['Harga body ialah harga kereta sahaja. Harga atas jalan (OTR) ialah jumlah yang anda bayar sampai kereta boleh dipandu di jalan raya.','OTR biasanya termasuk insurans tahun pertama selepas NCD, cukai jalan, pendaftaran JPJ dan caj pemprosesan.','Minta pecahan OTR secara bertulis supaya anda tahu setiap ringgit pergi ke mana. Guna kalkulator OTR kami untuk anggaran awal.']},
+ {k:'loan-7-9',t:'Loan 7 tahun atau 9 tahun, mana lebih jimat?',c:'Loan',d:'20 Nov 2026',b:['Loan 9 tahun memberi ansuran bulanan lebih rendah, tetapi jumlah faedah lebih tinggi kerana dikira atas tempoh lebih panjang.','Contoh: pinjaman RM150,000 pada kadar rata 3%. Tempoh 7 tahun memberi ansuran sekitar RM2,161 sebulan dengan faedah RM31,500. Tempoh 9 tahun memberi sekitar RM1,764 sebulan tetapi faedah RM40,500.','Pilih tempoh yang membuatkan ansuran selesa dalam bajet bulanan anda, dan bayar lebih bila mampu jika bank membenarkan.']},
+ {k:'waranti-recond',t:'Apa yang waranti recond lindungi',c:'Waranti',d:'14 Nov 2026',b:['Kebanyakan waranti recond melindungi komponen mekanikal utama seperti enjin, gearbox dan sistem hybrid.','Barang haus seperti pad brek, tayar dan bateri 12V biasanya tidak dilindungi. Baca had setiap tuntutan dan syarat servis berkala.','Simpan resit servis. Tuntutan boleh ditolak jika servis tidak dibuat ikut jadual.']},
+ {k:'semak-sebelum-ambil',t:'Senarai semak sebelum ambil kereta',c:'Panduan',d:'6 Nov 2026',b:['Semak nombor casis pada kereta sama dengan dokumen dan laporan auction.','Uji semua tingkap, pintu kuasa, penghawa dingin, kamera dan sistem audio.','Pastikan geran, polisi insurans, sijil waranti dan resit dalam tangan sebelum memandu pulang.']},
+ {k:'trade-in',t:'Cara dapat harga trade-in yang adil',c:'Trade-in',d:'30 Okt 2026',b:['Sediakan gambar jelas dari depan, belakang, sisi, dalam dan meter. Nyatakan mileage dan baki loan yang tepat.','Rekod servis lengkap dan kereta yang bersih biasanya dapat nilai lebih baik.','Nilai trade-in boleh digunakan sebagai deposit kereta baru, jadi jumlah pinjaman anda lebih kecil.']}
+];
+const SHOPS=[['Showroom Bangi','Lot 12, Jalan Contoh 3, Bandar Baru Bangi, Selangor','#d7261e'],['Showroom Shah Alam','No. 8, Jalan Contoh 7, Seksyen 15, Shah Alam','#2f5e8e'],['Showroom Seremban','Lot 5, Jalan Contoh 2, Seremban 2, Negeri Sembilan','#4b5a3c']];
+const PREP=[['PDI & servis','Semakan penuh, tukar minyak dan penapis.'],['PUSPAKOM','Pemeriksaan wajib kereta import.'],['JPJ','Pendaftaran dan nombor plat.'],['Touch-up','Calar kecil dibaiki dan dikilatkan.'],['Tinted & polish','Cermin gelap dan polish badan.'],['Penghantaran','Ambil di showroom atau dihantar ke rumah.']];
+
+const BODY={
+ MPV:['M22,100 L24,66 Q30,38 74,32 L252,28 Q276,28 286,50 L300,72 Q306,80 304,100 Z','M80,40 L246,36 Q262,37 270,52 L277,68 L74,70 Z',[82,246]],
+ SUV:['M18,102 L20,74 Q26,60 62,56 L98,38 Q106,33 130,33 L226,33 Q246,34 262,54 L296,64 Q305,69 304,102 Z','M106,42 L223,41 Q238,42 252,60 L100,62 Z',[80,246]],
+ Sedan:['M14,104 L16,84 Q22,72 62,68 L108,46 Q118,40 142,40 L206,40 Q226,41 246,64 L290,72 Q304,76 304,104 Z','M116,50 L204,48 Q219,49 233,66 L106,67 Z',[78,248]],
+ Sport:['M10,104 L12,90 Q20,80 70,76 L122,54 Q134,48 160,48 L200,50 Q226,54 256,74 L296,80 Q306,84 306,104 Z','M130,58 L198,56 Q216,58 236,74 L120,76 Z',[78,250]]
+};
+const wheel=(x,y)=>`<circle cx="${x}" cy="${y}" r="23" fill="#0e0f11"/><circle cx="${x}" cy="${y}" r="13" fill="#b9bdc3"/><circle cx="${x}" cy="${y}" r="13" fill="url(#sh)"/><circle cx="${x}" cy="${y}" r="4" fill="#55595f"/>`;
+const carIn=(t,hex,fl)=>{const [b,w,[x1,x2]]=BODY[t]||BODY.MPV;return `<ellipse cx="160" cy="126" rx="150" ry="8" fill="#000" opacity="${fl?'.4':'.14'}"/><path d="${b}" fill="${hex}"/><path d="${b}" fill="url(#sh)"/><path d="${w}" fill="url(#gl)"/><path d="M20,96 L304,96 L304,104 L20,104Z" fill="#000" opacity=".22"/><path d="${w}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><rect x="290" y="74" width="12" height="6" rx="2" fill="#ffe7a8"/>${wheel(x1,104)}${wheel(x2,104)}`};
+const car=(t,hex,fl)=>`<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${carIn(t,hex,fl)}</svg>`;
+const inst=(p,dep=.1,r=3,y=9)=>{const L=p*(1-dep);return (L+L*r/100*y)/(y*12)};
+const title=c=>`${c.y} ${c.b} ${c.m}${c.v=='Standard'?'':' '+c.v}`;
+const slug=c=>(c.b+'-'+c.m).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+let MODELS=[];
+const buildModels=()=>{const ix={};CARS.forEach(c=>{const k=slug(c);let m=ix[k];if(!m){m=ix[k]={k,n:c.b+' '+c.m,s:c.s,hex:c.hex,cats:[...c.k],u:[]};MODELS.push(m)}c.k.forEach(x=>{if(!m.cats.includes(x))m.cats.push(x)});m.u.push(c)});MODELS.sort((a,b)=>b.u.length-a.u.length)};
+const minP=l=>{const v=l.map(c=>c.p).filter(Boolean);return v.length?Math.min(...v):0};
+const KMs=n=>n==null?'-':KM(n);
+const waLinks=root=>root.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.rel='noopener'});
+
+$('#hero-car').innerHTML=`<rect x="0" y="246" width="700" height="54" fill="url(#flr)"/>${[60,220,380,540].map(x=>`<rect x="${x}" y="0" width="70" height="246" fill="#fff" opacity=".04"/>`).join('')}<g transform="translate(30,-10) scale(2.05)">${carIn('MPV','#eef0f2',1)}</g><g opacity=".16" transform="translate(30,290) scale(2.05,-.3)">${carIn('MPV','#eef0f2')}</g>`;
+$('#dd').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('')+'<a href="#katalog"><b>Semua model</b></a>';
+$('#fcats').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('');
+const renderCats=()=>{$('#cats').innerHTML=CATS.map(c=>{const n=CARS.filter(x=>x.k.includes(c.k)).length;return `<a class="card cat" href="#kategori-${c.k}"><div class="pic">${car(c.s,c.hex)}</div><div class="bd"><b>${esc(c.n)}</b><p>${esc(c.d)}</p><span class="go">${n} unit →</span></div></a>`}).join('');
+ const r=CARS.filter(c=>c.st=='ready'&&!c.bk).length,i=CARS.filter(c=>c.st=='incoming'&&!c.bk).length;$('#hero-n').textContent=`${CARS.length} unit dalam senarai harga ${PL_DATE}: ${r} ready stock, ${i} dalam perjalanan dari Jepun.`};
+const artH=p=>`<a class="art" href="#artikel-${p.k}"><span class="k">${p.c}</span><h3>${esc(p.t)}</h3><span class="d">${p.d}</span></a>`;
+$('#info').innerHTML=POSTS.slice(0,3).map(artH).join('');
+$('#blog').innerHTML=POSTS.slice(3,6).map(artH).join('');
+$('#allposts').innerHTML=POSTS.map(artH).join('');
+$('#vids').innerHTML=['Video penghantaran 1','Video review unit','Video pelanggan ambil kereta','Video penghantaran 2'].map((t,i)=>`<div class="vid"><svg viewBox="0 0 180 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="180" height="280" fill="${['#2b2e34','#3a2326','#23303a','#2d3527'][i]}"/><circle cx="90" cy="120" r="28" fill="#ffffff22"/><path d="M82,106 L104,120 L82,134Z" fill="#fff"/></svg><div><b>${t}</b><p class="note" style="color:#c9ccd2">Tempat video TikTok / YouTube anda</p></div></div>`).join('');
+$('#shops').innerHTML=SHOPS.map(([n,a,col])=>`<div class="shop"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="300" height="130" fill="#2b2e34"/><rect x="28" y="38" width="244" height="76" fill="#3b3f47"/><rect x="28" y="28" width="244" height="16" fill="${col}"/><rect x="42" y="56" width="216" height="50" fill="#9fb4c8" opacity=".5"/><g transform="translate(70,48) scale(.5)">${carIn('SUV','#eef0f2')}</g><rect y="114" width="300" height="16" fill="#1d1f23"/></svg><div><h3>${n}</h3><p class="mut">${a}</p><a class="btn b-line" style="min-height:40px" data-wa="Salam, saya nak datang ${n}. Boleh share lokasi dan unit yang ada?">Tanya lokasi &amp; unit</a></div></div>`).join('');
+{const end=new Date(2026,11,31,23,59,59);const tick=()=>{const d=Math.max(0,end-new Date())/1000;$('#cd').innerHTML=[[Math.floor(d/86400),'hari'],[Math.floor(d%86400/3600),'jam'],[Math.floor(d%3600/60),'minit'],[Math.floor(d%60),'saat']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};tick();setInterval(tick,1000)}
+
+let ctab='mini-mpv';
+const mcardH=m=>{const r=m.u.filter(c=>c.st=='ready'&&!c.bk).length,i=m.u.filter(c=>c.st=='incoming'&&!c.bk).length,b=m.u.length-r-i;const pc=m.u.find(c=>COV[fid(c)]);return `<a class="card" href="#model-${m.k}"><div class="pic">${car(m.s,m.hex)}${pc?photo(pc):''}</div><div class="bd"><b>${esc(m.n)}</b><div class="cnt">${r?`<span>${r} ready</span>`:''}${i?`<span class="i">${i} incoming</span>`:''}${b?`<span class="i" style="background:color-mix(in srgb,#b86e00 18%,transparent)">${b} dibooking</span>`:''}</div><div class="price"><span>Bodyprice dari</span><b>${RM(minP(m.u))}</b></div><span class="go">Lihat stok &amp; spesifikasi →</span></div></a>`};
+function catalogue(){
+ $('#ctabs').innerHTML=['mini-mpv','mpv-premium','suv'].map(k=>{const c=CATS.find(x=>x.k==k);return `<button class="tab ${k==ctab?'on':''}" role="tab" aria-selected="${k==ctab}" type="button" data-ct="${k}">${c.n}</button>`}).join('');
+ $('#models').innerHTML=MODELS.filter(m=>m.cats.includes(ctab)).map(mcardH).join('');
+}
+
+const prepH=()=>`<div class="band dark"><div class="wrap"><div class="sec-h"><div><h2>Proses sebelum kereta sampai</h2><p class="mut">Setiap unit lalu 6 langkah ini selepas booking.</p></div><div class="rnav"><button type="button" data-r="prep" data-d="-1" aria-label="Sebelum">‹</button><button type="button" data-r="prep" data-d="1" aria-label="Seterusnya">›</button></div></div><div class="rail" id="prep">${PREP.map(([t,d],i)=>`<div class="step ${i?'':'on'}"><span class="n">Langkah ${i+1} daripada 6</span><b>${t}</b><p>${d}</p></div>`).join('')}</div><div class="prog"><i id="prog"></i></div><div style="margin-top:20px"><a class="btn b-wa" data-wa="Salam, saya berminat dan nak tahu lebih lanjut pasal proses pembelian."><svg class="wa-ic"><use href="#wa"/></svg>Berminat, nak tahu lebih</a></div></div></div>`;
+const bindProg=()=>{const r=$('#prep');if(!r)return;r.addEventListener('scroll',()=>{const f=r.scrollLeft/Math.max(1,r.scrollWidth-r.clientWidth);$('#prog').style.width=(16+84*f)+'%';const i=Math.round(f*5);r.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('on',j==i))},{passive:true})};
+
+function category(k){
+ const c=CATS.find(x=>x.k==k);const v=$('#v-kategori');
+ if(!c){v.innerHTML='<div class="band"><div class="wrap empty"><h2>Kategori tidak dijumpai</h2><a class="btn b-red" href="#katalog">Lihat semua model</a></div></div>';return}
+ const ms=MODELS.filter(m=>m.cats.includes(k));
+ v.innerHTML=`<div class="band"><div class="wrap"><div class="crumb"><a href="#utama">Utama</a> / ${esc(c.n)}</div><h1>${esc(c.n)} recond Malaysia</h1><p class="lead mut">${esc(c.d)} Pilih ikut jenama, ruang kabin, pacuan dan bajet.</p>
+ <div class="srch"><label for="k-q">Cari nama model</label><input id="k-q" placeholder="cth. Harrier"></div>
+ <div class="grid" id="k-grid" style="margin-top:24px"></div>
+ <div class="pl"><span>Harga dipapar ialah bodyprice, tidak termasuk insurans, cukai jalan dan caj proses.</span><span>Unit LOU dan sudah dijual tidak dikira sebagai tersedia.</span></div>
+ <div style="margin-top:20px"><a class="btn b-wa" data-wa="Salam, tolong bantu saya pilih ${esc(c.n)} ikut bajet saya."><svg class="wa-ic"><use href="#wa"/></svg>Bantu saya pilih</a></div></div></div>${prepH()}`;
+ const draw=q=>{const l=ms.filter(m=>m.n.toLowerCase().includes(q.toLowerCase()));$('#k-grid').innerHTML=l.length?l.map(mcardH).join(''):'<div class="empty">Tiada model dengan nama itu dalam kategori ini.</div>'};
+ draw('');$('#k-q').addEventListener('input',e=>draw(e.target.value));
+ waLinks(v);bindProg();
+}
+
+let vt='';
+function model(k){
+ const m=MODELS.find(x=>x.k==k);const v=$('#v-model');
+ if(!m){v.innerHTML='<div class="band"><div class="wrap empty"><h2>Model tidak dijumpai</h2><a class="btn b-red" href="#katalog">Lihat semua model</a></div></div>';return}
+ const vs=[...new Set(m.u.map(c=>c.v))];if(!vs.includes(vt))vt='';
+ const u=m.u.filter(c=>!vt||c.v==vt);
+ const cat=CATS.find(c=>c.k==m.cats[0])||CATS[0];
+ const exp=c=>{const d=new Date(TODAY);d.setDate(d.getDate()+c.bk);return fdate(d)};
+ const unitH=c=>`<article class="card"><div class="pic">${car(c.s,c.hex)}${photo(c)}<div class="tags">${c.bk?'<span class="tag bk">Dibooking</span>':c.st=='incoming'?'<span class="tag in">Incoming</span>':'<span class="tag">Ready</span>'}${c.bk&&c.st=='incoming'?'<span class="tag in">Incoming</span>':''}</div></div><div class="bd"><span class="note">${c.l?`<a href="${esc(c.l)}" title="Lihat gambar">${esc(c.id)}</a>`:esc(c.id)}${c.ch?' · '+esc(c.ch):''}${c.g?' · Gred '+esc(c.g):''}</span><b>${esc(title(c))}</b><dl class="kv"><dt>Warna</dt><dd>${esc(c.c)}</dd><dt>Tahun/bulan</dt><dd>${esc(c.ym)}</dd><dt>Mileage</dt><dd>${KMs(c.km)}</dd></dl>${c.f?`<p class="spec">${esc(c.f)}</p>`:''}<div class="price">${c.p?`<b>${RM(c.p)}</b><span>~${RM(inst(c.p))}/bln</span>`:'<b>Hubungi kami</b>'}</div></div><div class="uacts"><a class="btn b-wa" data-wa="${esc(`Salam, saya nak semak harga OTR untuk stok ${c.id}, ${title(c)}.`)}">Semak OTR</a><a class="btn b-line" data-wa="${esc(`Salam, stok ${c.id}, ${title(c)} masih ada?`)}">Semak status</a>${c.l?`<a class="btn b-line full" href="${esc(c.l)}" rel="noopener">Semua gambar</a>`:''}</div></article>`;
+ const grp=(id,h,sub,list)=>{if(!list.length)return '';const ys=[...new Set(list.map(c=>c.y))].sort((a,b)=>b-a);return `<div class="grp" id="${id}"><h2>${h} <span>${list.length} unit</span></h2>${sub?`<p class="note">${sub}</p>`:''}${ys.map(y=>{const l=list.filter(c=>c.y==y);return `<details class="yr" ${ys[0]==y?'open':''}><summary>Tahun ${y} · ${l.length} unit</summary><div class="grid">${l.map(unitH).join('')}</div></details>`}).join('')}</div>`};
+ const ready=u.filter(c=>c.st=='ready'&&!c.bk),inc=u.filter(c=>c.st=='incoming'&&!c.bk),bk=u.filter(c=>c.bk);
+ v.innerHTML=`<div class="band mhero dark"><div class="wrap"><div><div class="crumb"><a href="#utama">Utama</a> / <a href="#kategori-${cat.k}">${esc(cat.n)}</a> / ${esc(m.n)}</div><span class="badge">${m.u.length} UNIT</span><h1>${esc(m.n)} recond</h1><p class="lead mut">Varian ${vs.map(esc).join(', ')}. Bodyprice dari ${RM(minP(m.u))}. ${m.u.length} unit dalam senarai.</p><div class="jump"><a href="#model-${m.k}" data-j="g-ready">Ready stock</a><a href="#model-${m.k}" data-j="g-inc">Incoming stock</a><a href="#model-${m.k}" data-j="g-bk">Semak booking</a></div></div><div class="pic drive" style="aspect-ratio:16/8">${car(m.s,m.hex,1)}</div></div></div>
+ <div class="band"><div class="wrap">
+  <div class="tabs" role="tablist">${['',...vs].map(x=>`<button class="tab ${x==vt?'on':''}" type="button" data-vt="${esc(x)}">${x?esc(x):'Semua varian'} (${x?m.u.filter(c=>c.v==x).length:m.u.length})</button>`).join('')}</div>
+  ${grp('g-ready','Ready stock','',ready)}${grp('g-inc','Incoming stock','Unit dalam perjalanan dari Jepun. Boleh booking awal.',inc)}${grp('g-bk','Sedang dibooking','Unit ini sedang dibooking pelanggan lain. Jika booking tamat, unit dibuka semula. WhatsApp untuk masuk senarai menunggu.',bk)}
+  ${!u.length?'<div class="empty">Tiada unit untuk varian ini.</div>':''}
+  <div class="pl"><span>Senarai harga sehingga <b>${PL_DATE}</b></span><span>Harga dipapar ialah bodyprice. Insurans, cukai jalan dan caj proses ditambah untuk harga OTR.</span><span>Stok perlu disahkan sebelum bayaran.</span></div>
+ </div></div>
+ <div class="band soft"><div class="wrap wty"><div><h2>Dilindungi waranti sehingga 5 tahun</h2><ul class="ticks"><li>Mileage tanpa had</li><li>Bengkel terbuka</li><li>Enjin, gearbox dan sistem hybrid</li></ul></div><div><p class="lead" style="margin:0 0 16px">Ada soalan pasal keadaan unit atau waranti ${esc(m.n)}?</p><a class="btn b-wa" data-wa="Salam, saya ada soalan pasal keadaan dan waranti ${esc(m.n)}."><svg class="wa-ic"><use href="#wa"/></svg>Tanya kami</a></div></div></div>
+ ${prepH()}`;
+ waLinks(v);bindProg();
+}
+
+function article(k){
+ const p=POSTS.find(x=>x.k==k);
+ $('#post').innerHTML=p?`<div class="post"><div class="crumb"><a href="#utama">Utama</a> / <a href="#panduan">Panduan</a> / ${p.c}</div><h1>${esc(p.t)}</h1><p class="note" style="margin:12px 0 24px">${p.d}</p>${p.b.map(x=>`<p>${esc(x)}</p>`).join('')}<h2>Ada soalan lain?</h2><p><a class="btn b-wa" data-wa="Salam, saya baca artikel '${esc(p.t)}' dan ada soalan."><svg class="wa-ic"><use href="#wa"/></svg>WhatsApp kami</a></p><h2>Artikel lain</h2><div class="arts">${POSTS.filter(x=>x.k!=k).slice(0,2).map(artH).join('')}</div></div>`:'<div class="empty"><h2>Artikel tidak dijumpai</h2><a class="btn b-red" href="#panduan">Semua panduan</a></div>';
+ waLinks($('#post'));
+}
+
+$('#l-t').innerHTML=[1,2,3,4,5,6,7,8,9].map(y=>`<option value="${y}" ${y==9?'selected':''}>${y} tahun</option>`).join('');
+let meth='flat';
+function otr(){const t=['#o-p','#o-i','#o-r','#o-o'].reduce((a,s)=>a+(+$(s).value||0),0);$('#o-out').textContent=RM(t,2);return t}
+function loan(){
+ const p=+$('#l-p').value||0,d=+$('#l-d').value||0,r=+$('#l-r').value||0,y=+$('#l-t').value,n=y*12,L=Math.max(0,p-d);
+ let m;if(meth=='flat')m=(L+L*r/100*y)/n;else{const i=r/100/12;m=i?L*i/(1-(1+i)**-n):L/n}
+ const tot=m*n;
+ $('#l-out').textContent=RM(m,2);
+ $('#l-tab').innerHTML=[['Jumlah dibiayai',RM(L,2)],['Jumlah faedah',RM(tot-L,2)],['Jumlah bayaran balik',RM(tot,2)]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+ $('#l-wa').href=wa(`Salam, saya nak sebut harga sebenar. Harga ${RM(p)}, deposit ${RM(d)}, ${y} tahun. Anggaran ansuran ${RM(m,2)}/bln.`);
+}
+['#o-p','#o-i','#o-r','#o-o'].forEach(s=>$(s).addEventListener('input',otr));
+['#l-p','#l-d','#l-r','#l-t'].forEach(s=>$(s).addEventListener('input',loan));
+$('#o-use').addEventListener('click',()=>{const t=otr();$('#l-p').value=t.toFixed(2);$('#l-d').value=Math.round(t*.1);loan();$('#loan').scrollIntoView({behavior:'smooth'})});
+$('#l-m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;meth=b.dataset.m;$('#l-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));$('#l-r').value=meth=='flat'?'3.0':'5.5';loan()});
+
+const HOMEANCH=['waranti','testimoni','hubungi','katalog'];
+function route(){
+ const h=location.hash.slice(1)||'utama';
+ const anc=HOMEANCH.includes(h);
+ const pre=['kategori','model','artikel'].find(p=>h.startsWith(p+'-'));
+ const v=pre||(anc?'utama':(['utama','panduan','tentang','kalkulator'].includes(h)?h:'utama'));
+ document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!='v-'+v);
+ const navv=anc&&h!='katalog'?h:(v=='kategori'||v=='model'||h=='katalog')?'stok':v=='artikel'?'panduan':v;
+ document.querySelectorAll('#nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v==navv));
+ $('#dd').hidden=true;$('#ddb').setAttribute('aria-expanded','false');$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ if(v=='utama')catalogue();
+ if(v=='kategori')category(h.slice(9));
+ if(v=='model'){vt='';model(h.slice(6))}
+ if(v=='artikel')article(h.slice(8));
+ if(v=='kalkulator'){otr();loan()}
+ if(anc){const el=document.getElementById(h);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-ct],[data-vt],[data-j],[data-r]');
+ if(!t){if(!e.target.closest('.ddw'))$('#dd').hidden=true;return}
+ if(t.dataset.ct){ctab=t.dataset.ct;catalogue();return}
+ if(t.dataset.vt!==undefined){vt=t.dataset.vt;model(location.hash.slice(7));return}
+ if(t.dataset.j){e.preventDefault();const g=document.getElementById(t.dataset.j);if(g)g.scrollIntoView({behavior:'smooth'});return}
+ if(t.dataset.r){const r=document.getElementById(t.dataset.r);const w=r.firstElementChild?r.firstElementChild.getBoundingClientRect().width+14:280;r.scrollBy({left:w*+t.dataset.d,behavior:'smooth'})}
+});
+$('#ddb').addEventListener('click',()=>{const d=$('#dd');d.hidden=!d.hidden;$('#ddb').setAttribute('aria-expanded',String(!d.hidden))});
+$('#burger').addEventListener('click',()=>{const n=$('#nav');n.classList.toggle('open');$('#burger').setAttribute('aria-expanded',String(n.classList.contains('open')))});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#dd').hidden=true;
+ const r=e.target.closest&&e.target.closest('.rail');if(r&&(e.key=='ArrowRight'||e.key=='ArrowLeft'))r.scrollBy({left:(e.key=='ArrowRight'?1:-1)*280,behavior:'smooth'})});
+waLinks(document);
+addEventListener('hashchange',route);
+fetch('stock.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CARS=d;buildModels();renderCats();route();if(PHOTO_API)fetch(PHOTO_API).then(r=>r.json()).then(j=>{COV=j||{};route()}).catch(()=>{})}).catch(()=>{$('#hero-n').textContent='Stok tidak dapat dimuatkan. Sila muat semula page.';route()});
+}
+</script>
+</body>
+</html>
