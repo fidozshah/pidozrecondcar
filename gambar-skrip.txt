@@ -1,6 +1,6 @@
 /**
  * Pidoz Recond Car - cari gambar cover setiap kereta.
- * Cara guna: tekan butang Run (▶) di atas. Kali pertama, Google minta kebenaran: tekan
+ * Cara guna: pastikan "cariSemuaGambar" dipilih di sebelah butang Run, kemudian tekan Run (▶). Kali pertama, Google minta kebenaran: tekan
  * Review permissions > pilih akaun anda > Advanced > Go to ... (unsafe) > Allow.
  * Tunggu sampai tulisan "SIAP SEMUA" keluar di bawah. Kalau keluar "BELUM SIAP", tekan Run sekali lagi.
  */
@@ -88,6 +88,38 @@ const FOLDERS = [
 '1anJMz8E2X4pXfOuHeltTlasp57KIIk43','1v826yfNvqpjr47ee6J_MWukxkaAP3Rw4','1Wl-e3xg5FJP4r8T41RpLjNxuTQF4tmBU','1hkZJRan_ezVkR3M1H48ezyThbVxx7PDr','1yW9nir-_6cBeM1xOk4zlUKRlP6WAqEV0'
 ];
 const FILE_NAME = 'pidoz-website-covers.json';
+const GAL_NAME = 'pidoz-website-gallery.json';
+const MAX_GAMBAR = 40;
+
+function cariSemuaGambar() {
+  const out = baca_(GAL_NAME);
+  const start = Date.now();
+  for (const id of FOLDERS) {
+    if (out[id] !== undefined) continue;
+    if (Date.now() - start > 4.5 * 60 * 1000) { simpan_(out, GAL_NAME); Logger.log('BELUM SIAP: ' + Object.keys(out).length + ' / ' + FOLDERS.length + '. Tekan Run sekali lagi.'); return; }
+    let list = [];
+    try { list = semua_(DriveApp.getFolderById(id), 0); } catch (e) {}
+    out[id] = list.slice(0, MAX_GAMBAR);
+  }
+  simpan_(out, GAL_NAME);
+  Logger.log('SIAP SEMUA: ' + Object.values(out).filter(a => a.length).length + ' kereta ada gambar. Beritahu Claude.');
+}
+
+function semua_(folder, depth) {
+  const imgs = [];
+  const files = folder.getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    if (String(f.getMimeType()).indexOf('image/') === 0) imgs.push([f.getName(), f.getId()]);
+  }
+  imgs.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  let ids = imgs.map(x => x[1]);
+  if (depth < 2) {
+    const subs = folder.getFolders();
+    while (subs.hasNext() && ids.length < MAX_GAMBAR) ids = ids.concat(semua_(subs.next(), depth + 1));
+  }
+  return ids;
+}
 
 function cariGambar() {
   const out = baca_();
@@ -120,13 +152,14 @@ function cari_(folder, depth) {
   return '';
 }
 
-function baca_() {
-  const it = DriveApp.getFilesByName(FILE_NAME);
+function baca_(name) {
+  const it = DriveApp.getFilesByName(name || FILE_NAME);
   return it.hasNext() ? JSON.parse(it.next().getBlob().getDataAsString()) : {};
 }
 
-function simpan_(obj) {
-  const it = DriveApp.getFilesByName(FILE_NAME);
+function simpan_(obj, name) {
+  name = name || FILE_NAME;
+  const it = DriveApp.getFilesByName(name);
   const txt = JSON.stringify(obj);
-  if (it.hasNext()) it.next().setContent(txt); else DriveApp.createFile(FILE_NAME, txt, 'application/json');
+  if (it.hasNext()) it.next().setContent(txt); else DriveApp.createFile(name, txt, 'application/json');
 }
