@@ -1,0 +1,132 @@
+/**
+ * Pidoz Recond Car - cari gambar cover setiap kereta.
+ * Cara guna: tekan butang Run (▶) di atas. Kali pertama, Google minta kebenaran: tekan
+ * Review permissions > pilih akaun anda > Advanced > Go to ... (unsafe) > Allow.
+ * Tunggu sampai tulisan "SIAP SEMUA" keluar di bawah. Kalau keluar "BELUM SIAP", tekan Run sekali lagi.
+ */
+const FOLDERS = [
+'1y6z7GSTBp_UfoEhUIHkRIVyeEvHxDqrT','1-uAqZWyXtUUedbv3-362-QmjM6IGK2XL','1Sw0PofuxeA6NucTAVkCytJtGADWJxI67','14-n9wB5ZYhK76Pvwk-8p6PtiKslGLru4','1jWojUyL9dMi-osdMCw0jwHi76jLrTvcN','1u1BKaG7CRyShMg6jopzQcFkQg4ZZkDWL','1jdYsQlO00tyNmgCORCUHVrAn_mSvKGub','1YBUNYlmrwFzqeA7kXsY-AxigUdTiq9dO',
+'1L2nWu4dZLvk8QzHSe6c72BVMLeoakSUf','1QEHUxy9fJ9EjkRRYFQ70LAy4zsgm0ZuM','1ZeYFP6uq_3JmRZbDv0D__ZpzV_PdupiE','1CWwflWg-J5h1TxnEe97VDDp3MihTVgRm','1lCRtI-zgWvDAKT4JuD3xaOTbLZxKp0zB','1xS1tr-fjuxdROiuivtG4kQ_Iy_K4ua3M','1mQEKJebWJue8Fvunly_z4nx1HwzP50-j','1iO9KIvS964NxiqNoPkJf8RO1nuUf3V49',
+'1bRxJ9v3pZ1xgWbT7qQG1umqLxyJywun5','1-O4AXkX1Gfw9vW7Wv5cU2aaEeG0M_8lm','1Jn2oUWEiTt9CwfkBwZwqs1ul67tUhVQL','1OO6bhV0eV0p4zbO69hcBbGIj70TCxFkq','1xHz7NIdWIHbzemztgwrDTFVhdazNfOQl','1CiuL61JPU_xirQSg85HggucCAiKxQPP-','14z3C32rYqzYs_om1exa1yjKmTO7GX7m1','1VWQbUv0LCQhCFES5Y0Fk4znEYlzhlvFK',
+'1bA53DqC-kygZoNK6SveE4w7l2YGLni5q','1Cu77zwT15eFUAiYwnOQQHTL5NccbyyRx','1mfH1sq3RPly9XSBLVgMLssSrqcHO2JD5','171VBxptybrt8Wtjs7WJFIg3GBk6qjjt3','1cheh4AvxVpxDhDb-S7ccr8haGZIHrvjx','1uAZscPXdT3tw2IWrdk80mH6jM8wPPS9Z','1zlRaEPvZg9M6ujo-tpiW-TpC74upleLg','1Qj29ETIaUJwEqCM0AjzmV44dmXAjzRr-',
+'1qTtDCvylTFXa6fU2PZjrkTmYQnvEYDHp','1CV726uoH55B5hXCQaH7rSRNnai_sLLMM','1mgSk01QaadAY7QauBpwL72xwqZV-s87E','1lrTKojahMnn0meKsOpbe5XPzoUY3v1eg','1Ch6-3iHzKaf_-frlPFGzVFpqhJDcXTVI','1FFQBFu68ZItLsCkE74tDOSr_MJohLqzb','1xKnG6jNCZf4oyUgDndBy20R79vX1blTM','1MFgQvmiuWP3RVtJ-JIaozplAnD6PDDNf',
+'126TTeakhVuFT5VHwbANt9pOdbALy1yDZ','1OxEaF5laMoTGNPfQuEGziCocwC2VMiKT','1gfitbooEXZypdYRyq-P6vRXVB_eopILW','1iRQ4WuzjKxxDBctBkn3vjFJ7sjwPLhzs','1NaviboLibIIUOsrDCRIWWvBVgbzbHrJZ','1Kc-AEEFCMqN6Qb3BJV8aMnvcumyY9JZJ','1gnsgE2kYaHtr8_-TlHpMyg9bQztyxg4b','1kMsQ8kY53Fyq1GCAVrnF3DrxNlOKKEkP',
+'1TX0rER5T-qBaI6BeuIfEiuVl2xwYqhoO','1mj-vVw2YfAZ7ABaCu-i9PHijuprS9ZxC','19_BamXwoGvwsIHkEmsdmp1HMf3K58WSb','1uTWk2y8NFnvBsL1PoRcg9ii1I0I1wLg-','12wvj7B2UDzxc1I9-C8p_BEk0dOuaPrRs','1JIShp3kL-TN4buqAEysIVzbbwgtAULlN','1HeJJVBIVDTpvYUA7VVIKTRtlxem6_PQ5','1UGZxYYn6c3MtmzDcKue_WtenNHC97i2Q',
+'1zvrl8VRoi_bRr2FQTzurH2TTki8IHj4j','1h66GUcyZpBbaDvOsZofMDQk2vcyj0W-P','1csVAG-F50-LyqRuhJ_RZt0jvykKL6gzJ','1VBX9duzbgY_pysx2Y38S3SM3YSLGIuzq','1ZXiSk3prQNBRG0O7SieMCXmNH0IkhuGg','1n8MbH2hdxmLwyf6FH8wmWENCR8baR09c','11x6rGZbQmI4AH_FFdcrqqnE7Q9kguepr','1IUTPswXG30kPEo2yeMBBq9tiuz3hzqdQ',
+'1mnZ6aTd0aEBA9f-Y-QdH46PqKusmr9sl','1iVUD_HeuX_kPJILlZ3r9nVlNR0DGMbP6','1b7I-pyeoOwnAoB9p-wqzZ2Jp8_G0tVBd','1_VXV6BMjFYDhF4UpijVBYMkFFCvVJi7y','1utGantER_KG-2zNIk1hLGPjj0Ev6W9Qp','1r8U6kiDOmYZSeJzH38CJ1r6_yeyNt7zn','13pQ-0D7AjR0US1JB4-9IJ1nDcTDbbTb_','18TllTzPgzdH8EBkCiO-EcaTujIcuYnDb',
+'1P5UVzq2K1kOSCKlaHWm54ssQzjy7Ogjs','1RM-iZs1EUaZ-8PkGd_KrWdmHXsQCoRdh','13UYiWHNcUmr4jTcyTXWg5p4DXcqMSVpp','1RUC3V72tzOX4zkdlF1JkOcLEVDHaoJOr','1iMBwULUJwkBUNVod-e1OwKJwqHEumHkM','1ILwTRsJSdJQNLnPtc4l09Z8sgsPk129g','1bTw1tDjwFDeCr_c67rffWSSlZ6FN8k2n','1onsU46tqz_lkn6IZBwL6g9OhHFauCGLG',
+'1rdhBwIDYFBHvXvSW3z9aKDkNZGutIfp4','1_smdA3Cne1SLoJ_slozXYuUsRHOkSBPO','1sFsiH03LhKdIobC48PK5ufvboQNIXC-t','1zOF3eHTJnFC6v-9_JSdxG92GGld8_m57','1QSh14m9-tyglKP2jlS4Xjpi9qtRs-5t9','1DrKj21qK3ixv1QBhwQFbATt0RulHlHR4','12RkrDp7xUF8DBfjkiHykLYra_FAOj7X_','1JGxa1btTq5PKTc73_EQYjkn5abb6kOya',
+'1RkFmCL_ovTuk8t0Kkf2mIWIi3_5iV4QD','127bPifOKDiy5KAQYwarQy61KR8NsBVhl','18-9t5G_1pqWtNpN1k6wzjFKnK0RgEhRq','1GjP5l1EMpilHRPmEYubq2HSCpOrGlHai','1-fJRc9kw8m6hOiUNAmc5JBoLavk6MjkB','1cbR4IvUpAge-2qlKvKX-3Oa69tWV4NHu','1m2IDOXji9FDM8fqo3i9wK7XiaN852JIN','1Ds9eDy72oB5tY2Ihc9iZzMTApUP_2gc3',
+'1ZAmPT9gvs0iEkz7khe5EbMheeCSFr5qr','1qy8AW0_j74WZQ88hCE89mYofFG4q6xhG','1St3tTh9fDfOoN9qs7iSgkFf6vPTfy4f-','1utFmkJB3GfK5QpPcMe9ZbIzP0coNiRcI','1C2oUDA0c-IA_8GXzZC-8vKWZfmgdb-5m','1pzp4ez9Bbkbzh1kANu2upzbxqjlKuIim','1U1PirTi1h6dBONaaQ7rovcoSlUzQpU9f','1vnJgESflSBoBz1oKnRQv7eofVoGUrBe_',
+'1dvZBK-IQ5SRwOL6lPj6nWklQUdrCviM9','1eEhn_dVefP1kGqMYZ2E8LEHez1oPKseD','1Tb8jEuVxC320w_Ie_5OBSE3bIkZy7V4W','1WZJPrWQct8Bzy0NqPLpsM9VX_jGxdCpr','1YNlTu1sjkNkM2Nkw3XtNfYYRzgM0iORw','1rxV3YeHZa-nxrkEniakIqVG0QxN-_3cx','1xyGbaLRnTNEERc5xf4_5I-BZBd7W9l79','1TUtV2liJAN91hlOp8JlpJ6k1rnpoELO9',
+'1MQhqJWKYdyKyj2oz8nh74pjj02zDziev','1BzKSRCeeB1U56cVMXuxGchDNHKt5cJ_3','1LwKBHdIiSJ3pslyzHdJ2CZUlXigszZCf','1rcXfidEnNhCz352mTNs493LGSJz-gcgo','1w2wVnOiLz3J8ThitbsZPQVsOf1VfFytD','1IFvCzaP7vmXIkUFn-F3IhcfNa4LJs-1x','16cRZEsjPZMWeiveglrXmuI5vp_WLv2pw','1akRQa_oTODaae8FbtuwHnPyCzH_HCmid',
+'1OdPMdltiwVYONrv50M9RcGnl3YiB4JO4','10-kuKeatbTtt6W3gwmAZgTWB3UmMtGwK','1khiSLXep__VKfVuSk2c2uFUEgdY6Qjob','1NbL0YhUtkL9_76PuTfP-Ue9VGRtD0ycK','1xjW_q5tpdmaLAV1kWAj2T_Xg18Z3hr5q','1yikloXJWui6ukjCQUzfImxEkcOdWc5wv','1yDpvcHu7UeZCikJ6p2cKtvk87p1y3K7W','1jO4dnYkb3xtOKb3vzs_F6ze51SsInEt-',
+'19zIivd9rVm6q0DQ6sFIwBEjPp8VGor-i','1tD8uFTLBD5KmxWrQtkMmBRrvmdM2zPTO','1kLBNCv_ibF_9gXGGCX-py4HeWK_b1SOk','1UQTe26cXEecu9lzgRxhhKDIxyrRO7ACi','1X1JDBpTSs0GE1_FP0ESlBY9E5dkcI-GD','1YrlVum8Zbr1_vSbpHh4sS3fLQqeqTW6n','1pBna9JHA8F9tggGBqLHE8FdeaoiSdCyt','1u8lhiE_FuOx1Jey66xLqJU1KZDXwoNtC',
+'1eyAMrSggdjppiLOcUUXzkZc-WOLz9uAF','1efLIZoufaYVC6HW6NXgM2FtFiT2YVvKu','1hdAPBJUWwPS0exrbWusVKuPk94u60CL6','1NnDQv4Z03ITrDgXO6Gl6EzSELKEDzfoa','1tXrMtum6G52-k7HrfO5HYiYdjueL1y26','1701yB2o6h4OTwpUkBRuZWDkobHGlM3EM','1V0GxsjlZkyeuGXIu7CbiuGxwb3dMPVU2','1ySvcWy5k-npwCXihoVXyFPI5HYx9VBYi',
+'1NeT3oMfSXPG4m2FGKVMhYE8gbmdQBBjr','1zfgL0R7hYw6tUKs8hZv8RRnHjv6LfTjw','1AhLu1HWacfW7M_iUvhdTugasl2wTz86Q','1YsvdjsvNp73BKgS7yTgGEk3hhJoeTezw','1YD1wBzGwhf97xigkrvtjfbVcXsgUXfRy','1YYxWf-tME0mH61QIb0NFk1fHpNBD0qMf','1XHKr3Xj1q-wKgdlrDjWDqS0bMaoyMU69','1-deJYd3Pn5IR0_dqFt6Pyk5tYJb_TzVD',
+'1Tkw6L8BxNHG8YMUdiiVZMg2QjwSXND4A','1JJgZdZq_4LyqRsli9MaVBQ8S2FEifInd','1kHikIeO0aalNJTuNPL3OghOsA0DnsjlP','1LkfwtUeq0kiGAVQ9RAVntg-3NdkZP8fC','1q4TfqPhakq8JBXz0raut5nVHPVUTwAy2','14fsUISlgReBIKIpSuioYC0CHlK6lFbTY','18U2S0036BqPB1AA0sYv4boGIq8L2-oHR','1z4P73MEcRK95C4cOyAban4-JR0S0uLDx',
+'1LgPWyHezv0TNPoZXcV6enRElpBM-Me6E','1FLhblcGdvWtHD_VvX7U40JOJyEekKwDV','1eeZkGCi8DacxjePI3_kndzcMMRId1gXD','1o24rccHhZ3om1OPuJFCdd6AsSl-90Wz_','1aL_LVbts4LiMU_IUhRPj2L2DTMez27fN','1_uXg3GRPJ5ki4xhFbz7gCnEunBypcZ6A','1MtsNxeLUfQVamzKctX_oEZkcQS-iu0WD','1GY1RkFy5q_NXmARl_4UtAHPn8bVEOttx',
+'1c8G45VyZxOHGSK4xjpMKC_lM9hZLYdNx','1KOVziKbHy7X6RgOG0fbR_BgO-kFNINGQ','1r7kG_bScUf5fGvjQrjKR-nGjOC_wjrdH','137m866_LG1BgrihtwruNR7SBrcNiteSi','1crwMDijWZ4yWP9D7gIOKbOEpNByf7Hh7','1gFP9vw2FWIVtjKWybs3bHWGeqy5-CldH','1GuUMRmvnPwQe3IhZj4FJlLF8uL257ZqZ','1W6gq0ozlvBa0v0twlXZSkxMJBUoYZ5_j',
+'1tfbY06jOFPAVG6O-6Cxuu_YBYBrRZoci','1f1xBlobDRhHbSL9qPBTyrN6FT7vpLpyk','17SFpHUBQehHBwnWV7oc2YMUfG-IbJBCg','112BA9zB5nwyGgZ20hRxGCT5fMWAikyXs','1vfdblhD_06A3ECshgL-AkNeAUe8p_R10','10HA4Yvg8KIKpLsyFzorxqEWeGE-HPnd-','1mkjm179LhDcWxkgmkMk837R_u_fCIrcE','1b5M4_VWBLL3t_N5IbfNFffBM8lVusw0t',
+'1-q-96fXml3NLCSejBPYG8QbEwBdmeYA7','1CplxKDUh080A3l3sp5H-VyWww088TYi0','1Eh9H6iwmg_KY4CZmliUY_x2iez5g2T8s','1_2MJeandfVao6F7r8Rsy_gcwqKqZ97Pc','1clqhC9gddQo7Bjjl8aAtB0FqCcu_qfbN','1AeuhH9rK_8ugeM2jfbqcPtWAETQzJsDQ','1PnBb4H0XqzZ7KDxDA-hK8SaDNToEr6LW','1begPRxf7QGflM3mxXUJpGtzlral4Jhg8',
+'11CJj4JlGFq1nMyhUerx-ZQOWxvfD5Zb-','1QDNod5cNy4bxIYfD1vEScd5Mr8cWrESM','1cStS61ah4US6X_fUyx_SQEbLi-lVMuB5','1M4RqzQ5BmX5NBvG8L0d37xzhkqPgv3Kg','1_wAu7PaCZkH6Nm9d4HFlc2a8elaGtyCm','17TjAnzokV5_MrNYTeLO4fQXLhw0380AO','10ilti9doNT-EtbdUP-wge5T72n45RuAn','1aJUus1EH8DCntcD36nfQrPmpM8K4JnUF',
+'1ntZNVpQyVCdh7vRe04ffnHjF2xkqCLKB','10cSCSjMT1n6cgivW8oW-z94GtAz5hbEa','1t0O0WBMJqFuBkRci9zu9T_4fUJQ6Uu2f','1tpcN-IzlBeKt7dQhXD2P5il6A3C-pygV','1_hBBe2AV76T7YQD6e7R5t5Dh2hTk3bJO','1azk2ltxPWNLngeuQOVDp2_3RIIIgWRsg','1vHdjulDB8XuXPlPgXW-cTLKYR1fiRxb5','1J0v2X8tUCD0j8lmyYqQFHAyDXeNBePmW',
+'1bSZ40WizHbFooKrl1isAAXUV28mod6FR','1mGqfXBIVykvyS7NChhZ25re63IyH7GT3','1DI8USPKZbVXAh-18mOi-ePGr6Pb6_2uF','12xflExiByRagoJKzRwi0uAUU-ULnU8zB','1HGy08NTwvfQcqAlGZfTfJK5ihAJxhrlD','1PI6UsR6A-vL3Qc3rwKwr3hRIPh0nYoRD','1mLcCSlVzMkEW55gLD8AZcCRPsx3kVKx6','1J36GfMsXZHaU2dDqIgnQNdkfGWCESsLl',
+'1PwJtFBrB2m07bim_z1SlSF9o7xMFuS3v','1d1OaKOLpvW_hCJLjwzYIezTWnXHAp8AD','10W_8MraNyXZa-BY2alFKjE7tK-ekTULu','1e_ftfZIAqssbxUWkAuItop3HwZrgH3WX','1c81bPDbHNx1vpWsY7Zn159hJB-n1u9Z-','1GWdS3yu85cClYkdy8exwXGw4ywwweOvo','1L3am8GoFJZOauYV-GxlDZDDwKUncg3RX','1un3IM1xgqpvMQSa-aT76oUmbVRyDgMvT',
+'1aG05GVo7PsPjK8HZN89HrgyZnZ8TC7WK','1IwcmJ2MSgZJT87JiiR39q_cIwv6uprym','1bH1ZncTU-XfZPGZ2QczKk8bGqK84WBqr','11bDCMTm3TxsTibsVwJo62N7UhVGnzor4','19f8PtM_BdD2gn2NgK9cdCqf0UQfFJzgj','1nwuU1Xr9Mc1bHfsyb4hzcmTUdk7SI6mm','1V82fEaCY8NLfudWq8LmNnowxqXodR_Ii','14H2X6L1gkXyiF-f7v5sb2q80suVU1q2I',
+'1Qt66w7xDXyoezQ8h8tNh4rhkdqbAzyLR','1FRZ-gk4gkX8a7GtkQxcVQPKIv5Q7pTIB','1jCpDK0hwpZytG5-HnkpAgyW7X7AVzCiR','11zRu8_Na1lEv0BhAjTACLOwRNp6-ohnQ','1W9GtVfieSAZBszhAwOAaz-w1677AlsS7','1Sa-mYih6VXF9DhntwzY429Ht-WLemgGa','1vAchn3m4Fyksxo5SuJtTJyziZQ9YP7vA','1kGslY7YLxCsEHymTGPONtN9cBI8j7qBe',
+'1503wzC4ixIMyLQ8aVyWlP3VPtkMhjb5s','10KGIp4K4oYqhJdIj_9XPhzyGqGJ-LOqS','18m_UfuBLWkRlUU1rmsNXHKXYmkxZo63d','18buFoShBCKln9rL99ff60-237LvTSolk','1q9_Ol2Ad4GkD5WtSATLQumG95-sPGUEp','1XBu0mCxRIXp3CYsnO8bUhh-J1jsR8Mrp','1jQApZlqRf4cVVIa8gvUbtDt9DIYoTM6C','186qmQnBAHIcY3CNXajAWVhByRF4A6-Ep',
+'1AYR45syX1pkhai-Q3JtaGoHfQz55fmcB','1TilqSGJqoItQkrTPAZpCOMPrzrzlnBWB','1UVPvPFF3Pu7452iFtwWfHLa26yVrUVcK','1XqGxkD8S-vVB1Mj14x3wvbP7X1zeDdsM','18E-XbiFZJXaM_V0F9Sme-yxqRyXGmwR6','1KSSLg8US6oX8FcZmCU9oJ6qoN3MLuJq3','10yP74sDIj7LE--CFKCeKqc0UKDU66mOy','1IGJDZtrr3AQNjbf77il90niyfGE4bCIi',
+'1l_6XaPSuYBRF5p_1MQ7wrvXymPZ2oLyU','1tOliznpXI8ENDE8YL8UjWa3bbV0Jsmhk','1K1Fg7KU_JfTX4olW-OtZB1wUL5ZLx3dJ','1kX5Zz3bI1F3Q7tIk-NzYF08rENiMO9le','1_5dU6FFJ1aiMWd9s4gueQqb2IIwSSEt6','19cPCkCi9vofkbtOMcglM3zhnVRqGM5f8','1y5w0g3oA45av2EcueXgc3CyR9MFOGlMT','1BHBMnEWxTkx3wBnQ6MwHIR8OQSWVct03',
+'10C4SL-TsFJraOuoryU7CnNr-XlwvPBpp','1y_1Ue0mr4Ck2gRlRHJEjgCN5mm_Xe7Wq','1OWpjg_8dv11tHux_bsSJ9E9qt3jwEXal','1m8bDe2kLjBIgb1slATj5MwJ639S6im5G','1TaFbrBehH_h2uSGLfs3hYdmbBIbGJD01','1_-gm0gpSWuTopGTCrRH6POjdqPrzKbwJ','11Fsjs1N9CzwagTLO3Snr9-FD-0eikgMM','1nolAV6_ss9PZqIK84r8mziOypkyYSZFA',
+'1UezRY8rc8DTJEgT0McngVnBgF1fp0jZL','1nMPaEBX0hlcn022odRBbG7Tzv5af3nWT','1S1nocqxiEN-E2KrFqouulQVtqq4lvzjh','1otTdydAP3UNPcjRhq4ZpQ_4h98M5OSzJ','1wbG2yvan_OJQ968iuc4zgj8aHT31vc9E','14y-lR2ukpgvGioX4yCJjpUrikp-0ZHZh','1ZIuFIR0dceXhn84mKMWIvzvFkWJBkPBk','13k6N-9nERh0raEXCgZlkZY04b1V3xFOv',
+'10OW87R8pi1PHa5dUS45O8C4Kx-BkXKIA','1xoFGNp6fiRqJ256cJ_9Wm-nMTxesOIKr','1liYQx_dRp-85vt3kfMJHb6VvDKyacy38','1sHbxcRxOTw4Lc1UE7XUI49WM94ZjsKOf','1V_M607FOY7aMsim086kIg0UTV6tqGHJS','1KFKKvIF-aIcSMrGQiNBMhdyYfn1eCgNp','1PhrWJl-XlpdwJGllA_8eksOnLdJRE2yp','1i1RdhV9PrOxalv8a0t6kr1t3nQzPj0xG',
+'1oP8knQ_iUbT9zBjAd9f_gmGMFBaeXzdt','15md2o7rUmqre9mOmMx8e7hX9g82VHDMB','1bi60kk9bKHexA7NOgMyFAU-3I7Ogp02a','1nFZpGCIP6B1oi9QGU-hf2vr-QR2hKWZi','1QAOX0LY6VQftDf1q9khyRgaO45-eDsin','18AT8THIniQSxyb7E3N7ONZMTqtr_wM-Z','1V7GrifPnf9zYSBJTgiJB8SBp-Gi8PvOn','1G7KLnCoOHShXlH-L-BHxfAu-LpduMdpJ',
+'1XSc9fWv3RvEcJOaewzW0AAcpeTMzLGnE','1RRKDPZRsjxjIKmvmC9vJ2EFtenI6HR9W','1tzQFcRt32CQ5zLqBZuBfmbtxnnKZlWRp','1Dro4lsodfkTiemm_uFYVqGkmUCLYx7-6','1XLvkhfm4ctr5Fk_TIFPsFLp0Sbp05jmM','1EYU0ICXiR3yTI2wu7x5J-J3AXUndNJ-U','1wvwtziYqHbWkJpM3r33y0PiovfltsRrt','1fUOgOFdV-ea3DX9JQegUjdqzoNjOphgx',
+'1ZxSNaUBPATPm-0YPRw41W3rIFnuS3EAU','1ys0XXcBP_lOXEA8qTAvGi1w-6k5ufbgb','1nwnfJLHfn_s-ekw7SduXQM7hpmKGv5L3','1QdOckIJS7lO9guqXjPtjZNZSf_HT4TAZ','17gocxS-0Yf6v12gtxszlsWLlmE9LCZEV','11IyBcq0N2qGdVEAi0FYFpvgcAKdmY27h','11qBn_tyFGAmrAfFsabHzTQCqcMwA_ID7','1W4e7BgxfJ1T2CygJJvzyTimBli3yyAMz',
+'1L0SGQt_ZsHyf2iPYaoGjZLSuiyQkLQba','1riqsMDSMScJ7m75twRW1LCnjweJlAR3Y','14Ty3xkHRVLTkwh3fifumc5dAByHLgdqX','12pAQUXzvOeQ7kA74AYqx0Hl_aUNIO7sh','1ii62eaxEC4VarAokTnBvsiRyV1rEpWqd','1BCqBuMZaVmcy05V1Br57j9xWjhJOWmp7','1RFoFeK8XSFOt1L-S4r-K9AYA-k1EKRqY','1WR-htjXdvUS_awRpmhjVNCp190Znbrw_',
+'1_3Lj7NoNXyPipdk84CMyAbkZKnCjVrNh','132D4TlmbafsWDRufRp0hKOga1oFoFWZg','1l49sPNvjJkQrh5ferTdTBIawluhLEhdH','1oyhyxI42WGwH2qQti8Q3pjXfL7LFaibP','11L-I7trfh7piHS2GkCZxsp7cT2GNbCUb','1AciazPyV3nxhtV-6mmEmd0JooFLpkCRT','1qyrU3L-0YHkr9i2Aj0x-SSBZsxUY2u9G','1EaI-6i_YULOnTT5QRaCkh3KXmb8xt1-v',
+'1x4EYfLcPHuIUyRcPSpnAqpRUxkVNsCEa','14CMkeVjs6AnkXY_mcCyrVnu4goG8hB8T','1IwbY6Hh6bFp6Ec5yLh6ggcf-brhasgyo','13vkNQxvqGQcHog46WR_CH1P6wSPTl5PO','1Vn3PMCKimAuOTeXWewImJo4v0pGubopk','1601QlIO8rHA4u3ilsWMzQoSo1rFhyuVX','1BhXmLT0rFL_RBKsP83iXDoQ24aa7nv9Y','1-2V29ScyJcTqumu4l2PFRwxcwJNNYJvs',
+'1PKNfF2eGLFPygbjpM-SRASveKgAWyVj0','1_AsuR_Kkq-MtSAubV9Tn8Me_A-4SSxap','1eKIKs_8vHAIIqEo0-WEhPPk3DzNv4OZ-','1QN0v4bmLRPkRtxdxR2qpmZtqbnXBcNnj','1vGPw4PlALLqigXuT2Iauz3pjtD6QKRZn','1ehJGlNG8rr2TKcLnxMiUsKx9EyYAJLNB','1xG0vbvbMrIN8d6JRSGwxkWB7NhhYfuw9','1NwkfMINo0PvZe5N8gcSdNH3Hut-wJqcm',
+'1nOIOx9IyaAOWNofMLqvV14HVfnBvc3yn','152dn-xfrK1GPeqyEBOLxjMreQp13Rs5Q','1E_dfLRXZQ-Wb0npUvgGJ1q0BpdS_kef6','1u96HLtgyuy_2iwEdYlCx3SHhjdr4BCdI','1hBOXem6cXwHCUFQIsXWN_HpSRb6NLU6p','1ed_u_bYbzRvmrmDo7nZbUDZzLMoyaI9W','1eIG2a3b9oPeQi0s2Nhv6ym8UnoWzpAu1','17FkL6adG9n1xscRo-pmsJBsZ6Qpm9WJP',
+'1EKaQXO6zBveWG88Rktw0KMljvG0dkMRf','1Q63tTol60zkLkp50e4CvfEQW1-oRB0ds','1E3k9uIc_UNAxaOttNDGGhuWBfLgV9H23','1U6EI09qJf_VkYbYz-KybNkZdcAfKjWPg','1ByGFlTYsPJPcABe6whQJMtLB3fj8mCS2','1fXN_AzSK8dh8wTIeKWz1Uws9R8oa8Ttx','1JloS82SvmcQLnMhu-4RtISuGDAm6Osdc','1xsSRmkbT3mGgq_bVvKcZMHeKyixiuBgF',
+'1PEUznBuANH5CUcrunRXkOd600wEGnV47','1WIO5CAf20Su-Ds27c6xjW_lnlL3ecpRi','1ajyaegDZxIUX28BplnJq54L02ov1X__R','18FB5M6wepoDMW9kqVm3gVbj5o9-2WLWT','1nHrl9VI4pl9S3v6UkZF4bDjw8nSbaRfQ','18h0Vp_uVsM8zTNlDYNGymmfMnVbiFWvn','1iYjtGjl5EPmUS00b8vVGgefum_EFv1vq','1Fr5oomn0k4iKwy3vqi-5yoMIPMp8Pl9f',
+'1BH5AQ6pvWTZYsMshGoOiLgsNzGIG_hCQ','1V_rtwl81P_IkLEzDqLxIQZpR4sX8G1Ws','1JRiwmgZVv9GnXxaZ0b2FA87fEp3Sjycr','1ji5Y0kJQhHKi2R8YZWad3OJYWx-Zgvzl','1N97RwQJQiOpOr2WKGjfH0jlVejtCcpN3','1nz0AnZuM-pqsv6j4e-slGtQHjetDGWHD','1IeZuwFDRBQtBTaVVbUV2aE3HHR5DsEiR','12J-q6DdnteV4VY7fXl1cyXjs8wd-Y8Eo',
+'1UogOhYKsD2nCLcZtYhFYiAUgq615ZLuJ','1XkP5zfVbGkAmKTgm8Cp-bPsXNr9Kcx9P','1re1McBRKhhxTYyAgsEZ86JLpn13pDR9y','1pEuhFPaWUiFS2JcpYxEzNBdre3Vkpmuu','1wZWZ490KbDSbEckiYETtO3g6KUBSIt51','1nh9kEAtsmlVW_fSx7mNebb3a8JYSYKpF','1qP6unA2fnNP7so-U3LWqQUVB3ZV2ErQT','1VFupZk6b3wtT1xsALwCTES1JR1DBSF16',
+'1ac_s8289ajcGczMQBlZE3fIG9ge1-pZJ','1NAHtAeYmCksLZQCYC6TLcdHtar1Pg9c1','1NueCoJhpif6Y-iNQkVbVHwfYFPip329v','1cCjFzV-Y_qUoW-Ri74YKUkdk0LYOA9n8','1XCjRtfy9wIqRlgmLoktxawUKXVEMSm0h','18G0TqFx7u4jLgialL-txG6yVs9g4ejcl','1niUb2J3QhSOI97BMizSZKbcJqpvcabz_','1Yn7_zNYla2nnlBuV8O-SofcH462497Qh',
+'1xvVPazMsozJa9Mm0s-tXAqaQb2ODLAk9','1ab8ulonhJJwsMD49UTeMw44ZE09VVO7j','1rAxnL-XHIFC0HT-oF_j-xQwLRMqWjxQA','1HICu0GGV0nfdyBYeawz342r6TVwse8XU','1hG31x7S-0V2gUv7OTn9PMmnvDg-ZqvHE','1Vt3cE6ST9hQSodxb3ABL6C-hjr_efrDH','11inR1mRPAAKYqw-D_kD52N9gczEObmRV','1II8y65nCnGrDlByykNkp4x2lGwMF_0cl',
+'1h8KGx5IoVnIeAHeRFZiVIY-XFnUDQnEi','1VtZUFd2fCOKft8_Sh-p2LCMXLHoimetx','10aXF-R63UMhaMgNu-f6git9XAU3DFiOA','1m2tmDxF1d0L64XGFdxBP3tXU0Pgs8RG4','1lBix76lTAL3v3tSF_mOxNwouUgAaoPJ_','1PVlJ8ET_oocN5ecOU_R6pXsDvc8lWfHt','1CakYzr37sZfTnziGVrZ9yZooz6xVdCjp','10H1PP8-9cyKNtM3j2q4DHnvBo8fWXWlT',
+'1HpvtLJi-KiIsKh5o9wo86_-NN1Oo4yCV','1xIXPa-hXpo53UowEv1vImDHCeOpAduZP','1bfjUS-l-dc2z8AO6GObdAhHKYcQuaB-p','1vaD6Bb9ykR40d-trIlfjVSiVRxolOX_9','1HZ8NjhCVpIXQvqmtBnlF5j29eUsqcwAc','14CSM3Qi93D6coQ_MiwIw1UgyMfe51JwV','1NubgIamrvCbIaXnUF4D6ZM88rT02cQBv','1P97qS2CiJRDeGXtEJLu8wBq7lTV40KUN',
+'1ikAP0qTGFy-XRcuEldOpmb-Hm0ZIZZGB','1_g2B4tPzdta2FGpu1umXwL0QikrdNiA6','1AWz0KaEalxTB6SkbhEk910kQh47fm1mi','1l0R9zISCyXnoz4xCe4-NW2126bO7uc2_','1yTzUOXY_5Ske9drfeRUDW0R2589M675c','1eTqc6MlKCO-H8yxIbACQDGWgj05r6J2j','1nDEuj_y7XARtDe3T7GLBahW4Dzx3ZUsL','19wje0YhT7sTJcquNg_qjK_WbW8cZlHtK',
+'1THzg6DJpA2YUigRBcCxn9-sLg615GrpR','1u8ujePHQSp6Xk0NgjNFLRlk70HwwVYnT','1g1G6zznyP6gXYr6FZzTrS69S4doI3fHE','16HyJ6H_QSKp6CyJ2DwDNZ37R64FEtdfN','10lRsWG2kAqPURhV3xhKi_YD_CRib0Vsw','1g2o_ZcJQ-jY2dFbT3ez6V-qTgN83lgO3','1MpzuC6pXLNgd_DTeRBrDOnaQRm9li0yA','1EAilTjmzWoxBsTHm5AOOS55BcdnvrlZA',
+'1wp-crU3QKZ-qT_UvwKmEi344dQkX-PpB','1SvvZ3ZnKn29UhPU-7tD0EwkZT2tB8u4v','1aUQDNfurT5yTf2s9SVMnjmKDpDkXQYVn','1ir4SACF8IWSavUMwgF8hVGQ4Ivjmr21t','1oOcumqu4BA2kR9IjyoWhnaeetmsge4kI','1tKnlc3OGg8FPfFCt8HQz_J7MidjsVf86','1owezGvT6cVFKpF_7w_68jrIqAgvSZcQc','1wwjkqdqFbaGHTdGLW1kcAaQQneInL7YA',
+'1XgbZsJsAcMPqM7xouvanippyZ247gs2I','12WD4xIHNmkA7UCgayqX7DciLVy90Ml6M','1spRWAYGPrLeS_ns703DomMsJfxuF4jhg','1wnOD_QX2XkRTAwRD8YOLUgxtSZY4djq5','1SLowkgD35oy5Lrci5A5RWPv_9HxlVFBY','1rVAAAwD80ic9raj4k_aRGIoTJFVsPw56','1uJqhDUnC7x3oEWr3gBfAeg_x_m6DNnwh','16I_Qoq-zRMCA1R8B1wAJUimP7ARVnAVZ',
+'14J4mPJNg8Mm44_D2IVDS85Dh_STuSYtR','1L9ktYhYXjpt9ngqL_GUJJddtUsrWc5sH','1OKYhphMdOYbjTeIYb4UG9N5HTDrqt2mn','1BJXd8gUlw1lNQ6Nxbe-9KknXaF5SgBJM','1asOSVxVXpEYY4sjR0t4ycG6yrEsqNg98','1ndaRwz0cYoOLMIx6BZYxZhz6KL0Q30AT','1qwJpJuM89KuxvMORfLFeqxn6UHrNAffz','1w9fY3UPCz0CJHa_dQ-KYm2uRCZZ90zSs',
+'1wOGKofGZicdIDzHgRkEjcJH1XqO_pM1k','1NKABSG4UgZ4np3Z5DPRUEaFSWIiit27w','10PEVbP5uyW1YQRIGZZjdI2M2HDq-wJN9','1H4Fbun_-QvZV65OoTV6x3E8d_Q54MCUn','1wDBUIKbMPab9dpZjFlKsWYoPfz1HHFhW','1W-bRb6HD7i98n7Boy2RpLHAfKiv7yWDl','1aTB-5DsoeFTAC2rwlK4SOvxlac-O9j9Z','10VUQOfkGjOp4gY_zg17sORj6g56NG2Oi',
+'1rUB-nzSYRXD5xmPZerqhsZRJvwM38ojZ','1p-uBFnAmAzKle5OeakAVX4UivGlD1hcZ','1m1iQlt-z_YFHwoW-cI4Lkp_j66e7dfZY','18rLbOaM4pcifFT_l9ZwGQpBZDjPg1X1G','1YpLEIsiOZqf_ZX2lWI6ifiIuMASn7RDc','1v7cq_7_7dk14yB8svgOBqoOFwBKx_n_Z','1fOx9PdSRGsjA5th5gFYEZFFqbZ-NCxA5','1BODm-xVABMh0N_w2189l_GlhUAaqaqTQ',
+'1SDxv6ZXDeosPkMTa7ZaoursQ8bod6NJu','1yJSLSJj-wgXv-jB2i9hIYFAjORCF_eOw','1qJOGIwDtj9wELEe2fJvRerMwrpL6yeYB','1DeGGrycFjLtCiJR24imQVg5NOZWFpiS5','1RplFOR1t_xNgIbg3ub7RQYDE91mw0NTT','1u5NDh-oFBZMYk4vluTerLIG_llY2iHpf','16Zj_9e2P-1UDCIs_hfgMfwzFI9aBkD4u','1h90oBNHJeCTSWpkyfiyXkPV59suW6KL-',
+'1Yo7ldV3gtsqnKUhjHTXOz2dVMF2HQHAG','1pELT1_kuxzL5L6KGwvpW-Lo-0kJ_6u1n','1flVwGf7KMtT1mkS640NIvmzDxdF3WeSB','1WRjYOJv3UnBuI3FwlAWPRRO0SqXlC5NV','1picomFGwEHxGlMOqYJ5HrI1W4vKb5Q2q','1vI5DABD5S55gQRKR7MK6XkzyZQgn8MqL','1_IfIbWrw2HNsMlv1YU9Mk4lLnNZEHr3K','1K2RdENxwgBgHfylUO3AMJnFfSIDaMtMY',
+'1nG7DF9R2bsfF6g6zsGhMBSUp90b-Z_5s','1oGskbXr_IOfMHlZHBVur9kDkArIyUoug','1PmTrK1XepT0zXN14g_XV6cOMX_rt94sd','1XiBWt0aA08jBSuYVORyV6itMdq3_zggE','1VrT6eLYcSEert3AuMxg86d-GjyLOKlll','15GBS9EXM61AAs0kXY9s-jnWUnr2bBL5p','1L53K7jhqty_141gMB0K1Saw8rhdvMjzh','1kyY5A61vtIgwfPiQr-DG7UISp0BJbPoA',
+'15xb3LpF2bLQ-wCCqyGkrLtYnhKMkIJch','1UCvZaenEY35uCS9PIGdV_IYrtkIu1Kyi','1eOfcS1yqbt0YalxJSJCVh3M2zBNIoq_y','1amjH8LMtnkLS96iaKiKbSNDg1Ni1r-rE','1FJpoQ38nLrncoAx-lp3RCvq9Emiw1NEs','1avk-JnTVUCVEP4m_W305OgxGLLv5AYHs','1gobBB1-fDUA1WMbtIpQGLSiIp-OqXoHJ','1nm9OZFDnRJ7gYmXRxx71_u8_E8di-DMA',
+'1Tszglc_MQn_rXcIaBstKk8JJKcIdKl6g','17pWogAKLYy17MDRodVXsGgWw9YYAWWag','1JYMb0_3qc45einbViAOruvll4kDEarPA','13NZZSk5gab7Ncd0SDZhX6A714WInRjMR','14plnZxuGziS_k2bFl_q0ET65O1wz8wYd','1Vt4eL5LCDZdcvUE_tgChhQWVdBmLG3M2','186yJB7A3ooKf7cgy3XuWqwoTCRPUkukj','12GXCFbv3DGGO5EQD86OGh01-4OEFIHgJ',
+'15WQfWV6l69WSdLYVTkYm0n-HNO9D2qc0','11w7JfA0PNsG-WGA6jCL69zCiTZt2HUm5','19L0ToEkstNnCliHWgLd7XsshVFGeAU_g','1pdNkrjKR9tgHbFsG8ucRLCu7-3bwdp5y','1nyhrRM--ghsSKsewBMxEX7cLmsU8geDC','15__AUkPysp91o91sABGCV0RE8j3R6U-6','1XiDIyytgaVbNIftWuaJSCqeIjQYVRzZn','1h0nl-2COeZJ7HEcVvcEz2wPiasudbA2M',
+'18JTMScYa8wcye9gW75Oq5Jqxp6YOCdc6','1Ll-ZbpKDCC11N_LeWvSYYoNS5gOdEA7y','17fQLhR8AwQuz98Cp_nM4aM6ZJF43s3T8','1DI62uj7a3TCecTU5qVEY_F9To_Pa0G8g','1XMVEtINlNJQMXGIQVjqClxak2jxjxFy3','12xHN_8zCIvFuZHokIgMxEHOngUF3zrrW','18AS34LLtrUM36skzsjHmyMZ5OZJRJKjb','1qlYWqmabmLjNFVOBkw9rrG8-CuZXyo8H',
+'1y6wtBc18v8Pl-_3LXFgI_AJx1ICxaxPp','1uatXC14CGXYYUAsde3VkxzxbuuFf2eab','180kyZi1hPl4jFQxDDODGiAONdc1OhNAy','1vq8UVbrkKajbbhcZz6_eQt-m_3w8l-em','1SJW8G9Bd_p3wWjtyHgYxWczo_s8Gwnsr','19wisI7_WswOH5zRE23J3XouUDHHV1x6r','1_CowBRovJMwYH9MVfKau05Hl-72o7hz_','1CqaWojSiAEFeXaNEUuQynmd5opcH0kl5',
+'1zgbjybs7f1XsMDffiC-kn-QAMcqahT94','18Fl-RXhV2vf8Coi7OMperZHemUN370SO','1-LfJiSN4gqyfyCePMR4TPAgKv9pUM0Dl','1kpLUn83P05xKfZCbn-UJXLKyKDFEyqxU','1LPtFyt3CTFGgQwHC6VnFxXwlvJGTWFO3','1ZLQLXiB1bzaCn-k3AL6C7cdGDyDIU0St','1-LL5tOBaM8OjQW796W1JBW-U0B8bjHS-','13PrxlyAU0ka25ouHcHTMHWzprW7cI61Z',
+'1EhrA29L_FLODQ6zgTVYxh7z2mkdqK4jW','17da0Y5JQDvMBDuKYm_HNA6ZHQQAlQE91','12XFoe8YoMwRiBTH8Mt8b1IYe223DoV4i','1PSd75jUX1QTTcV5flWM9_O1Gj8h-ewoM','1igD0CbekrgxfmuyliW7oba93YiIx4gLO','1x_7IzOfcICZpWMNIFpusCq0grLgnG9ro','1FT5-zpIZET4w1AKJ2-WRQzpBCBl0OGvy','1KCzZUWUudv56uf3upmqwE4dNuqP8n8uh',
+'1AjC6zszo9OXwUvorcnRLXcuzmtw7aiPN','1GrnkC3zygDPK70YyL7iI4pdHrwxnD9UL','1m52U_g_ZkssRXWm6rtETnZHKRkc4tc6s','1appoqsGlrUacwFQFK6Xokl8Cc8Cwzonq','1n8PoGBcwggCojRyJloyPOG-tPRcIn7og','1E1ZV6e7CqvhauEtgKdFmsSCzIpxu2vOJ','1v3pqbAca1bVYqXrSJ_jHQarIVQsrqmyO','1jqDG8I13xDOs8QLlY3V2eefIp869Ic-S',
+'1rsDObgWmDYYWNivrrc4FRSb5DHxRT8-u','1R0ErIeSxaIWOZ_3rDsd3ZPfbBYfOOK4j','1YiVIXzcvbqihEYivvqmVkQ-EUynV4vhU','1UHdNJ-zWaEDGfSS-LkSegqK5pxmCKkYd','126WhEI85et-TCgUXffUPpDIHtuVZ3vOZ','16KJHxcfiWZAqoOjCzgOVVWaPdlml-YOH','1tnFsJON98ZsZWKC8GWYl1uRjXBg9e0ky','1yqls-URR4ikB72YHY3mmEuAqZPe6nTLM',
+'11KS-qxaKo6F2AK8zHd00fj53x4ld46xK','1LszEyyijShpqXMfDJxtq2m_VQ3k9cblM','1ChnA549z9uslqBq8rKOTTnr5k6WY_POV','1M6aSYS6hY8dwpTlnp2FR7s9KKEymE2IM','1POMzUk4QOdy2yWHUT6ACEwF9tho0bs1T','100cF7lGR3do7XFTaS7tpXOitNF3cKX_E','1I6khbzi25ItVD2ZwBlLJ-WJ3sNipzQC4','1wd6cT_8ka61NiF79W5Q3N37YMVQt0adF',
+'1flcNC1eQEkfanYlZRymIVD5CjKsHwiCM','12rvZe6J_I4hVSJJl3hjy52XZC_cjCz9z','1Xs0Blubr7jCJRxcOMRq8KNaQeYY3DagL','1w1iJP3R9oxca949xNzDpjjv2vnagFunK','1SLnegY3qsyWgpiDTjKKTaOB8z705IzXL','1M8JNgakvPykKNWzgSQu9nsoXU0TLGdzg','1zJigmE8csyg1snWgWKk-WtXEexRAP1z1','1gBFWqlePuGpNUp2-EcOHgtdi6qOa6Elv',
+'17tX64MZ8CZQOshy-tPm1ZsPLpcLUcB1X','1LGbUa2cSL6ozfzIpxl3C__8aQLqrBVtr','1lYDh0IMloYHB_r_9r_2yMTsJ-mrJljTQ','1RHhWcG_0gFBrOi4QMoWYFcsPZO5U1wC2','1KPoJ6XxubINbVp1PnCNbe5khOe4mfJJC','1MheizmA9zSNUlgrs8j-97SKGH6nhbmjs','1F8GtGoF335mu84tmJGmZ-3kQu1n1RFV1','1adZFWICpLKMZfP-G9mZoxNZ_gnWuMKNK',
+'1JsFTu3nyNliB3_heBnbO8O8Iwit95kFd','1qBtVyYa5rO8JKahS7p_NkX_HzTMhm4BL','1Rt8tpXrOCJVonhnELeqehj_nkBMhRJsN','1ZBVOZSzp5YnPtCnXx7pnJyWBBlQlqIeg','1kkeknbuv-kPssDKtnOiBk6svkwIzVIco','1vWQxeqJTCFVeoFIFAUurA3LgaeF8xrMK','1bgm86QmvS9qkYI_TBwl3d5SVVto4oQ_F','11QGuoLiHk3eG4BbWtTl7W-PTwcywq7xX',
+'1MYA3ET4vch1-wg9vLKwU-kYwz0TvSXEP','1_gfi710eN3FCOD1RfKtCm820uCJxTRJn','1gwCJPJ7z15uV6uPKr76vOiUIoMfgX1Sd','14Jj6phlZBkhhtdImw8QZhka_rIcJQAv6','14HKA9wJe-CRjP6IZg2Flp74DPDQIh_FC','1wzbFBUEdZN-3VWorqS0FO5R8Sy7hUVie','1Aaw8TSzZiQa_0B65_MpPEahWtxGCoYQG','1_8cmgkd28X97UXRc4P272t4yV4aqxFwx',
+'1Dmr3q57xZA4QiN48P_3JClPV0g6Nupdv','1I12flryfH-j71QlZhCO7HjYPFzJ_6lYb','1smZfFpFo28mPe0TiPaoTaoMilxlz8Ilg','1rGauw4Qb3IYiIq3PC5CWdqKMVQAGMe12','1cpS-19ml4juuX2JkrpgrMdmww1CxX2AR','1Y2n5dgo24pcJ5uBgUB8T_KpC5N1UUHD4','1st92IjSr_Ls4vXiWODTseLVU0xpBwK06','1vmzyynZUcqVXOpPxK7TR8e5_P00UE7N-',
+'1vBZ5GLdqbr4MqAP_CgaYP70IsBYrHK98','151ke8sKJhYFoHAIYY7YEJ4Tj3L4euTtr','18XMzPZD_lgsvST9SsWB7GTlg7Z89CZag','1LQhrrLs05SvNerVAJ7e3yDrItHEFygF0','1wZygfvull6e-_7XyI6hOmCx_OTksh6-h','1-0C6QtRDZm0jIZ1nrkg3EvrXAL8NcOKT','1-4l1Lis94AwwuAVQ-eYwSd384DGMByZR','1cx0FVT6QENRHAeVJiNaREo0UuXQTgIxE',
+'1ybyG1xNrf6Ox_pv1OWAmvlHZlyDpzm_A','1KcdO4ubGHZugclcYGNYLZQXM8rYAyWfM','1Ax0pTvIPl9HrGV32seDZxuKaQJWlV-Se','1YybW3yQBN2QGgxLcN-XBa3rQfb_XulhL','1Smwrl3CRDiTcGRhSUiQZuB3ueKYOvQE6','1BTFigbC_paOK7WNnuPGxkx8AeJ_5MR73','1NAqK1jW0ta8CVn9GXAkzqZNmawQs4LdQ','18seCTfjDFuVdyXdLsoLHochrrQoVSX9v',
+'1Sy3kdT_RJ86FfhO-WXpQnn3tyaMYBqL8','12wmDaDDilxczcJSd-u9CrcpYi047xigu','1L3yoyH1zQaT-9m3llK5ae96x7uBnCrRh','19i7xwbZHeHcnVI0cw-vY416MzuhSRkSk','1VM2_9Xl0MHPA5RBGEAbW6QL5xT1FI-lg','1pehZV-7PeQaBQ0P5H1rYvUCPaQiaFgjP','1HdCK3UZVWh1WDlyPLYrJsYbcatA-DWUY','1jxvBu2FTSSRzmgHOAQqkAGueJLZ8-QOc',
+'1anJMz8E2X4pXfOuHeltTlasp57KIIk43','1v826yfNvqpjr47ee6J_MWukxkaAP3Rw4','1Wl-e3xg5FJP4r8T41RpLjNxuTQF4tmBU','1hkZJRan_ezVkR3M1H48ezyThbVxx7PDr','1yW9nir-_6cBeM1xOk4zlUKRlP6WAqEV0'
+];
+const FILE_NAME = 'pidoz-website-covers.json';
+
+function cariGambar() {
+  const out = baca_();
+  const start = Date.now();
+  let baru = 0;
+  for (const id of FOLDERS) {
+    if (out[id] !== undefined) continue;
+    if (Date.now() - start > 4.5 * 60 * 1000) { simpan_(out); Logger.log('BELUM SIAP: ' + Object.keys(out).length + ' / ' + FOLDERS.length + '. Tekan Run sekali lagi.'); return; }
+    let f = '';
+    try { f = cari_(DriveApp.getFolderById(id), 0); } catch (e) {}
+    out[id] = f; baru++;
+  }
+  simpan_(out);
+  Logger.log('SIAP SEMUA: ' + Object.values(out).filter(String).length + ' kereta ada gambar. Beritahu Claude.');
+}
+
+function cari_(folder, depth) {
+  const files = folder.getFiles();
+  let best = null;
+  while (files.hasNext()) {
+    const f = files.next();
+    if (String(f.getMimeType()).indexOf('image/') === 0) {
+      if (!best || f.getName() < best.getName()) best = f;
+    }
+  }
+  if (best) return best.getId();
+  if (depth > 1) return '';
+  const subs = folder.getFolders();
+  while (subs.hasNext()) { const r = cari_(subs.next(), depth + 1); if (r) return r; }
+  return '';
+}
+
+function baca_() {
+  const it = DriveApp.getFilesByName(FILE_NAME);
+  return it.hasNext() ? JSON.parse(it.next().getBlob().getDataAsString()) : {};
+}
+
+function simpan_(obj) {
+  const it = DriveApp.getFilesByName(FILE_NAME);
+  const txt = JSON.stringify(obj);
+  if (it.hasNext()) it.next().setContent(txt); else DriveApp.createFile(FILE_NAME, txt, 'application/json');
+}
