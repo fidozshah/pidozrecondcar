@@ -191,7 +191,7 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 .gtrack img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 .gtrack svg{width:100%;height:100%}
 .gbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer;z-index:2}
-.gbtn.l{left:10px}.gbtn.r{right:10px}
+.aubtn{margin-top:12px;width:100%}.gbtn.l{left:10px}.gbtn.r{right:10px}
 .gcount{position:absolute;right:12px;bottom:12px;background:#000b;color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;z-index:2}
 .gfull{position:absolute;left:12px;bottom:12px;background:#000b;color:#fff;font:600 13px Inter,sans-serif;padding:8px 12px;border-radius:999px;border:0;cursor:pointer;z-index:2;min-height:36px}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:thin}
@@ -454,8 +454,8 @@ const img=(id,alt)=>id&&/^[\w-]+$/.test(id)?`<img src="https://drive.google.com/
 const photo=c=>img(c.cv||COV[fid(c)],title(c));
 const uslug=c=>c.id.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const thumb=(id,w)=>`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
-let GAL=null,galP=null;
-const loadGal=()=>galP||(galP=fetch('gallery.json').then(r=>r.ok?r.json():{}).then(j=>GAL=j||{}).catch(()=>GAL={}));const PL_DATE='7 Dis 2026';
+let GAL=null,AUC={},galP=null;
+const loadGal=()=>galP||(galP=Promise.all([fetch('gallery.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('auction.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([g,a])=>{AUC=a||{};GAL=g||{}}));const PL_DATE='7 Dis 2026';
 const POSTS=[
  {k:'gred-auction',t:'Cara baca gred auction kereta recond',c:'Panduan',d:'2 Dis 2026',b:['Setiap kereta recond dari Jepun dijual melalui rumah lelong, dan pemeriksa memberi gred keseluruhan serta gred dalaman.','Gred keseluruhan biasanya dari 1 hingga 6, dengan S untuk kereta hampir baru. Gred 4 bermaksud keadaan baik dengan kesan pakai kecil, 4.5 sangat baik, dan 5 hampir tiada cacat.','Huruf selepas nombor ialah gred dalaman: A sangat bersih, B bersih dengan kesan kecil, C ada kesan pakai yang jelas.','Minta salinan laporan auction dan semak peta badan kereta. Kod seperti A1 (calar kecil) atau U1 (kemik kecil) menunjukkan lokasi dan saiz kesan.']},
  {k:'harga-otr',t:'Beza harga body dan harga OTR',c:'Harga',d:'28 Nov 2026',b:['Harga body ialah harga kereta sahaja. Harga atas jalan (OTR) ialah jumlah yang anda bayar sampai kereta boleh dipandu di jalan raya.','OTR biasanya termasuk insurans tahun pertama selepas NCD, cukai jalan, pendaftaran JPJ dan caj pemprosesan.','Minta pecahan OTR secara bertulis supaya anda tahu setiap ringgit pergi ke mana. Guna kalkulator OTR kami untuk anggaran awal.']},
@@ -552,6 +552,7 @@ function detail(k){
   let ids=((GAL&&GAL[fid(c)])||[]).filter(x=>/^[\w-]+$/.test(x));
   if(!ids.length&&c.cv)ids=[c.cv];
   const n=ids.length;
+  const au=((AUC[fid(c)])||[]).filter(x=>/^[\w-]+$/.test(x));D.au=au;
   const slides=n?ids.map((id,i)=>`<div><img src="${thumb(id,1400)}" alt="${esc(title(c))}, gambar ${i+1}" loading="${i<2?'eager':'lazy'}" referrerpolicy="no-referrer" data-gf="${i}"></div>`).join(''):`<div>${car(c.s,c.hex,1)}</div>`;
   const feats=(c.f||'').split(/,\s*/).map(x=>x.trim()).filter(Boolean);
   const others=m?m.u.filter(x=>x!==c&&!x.bk).slice(0,3):[];
@@ -560,6 +561,7 @@ function detail(k){
   <div class="det"><div>
    <div class="gmain"><div class="gtrack" id="gt">${slides}</div>${n>1?'<button class="gbtn l" type="button" data-gd="-1" aria-label="Gambar sebelum">‹</button><button class="gbtn r" type="button" data-gd="1" aria-label="Gambar seterusnya">›</button>':''}${n?`<span class="gcount" id="gc">1 / ${n}</span><button class="gfull" type="button" data-gf="0">⤢ Skrin penuh</button>`:''}</div>
    ${n>1?`<div class="thumbs" id="th">${ids.map((id,i)=>`<button type="button" data-gi="${i}" class="${i?'':'on'}" aria-label="Gambar ${i+1}"><img src="${thumb(id,200)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>`:''}
+   ${au.length?`<button class="btn b-line aubtn" type="button" data-au="0">📄 Auction report (${au.length})</button>`:''}
    ${!n?'<p class="note">Gambar unit ini belum ada. WhatsApp kami untuk minta gambar.</p>':GAL?'':'<p class="note">Memuatkan semua gambar…</p>'}
    <h2 style="margin:26px 0 12px">Spesifikasi</h2>
    <div class="scroll"><table class="spec-t"><tbody>${[['Nombor stok',c.id],['Model',c.b+' '+c.m],['Varian',c.v],['Tahun / bulan',c.ym],['Warna',c.c],['Mileage',KMs(c.km)],['Gred auction',c.g||'-'],['Kod casis',c.ch||'-'],['Status',st]].map(([a,b])=>`<tr><th>${a}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>
@@ -571,6 +573,7 @@ function detail(k){
    <div><span class="note">Harga body</span><div class="big">${c.p?RM(c.p):'Hubungi kami'}</div></div>
    ${c.p?`<div class="two"><div><label for="d-dp">Deposit</label><select id="d-dp"><option value=".1">10%</option><option value=".2">20%</option><option value="0">Tiada</option></select></div><div><label for="d-t">Tempoh</label><select id="d-t"><option>9</option><option>7</option><option>5</option></select></div></div><div><span class="note">Anggaran ansuran (3% setahun)</span><div style="font:800 28px Archivo,sans-serif" id="d-m"></div></div>`:''}
    <a class="btn b-wa" data-wa="${esc(`Salam Pidoz, saya minat stok ${c.id}, ${title(c)}. Boleh bagi harga OTR dan status unit?`)}"><svg class="wa-ic"><use href="#wa"/></svg>Tanya pasal unit ni</a>
+   ${au.length?`<button class="btn b-line" type="button" data-au="0">📄 Lihat auction report</button>`:''}
    <a class="btn b-red" href="#kalkulator" data-price="${c.p||''}">Kira loan &amp; OTR penuh</a>
    ${c.l?`<a class="btn b-line" href="${esc(c.l)}" rel="noopener">Buka folder gambar asal</a>`:''}
    <p class="note" style="margin:0">Harga body tidak termasuk insurans, cukai jalan dan caj proses. 8 Tahun Premium Waranti &amp; 2 Tahun FREE Servis.</p>
@@ -586,13 +589,14 @@ function detail(k){
  render();
  if(!GAL)loadGal().then(()=>{if(location.hash=='#kereta-'+k)render()});
 }
-const D={ids:[],title:''};
+const D={ids:[],title:'',au:[]};
 const goSlide=(tr,i)=>{tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
-function openLb(i){
- if(!D.ids.length)return;
- const t=$('#lb-t');t.innerHTML=D.ids.map((id,j)=>`<div><img src="${thumb(id,2000)}" alt="${esc(D.title)}, gambar ${j+1}" loading="${Math.abs(j-i)<2?'eager':'lazy'}" referrerpolicy="no-referrer"></div>`).join('');
+function openLb(i,list){
+ const L=list||D.ids;
+ if(!L.length)return;
+ const t=$('#lb-t');t.innerHTML=L.map((id,j)=>`<div><img src="${thumb(id,2000)}" alt="${esc(D.title)}, ${list?'auction report':'gambar'} ${j+1}" loading="${Math.abs(j-i)<2?'eager':'lazy'}" referrerpolicy="no-referrer"></div>`).join('');
  $('#lb').hidden=false;document.body.style.overflow='hidden';
- const upd=()=>{const k=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));$('#lb-c').textContent=(k+1)+' / '+D.ids.length};
+ const upd=()=>{const k=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));$('#lb-c').textContent=(list?'Auction report ':'')+(k+1)+' / '+L.length};
  t.onscroll=upd;requestAnimationFrame(()=>{t.scrollLeft=i*t.clientWidth;upd()});$('#lb-x').focus();
 }
 const closeLb=()=>{$('#lb').hidden=true;document.body.style.overflow='';$('#lb-t').innerHTML=''};
@@ -640,11 +644,12 @@ function route(){
 }
 
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-ct],[data-vt],[data-j],[data-r],[data-gd],[data-gi],[data-gf],[data-price]');
+ const t=e.target.closest('[data-ct],[data-vt],[data-j],[data-r],[data-gd],[data-gi],[data-gf],[data-au],[data-price]');
  if(!t){if(!e.target.closest('.ddw'))$('#dd').hidden=true;return}
  if(t.dataset.price!==undefined){if(t.dataset.price){$('#l-p').value=t.dataset.price;$('#o-p').value=t.dataset.price;$('#l-d').value=Math.round(t.dataset.price*.1)}return}
  if(t.dataset.gd){const tr=$('#gt');goSlide(tr,Math.round(tr.scrollLeft/tr.clientWidth)+(+t.dataset.gd));return}
  if(t.dataset.gi){goSlide($('#gt'),+t.dataset.gi);return}
+ if(t.dataset.au!==undefined){openLb(0,D.au);return}
  if(t.dataset.gf!==undefined){const tr=$('#gt');openLb(tr?Math.round(tr.scrollLeft/tr.clientWidth):+t.dataset.gf);return}
  if(t.dataset.ct){ctab=t.dataset.ct;catalogue();return}
  if(t.dataset.vt!==undefined){vt=t.dataset.vt;model(location.hash.slice(7));return}
