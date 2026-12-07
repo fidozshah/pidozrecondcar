@@ -439,14 +439,14 @@ const TODAY=new Date();
 const fdate=d=>d.toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'});
 
 const CATS=[
- {k:'mini-mpv',n:'Mini MPV',s:'MPV',hex:'#c9ccd2',d:'Voxy, Noah, Stepwgn, Odyssey dan kei car seperti N-Box.'},
- {k:'mpv-premium',n:'MPV Premium',s:'MPV',hex:'#e9ebee',d:'Alphard, Vellfire dan Lexus LM. Kerusi pilot, kabin mewah.'},
- {k:'suv',n:'SUV',s:'SUV',hex:'#7a7f87',d:'Harrier, Lexus RX, Crown, Macan, GLC dan banyak lagi.'},
- {k:'mercedes-benz',n:'Mercedes-Benz',s:'Sedan',hex:'#8d9196',d:'A-Class, C-Class, E-Class, CLA, GLA, GLC dan model AMG.'},
- {k:'sport',n:'Sports & Performance',s:'Sport',hex:'#d7261e',d:'Civic Type R, GR Yaris, GR Corolla, BMW M, Porsche 911.'},
- {k:'4x4',n:'4x4 & Off-Road',s:'SUV',hex:'#4b5a3c',d:'Land Cruiser, Lexus GX, Defender, Wrangler, Jimny.'},
- {k:'mini',n:'MINI Collection',s:'Sedan',hex:'#1f4fb5',d:'Cooper S, John Cooper Works dan Countryman.'},
- {k:'sedan',n:'Sedan & Hatchback',s:'Sedan',hex:'#b9bdc3',d:'Lexus IS, Civic, BMW 1 Series, Golf R, Levorg.'}
+ {k:'mini-mpv',u:'SA 2353',n:'Mini MPV',s:'MPV',hex:'#c9ccd2',d:'Voxy, Noah, Stepwgn, Odyssey dan kei car seperti N-Box.'},
+ {k:'mpv-premium',u:'SA 2419',n:'MPV Premium',s:'MPV',hex:'#e9ebee',d:'Alphard, Vellfire dan Lexus LM. Kerusi pilot, kabin mewah.'},
+ {k:'suv',u:'WN 277',n:'SUV',s:'SUV',hex:'#7a7f87',d:'Harrier, Lexus RX, Crown, Macan, GLC dan banyak lagi.'},
+ {k:'mercedes-benz',u:'EW 618',n:'Mercedes-Benz',s:'Sedan',hex:'#8d9196',d:'A-Class, C-Class, E-Class, CLA, GLA, GLC dan model AMG.'},
+ {k:'sport',u:'BMT 2458',n:'Sports & Performance',s:'Sport',hex:'#d7261e',d:'Civic Type R, GR Yaris, GR Corolla, BMW M, Porsche 911.'},
+ {k:'4x4',u:'DC 630',n:'4x4 & Off-Road',s:'SUV',hex:'#4b5a3c',d:'Land Cruiser, Lexus GX, Defender, Wrangler, Jimny.'},
+ {k:'mini',u:'WN 227',n:'MINI Collection',s:'Sedan',hex:'#1f4fb5',d:'Cooper S, John Cooper Works dan Countryman.'},
+ {k:'sedan',u:'SA 2291',n:'Sedan & Hatchback',s:'Sedan',hex:'#b9bdc3',d:'Lexus IS, Civic, BMW 1 Series, Golf R, Levorg.'}
 ];
 let CARS=[];let COV={};
 const fid=c=>{const m=/folders\/([\w-]+)/.exec(c.l||'');return m?m[1]:''};
@@ -488,7 +488,7 @@ const waLinks=root=>root.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.d
 $('#hero-car').innerHTML=`<rect x="0" y="246" width="700" height="54" fill="url(#flr)"/>${[60,220,380,540].map(x=>`<rect x="${x}" y="0" width="70" height="246" fill="#fff" opacity=".04"/>`).join('')}<g transform="translate(30,-10) scale(2.05)">${carIn('MPV','#eef0f2',1)}</g><g opacity=".16" transform="translate(30,290) scale(2.05,-.3)">${carIn('MPV','#eef0f2')}</g>`;
 $('#dd').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('')+'<a href="#katalog"><b>Semua model</b></a>';
 $('#fcats').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('');
-const renderCats=()=>{$('#cats').innerHTML=CATS.map(c=>{const n=CARS.filter(x=>x.k.includes(c.k)).length;return `<a class="card cat" href="#kategori-${c.k}"><div class="pic">${car(c.s,c.hex)}</div><div class="bd"><b>${esc(c.n)}</b><p>${esc(c.d)}</p><span class="go">${n} unit →</span></div></a>`}).join('');
+const renderCats=()=>{$('#cats').innerHTML=CATS.map(c=>{const n=CARS.filter(x=>x.k.includes(c.k)).length;return `<a class="card cat" href="#kategori-${c.k}"><div class="pic">${car(c.s,c.hex)}${(pc=>pc?photo(pc):'')(CARS.find(x=>x.id==c.u&&x.cv)||CARS.find(x=>x.k.includes(c.k)&&x.cv&&x.st=='ready'&&!x.bk))}</div><div class="bd"><b>${esc(c.n)}</b><p>${esc(c.d)}</p><span class="go">${n} unit →</span></div></a>`}).join('');
  const r=CARS.filter(c=>c.st=='ready'&&!c.bk).length,i=CARS.filter(c=>c.st=='incoming'&&!c.bk).length;$('#hero-n').textContent=`${CARS.length} unit dalam senarai harga ${PL_DATE}: ${r} ready stock, ${i} dalam perjalanan dari Jepun.`};
 const artH=p=>`<a class="art" href="#artikel-${p.k}"><span class="k">${p.c}</span><h3>${esc(p.t)}</h3><span class="d">${p.d}</span></a>`;
 $('#info').innerHTML=POSTS.slice(0,3).map(artH).join('');
