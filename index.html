@@ -75,6 +75,8 @@ p{margin:0}
 .cd b{display:block;font:800 28px Archivo,sans-serif;font-variant-numeric:tabular-nums}
 .cd span{font-size:13px}
 /* cards */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0 24px}.bgrid button{min-height:46px;border:1px solid var(--silver);border-radius:8px;background:#fff;color:var(--asp);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:8px}.bgrid button:hover{border-color:var(--red)}.bgrid button.on{background:var(--red);border-color:var(--red);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}.mc{display:flex;flex-direction:column;border:1px solid var(--silver);border-radius:12px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}.mc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,61,42,.15)}.mp{aspect-ratio:4/3;background:var(--asp);position:relative;overflow:hidden}.mp img,.mp svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mb{padding:14px 16px 16px;display:grid;gap:2px}.mb b{font-size:18px;color:var(--asp)}.mb span{color:var(--mut,#667);font-size:14px}.mb i{font-style:normal;color:var(--red);font-weight:600;margin-top:6px}.mmore{text-align:center;margin-top:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
 .card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);text-decoration:none;color:inherit}
 a.card:hover{border-color:var(--red)}
@@ -327,9 +329,10 @@ a.ttl:hover{text-decoration:underline}
   </div></div>
 
   <div class="band soft" id="katalog"><div class="wrap">
-    <div class="sec-h"><div><h2>Cari MPV &amp; SUV pilihan anda</h2><p class="mut">Harga body, tidak termasuk insurans, cukai jalan dan caj proses.</p></div></div>
-    <div class="tabs" id="ctabs" role="tablist"></div>
-    <div class="grid" id="models"></div>
+    <div class="sec-h"><div><h2>Pilih kereta anda</h2><p class="mut">Pilih jenama dan model. Gambar unit sebenar ada pada halaman stok.</p></div></div>
+    <div class="bgrid" id="ctabs" role="tablist" aria-label="Jenama"></div>
+    <div class="mgrid" id="models"></div>
+    <div class="mmore" id="mmore"></div>
   </div></div>
 
   <div class="band"><div class="wrap">
@@ -550,11 +553,17 @@ $('#allposts').innerHTML=POSTS.map(artH).join('');
 $('#vids').innerHTML=['Video penghantaran 1','Video review unit','Video pelanggan ambil kereta','Video penghantaran 2'].map((t,i)=>`<div class="vid"><svg viewBox="0 0 180 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="180" height="280" fill="${['#2b2e34','#3a2326','#23303a','#2d3527'][i]}"/><circle cx="90" cy="120" r="28" fill="#ffffff22"/><path d="M82,106 L104,120 L82,134Z" fill="#fff"/></svg><div><b>${t}</b><p class="note" style="color:#c9ccd2">Tempat video TikTok / YouTube anda</p></div></div>`).join('');
 $('#shops').innerHTML=SHOPS.map(([n,a,col])=>`<div class="shop"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="300" height="130" fill="#2b2e34"/><rect x="28" y="38" width="244" height="76" fill="#3b3f47"/><rect x="28" y="28" width="244" height="16" fill="${col}"/><rect x="42" y="56" width="216" height="50" fill="#9fb4c8" opacity=".5"/><g transform="translate(70,48) scale(.5)">${carIn('SUV','#eef0f2')}</g><rect y="114" width="300" height="16" fill="#1d1f23"/></svg><div><h3>${n}</h3><p class="mut">${a}</p><a class="btn b-line" style="min-height:40px" data-wa="Salam, saya nak datang tengok kereta di ${n}. Boleh share lokasi?">Minta lokasi</a></div></div>`).join('');
 
-let ctab='mini-mpv';
+let ctab='Semua',call=false;
 const mcardH=m=>{const r=m.u.filter(c=>c.st=='ready'&&!c.bk).length,i=m.u.filter(c=>c.st=='incoming'&&!c.bk).length,b=m.u.length-r-i;const pc=m.u.find(c=>c.cv||COV[fid(c)]);return `<a class="card" href="#model-${m.k}"><div class="pic">${car(m.s,m.hex)}${pc?photo(pc):''}</div><div class="bd"><b>${esc(m.n)}</b><div class="cnt">${r?`<span>${r} ready</span>`:''}${i?`<span class="i">${i} incoming</span>`:''}${b?`<span class="i" style="background:color-mix(in srgb,#b86e00 18%,transparent)">${b} dibooking</span>`:''}</div><div class="price"><span>Bodyprice dari</span><b>${RM(minP(m.u))}</b></div><span class="go">Lihat stok &amp; spesifikasi →</span></div></a>`};
+const PICK={};
+const mpick=m=>{const w=c=>(c.st=='ready'&&!c.bk?4:!c.bk?2:0)+(PICK[m.k]===c.id?9:0);return m.u.filter(c=>c.cv||COV[fid(c)]).sort((a,b)=>w(b)-w(a))[0]};
+const mpickH=m=>{const pc=mpick(m),b=m.u[0].b;return `<a class="mc" href="#model-${m.k}"><div class="mp">${pc?photo(pc):car(m.s,m.hex)}</div><div class="mb"><b>${esc(m.n.slice(b.length+1))}</b><span>${esc(b)}</span><i>Lihat ${m.u.length} unit →</i></div></a>`};
 function catalogue(){
- $('#ctabs').innerHTML=['mini-mpv','mpv-premium','suv'].map(k=>{const c=CATS.find(x=>x.k==k);return `<button class="tab ${k==ctab?'on':''}" role="tab" aria-selected="${k==ctab}" type="button" data-ct="${k}">${c.n}</button>`}).join('');
- $('#models').innerHTML=MODELS.filter(m=>m.cats.includes(ctab)).map(mcardH).join('');
+ const br={};MODELS.forEach(m=>{const b=m.u[0].b;br[b]=(br[b]||0)+m.u.length});
+ $('#ctabs').innerHTML=['Semua',...Object.keys(br).sort((a,b)=>br[b]-br[a])].map(k=>`<button class="${k==ctab?'on':''}" role="tab" aria-selected="${k==ctab}" type="button" data-ct="${esc(k)}">${esc(k)}</button>`).join('');
+ const L=MODELS.filter(m=>ctab=='Semua'||m.u[0].b==ctab),lim=call||L.length<=12?L.length:12;
+ $('#models').innerHTML=L.slice(0,lim).map(mpickH).join('');
+ $('#mmore').innerHTML=lim<L.length?`<button type="button" class="btn b-line" data-ct="${esc(ctab)}" data-all="1">Tunjuk semua ${L.length} model</button>`:'';
 }
 
 const prepH=()=>`<div class="band dark"><div class="wrap"><div class="sec-h"><div><h2>Proses sebelum kereta sampai</h2><p class="mut">Setiap unit lalu 6 langkah ini selepas booking.</p></div><div class="rnav"><button type="button" data-r="prep" data-d="-1" aria-label="Sebelum">‹</button><button type="button" data-r="prep" data-d="1" aria-label="Seterusnya">›</button></div></div><div class="rail" id="prep">${PREP.map(([t,d],i)=>`<div class="step ${i?'':'on'}"><span class="n">Langkah ${i+1} daripada 6</span><b>${t}</b><p>${d}</p></div>`).join('')}</div><div class="prog"><i id="prog"></i></div><div style="margin-top:20px"><a class="btn b-wa" data-wa="Salam, saya berminat dan nak tahu lebih lanjut pasal proses pembelian."><svg class="wa-ic"><use href="#wa"/></svg>Berminat, nak tahu lebih</a></div></div></div>`;
@@ -817,7 +826,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.gi){goSlide($('#gt'),+t.dataset.gi);return}
  if(t.dataset.au!==undefined){openLb(0,D.au);return}
  if(t.dataset.gf!==undefined){const tr=$('#gt');openLb(tr?Math.round(tr.scrollLeft/tr.clientWidth):+t.dataset.gf);return}
- if(t.dataset.ct){ctab=t.dataset.ct;catalogue();return}
+ if(t.dataset.ct){call=!!t.dataset.all;ctab=t.dataset.ct;catalogue();return}
  if(t.dataset.vt!==undefined){vt=t.dataset.vt;model(location.hash.slice(7));return}
  if(t.dataset.j){e.preventDefault();const g=document.getElementById(t.dataset.j);if(g)g.scrollIntoView({behavior:'smooth'});return}
  if(t.dataset.r){const r=document.getElementById(t.dataset.r);const w=r.firstElementChild?r.firstElementChild.getBoundingClientRect().width+14:280;r.scrollBy({left:w*+t.dataset.d,behavior:'smooth'})}
