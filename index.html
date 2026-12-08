@@ -309,11 +309,6 @@ a.ttl:hover{text-decoration:underline}
     <div class="pgrid"><div class="acc" id="acc"></div><div class="pgal" id="pgal"></div></div>
   </div></div>
 
-  <div class="band"><div class="wrap">
-    <div class="sec-h"><div><h2>Cari kereta recond pilihan anda</h2><p class="mut">Pilih kategori untuk lihat semua model dan stok terkini.</p></div></div>
-    <div class="cats" id="cats"></div>
-  </div></div>
-
   <div class="band soft"><div class="wrap">
     <div class="sec-h"><div><h2>Info penting sebelum beli</h2><p class="mut">Panduan ringkas supaya anda faham apa yang anda bayar.</p></div><a class="btn b-line" href="#panduan">Semua panduan</a></div>
     <div class="arts" id="info"></div>
@@ -512,7 +507,7 @@ const waLinks=root=>root.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.d
 
 $('#dd').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('')+'<a href="#katalog"><b>Semua model</b></a>';
 $('#fcats').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('');
-const renderCats=()=>{$('#cats').innerHTML=CATS.map(c=>{const n=CARS.filter(x=>x.k.includes(c.k)).length;return `<a class="card cat" href="#kategori-${c.k}"><div class="pic">${car(c.s,c.hex)}${(pc=>pc?photo(pc):'')(CARS.find(x=>x.id==c.u&&x.cv)||CARS.find(x=>x.k.includes(c.k)&&x.cv&&x.st=='ready'&&!x.bk))}</div><div class="bd"><b>${esc(c.n)}</b><p>${esc(c.d)}</p><span class="go">${n} unit →</span></div></a>`}).join('');
+const renderCats=()=>{if(!$('#cats'))return;$('#cats').innerHTML=CATS.map(c=>{const n=CARS.filter(x=>x.k.includes(c.k)).length;return `<a class="card cat" href="#kategori-${c.k}"><div class="pic">${car(c.s,c.hex)}${(pc=>pc?photo(pc):'')(CARS.find(x=>x.id==c.u&&x.cv)||CARS.find(x=>x.k.includes(c.k)&&x.cv&&x.st=='ready'&&!x.bk))}</div><div class="bd"><b>${esc(c.n)}</b><p>${esc(c.d)}</p><span class="go">${n} unit →</span></div></a>`}).join('');
  const r=CARS.filter(c=>c.st=='ready'&&!c.bk).length,i=CARS.filter(c=>c.st=='incoming'&&!c.bk).length;$('#hero-n').textContent=`${CARS.length} unit dalam senarai harga ${PL_DATE}: ${r} ready stock, ${i} dalam perjalanan dari Jepun.`;renderHero()};
 const renderHero=()=>{
  $('#hlead').innerHTML=leadF(null,'<h2>Pidoz bantu pilih kereta anda</h2>');hookLead($('#hlead'));
