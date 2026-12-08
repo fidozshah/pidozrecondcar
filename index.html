@@ -161,7 +161,7 @@ details.q p{margin:0 0 16px;color:var(--mut)}
 input,select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 .mhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
-.mhero .pic{background:none}
+.mhero .pic{background:none}.lead{background:#0b2e20;border:1px solid var(--gold2);border-radius:14px;padding:20px;display:grid;gap:10px;margin-top:12px}.lead h1{font-size:clamp(24px,3vw,32px);margin:2px 0 4px}.lead .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lead input,.lead select,.lead textarea{background:#fff;color:#141518;border-color:#fff}textarea{font:16px Inter,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);width:100%;resize:vertical}.lead .ck{display:flex;gap:8px;align-items:center;font-size:14px}.lead .ck input{width:18px;min-height:18px;height:18px}.lead .note{color:#c9d2cc;margin:0}.b-gold{background:linear-gradient(135deg,#f3d98b,#c9a13b 55%,#9a7420);color:#0f3d2a;border:0;font-weight:800}.adv{position:relative}.adv .pic{border-radius:14px;overflow:hidden;aspect-ratio:4/3;position:relative}.advc{position:absolute;left:12px;bottom:12px;background:#0f3d2aee;border-left:3px solid var(--gold2);padding:8px 12px;border-radius:8px;display:grid}.advc span{font-size:13px;color:#c9d2cc}.srch{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.srch input{max-width:520px;border-color:var(--silver)}@media(max-width:560px){.lead .two{grid-template-columns:1fr}}
 .badge{display:inline-block;background:var(--red);color:#fff;font:800 15px Archivo,sans-serif;padding:4px 10px;border-radius:6px;margin-bottom:12px}
 .jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .jump a{min-height:40px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;border:1.5px solid #ffffff55;text-decoration:none;font-size:14px;font-weight:500}
@@ -239,7 +239,7 @@ a.ttl:hover{text-decoration:underline}
 .foot a:hover{text-decoration:underline}
 .soc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .soc a{border:1px solid #ffffff40;border-radius:8px;padding:8px 12px;font-size:14px}
-.view[hidden]{display:none}
+.view[hidden],.grp [hidden],.grp[hidden]{display:none}
 .float{position:fixed;right:16px;bottom:16px;z-index:25;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 4px 14px #0004}
 .float svg{width:28px;height:28px;fill:#fff}
 @media(max-width:860px){.hero .wrap,.wty,.mhero .wrap,.calcs,.about,.promo .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
@@ -532,8 +532,11 @@ function model(k){
  const exp=c=>{const d=new Date(TODAY);d.setDate(d.getDate()+c.bk);return fdate(d)};
  const grp=(id,h,sub,list)=>{if(!list.length)return '';const ys=[...new Set(list.map(c=>c.y))].sort((a,b)=>b-a);return `<div class="grp" id="${id}"><h2>${h} <span>${list.length} unit</span></h2>${sub?`<p class="note">${sub}</p>`:''}${ys.map(y=>{const l=list.filter(c=>c.y==y);return `<details class="yr" ${ys[0]==y?'open':''}><summary>Tahun ${y} · ${l.length} unit</summary><div class="grid">${l.map(unitH).join('')}</div></details>`}).join('')}</div>`};
  const ready=u.filter(c=>c.st=='ready'&&!c.bk),inc=u.filter(c=>c.st=='incoming'&&!c.bk),bk=u.filter(c=>c.bk);
- v.innerHTML=`<div class="band mhero dark"><div class="wrap"><div><div class="crumb"><a href="#utama">Utama</a> / <a href="#kategori-${cat.k}">${esc(cat.n)}</a> / ${esc(m.n)}</div><span class="badge">${m.u.length} UNIT</span><h1>${esc(m.n)} recond</h1><p class="lead mut">Varian ${vs.map(esc).join(', ')}. Bodyprice dari ${RM(minP(m.u))}. ${m.u.length} unit dalam senarai.</p><div class="jump"><a href="#model-${m.k}" data-j="g-ready">Ready stock</a><a href="#model-${m.k}" data-j="g-inc">Incoming stock</a><a href="#model-${m.k}" data-j="g-bk">Semak booking</a></div></div><div class="pic drive" style="aspect-ratio:16/8">${car(m.s,m.hex,1)}</div></div></div>
+ const pc=m.u.find(c=>c.cv&&c.st=='ready'&&!c.bk)||m.u.find(c=>c.cv);
+ v.innerHTML=`<div class="band mhero dark"><div class="wrap"><div><div class="crumb"><a href="#utama">Utama</a> / <a href="#kategori-${cat.k}">${esc(cat.n)}</a> / ${esc(m.n)}</div><form class="lead" id="lead" autocomplete="on"><span class="badge">${esc(m.n.toUpperCase())} · ${m.u.length} UNIT</span><h1>Pidoz bantu pilih ${esc(m.n)} anda</h1><div class="two"><input name="n" placeholder="Nama anda" required autocomplete="name" aria-label="Nama anda"><input name="p" type="tel" placeholder="No. WhatsApp" required autocomplete="tel" aria-label="No. WhatsApp"></div><select name="m" aria-label="Model">${MODELS.map(x=>`<option ${x.k==m.k?'selected':''}>${esc(x.n)}</option>`).join('')}</select><textarea name="c" rows="2" placeholder="Bajet, varian, warna atau soalan (pilihan)" aria-label="Komen"></textarea><label class="ck"><input type="checkbox" name="ok" required> Saya setuju dihubungi melalui WhatsApp.</label><button class="btn b-gold" type="submit">Hantar pertanyaan →</button><p class="note">Bodyprice dari ${RM(minP(m.u))}. Butang ini buka WhatsApp dengan maklumat anda siap ditaip.</p></form></div><div class="adv">${pc?`<div class="pic">${car(m.s,m.hex,1)}${photo(pc)}</div>`:`<div class="pic drive" style="aspect-ratio:16/10">${car(m.s,m.hex,1)}</div>`}<div class="advc"><b>Pidoz Shah</b><span>Penasihat jualan kereta recond · Bandar Baru Bangi</span></div></div></div></div>
  <div class="band"><div class="wrap">
+  <div class="srch"><input id="ms" type="search" placeholder="Cari dalam ${esc(m.n)}: no. stok, varian, warna, tahun…" aria-label="Cari stok" value="${esc(MQ)}"><span id="msn" class="note"></span></div>
+  <div class="jump"><a href="#model-${m.k}" data-j="g-ready">Ready stock</a><a href="#model-${m.k}" data-j="g-inc">Incoming stock</a><a href="#model-${m.k}" data-j="g-bk">Semak booking</a></div>
   <div class="tabs" role="tablist">${['',...vs].map(x=>`<button class="tab ${x==vt?'on':''}" type="button" data-vt="${esc(x)}">${x?esc(x):'Semua varian'} (${x?m.u.filter(c=>c.v==x).length:m.u.length})</button>`).join('')}</div>
   ${grp('g-ready','Ready stock','',ready)}${grp('g-inc','Incoming stock','Unit dalam perjalanan dari Jepun. Boleh booking awal.',inc)}${grp('g-bk','Sedang dibooking','Unit ini sedang dibooking pelanggan lain. Jika booking tamat, unit dibuka semula. WhatsApp untuk masuk senarai menunggu.',bk)}
   ${!u.length?'<div class="empty">Tiada unit untuk varian ini.</div>':''}
@@ -542,6 +545,10 @@ function model(k){
  <div class="band soft"><div class="wrap wty"><div><h2>8 Tahun Premium Waranti &amp; 2 Tahun FREE Servis</h2><ul class="ticks"><li>8 tahun premium waranti</li><li>2 tahun servis percuma</li><li>Terma penuh bersama sijil waranti</li></ul></div><div><p class="lead" style="margin:0 0 16px">Ada soalan pasal keadaan unit atau waranti ${esc(m.n)}?</p><a class="btn b-wa" data-wa="Salam, saya ada soalan pasal keadaan dan waranti ${esc(m.n)}."><svg class="wa-ic"><use href="#wa"/></svg>Tanya kami</a></div></div></div>
  ${prepH()}`;
  waLinks(v);bindProg();
+ v.querySelectorAll('#lead input,#lead textarea,#lead select').forEach(e=>{if(LF[e.name]!==undefined){if(e.type=='checkbox')e.checked=LF[e.name];else if(e.name!='m')e.value=LF[e.name]}e.addEventListener('input',()=>LF[e.name]=e.type=='checkbox'?e.checked:e.value)});
+ $('#lead').addEventListener('submit',ev=>{ev.preventDefault();const f=new FormData(ev.target);const t=`Salam Pidoz, saya ${f.get('n')} (${f.get('p')}). Saya berminat ${f.get('m')}.`+(f.get('c')?` ${f.get('c')}`:'');window.open(wa(t),'_blank','noopener')});
+ const ms=$('#ms'),filt=()=>{MQ=ms.value;const q=MQ.trim().toLowerCase();let n=0;v.querySelectorAll('.grp .card').forEach(c=>{const h=!q||c.textContent.toLowerCase().includes(q);c.hidden=!h;if(h)n++});v.querySelectorAll('.grp details').forEach(d=>{const any=[...d.querySelectorAll('.card')].some(c=>!c.hidden);d.hidden=!any;if(q&&any)d.open=true});v.querySelectorAll('.grp').forEach(g=>g.hidden=![...g.querySelectorAll('.card')].some(c=>!c.hidden));$('#msn').textContent=q?n+' unit dijumpai':''};
+ ms.addEventListener('input',filt);filt();
 }
 
 function detail(k){
@@ -589,7 +596,7 @@ function detail(k){
  render();
  if(!GAL)loadGal().then(()=>{if(location.hash=='#kereta-'+k)render()});
 }
-const D={ids:[],title:'',au:[]};
+const D={ids:[],title:'',au:[]};let MQ='';const LF={};
 const goSlide=(tr,i)=>{tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
 function openLb(i,list){
  const L=list||D.ids;
