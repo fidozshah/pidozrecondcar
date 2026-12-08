@@ -110,6 +110,9 @@ a.card:hover{border-color:var(--red)}
 .post p{font-size:17px;line-height:1.65;margin:0 0 16px}
 .post h2{font-size:24px;margin:28px 0 10px}
 /* warranty */
+.hside{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding-top:24px}.hpic{position:relative;max-width:520px;margin:0 auto;width:100%}.hpic img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 62%,transparent 98%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.hname{position:absolute;left:8%;top:62%;background:rgba(11,34,25,.88);border:1px solid var(--gold2);border-radius:10px;padding:8px 14px;color:#dfe6e2;font-size:13px;line-height:1.35}.hname b{display:block;color:var(--gold2);font-size:16px}
+.hside #hlead{margin-top:-90px;position:relative;z-index:1;padding-bottom:clamp(28px,4vw,56px)}
 .eyb{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.eyb::before{content:"";width:28px;height:2px;background:var(--gold2)}
 .hero h1.hh1{font-size:clamp(40px,6.4vw,80px);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;color:#fff}.hh1 span{display:block;color:var(--gold2)}.hlead{font-size:18px;line-height:1.6;color:#dfe6e2;max-width:560px;margin:0 0 22px}
 .ptn{background:#0b2219;padding:26px 0 30px;border-top:1px solid rgba(217,181,74,.35);border-bottom:1px solid rgba(217,181,74,.35)}.ptn-h{margin:0 0 16px;text-align:center;color:var(--gold2);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
@@ -305,7 +308,7 @@ a.ttl:hover{text-decoration:underline}
       </form>
       <div class="acts"><a class="btn b-red" href="#katalog">Lihat semua stok</a><a class="btn b-line" href="#kalkulator">Kira loan &amp; OTR</a></div>
     </div>
-    <div id="hlead"></div>
+    <div class="hside"><div class="hpic"><picture><source srcset="img/pidoz-shah.webp" type="image/webp"><img src="img/pidoz-shah.jpg" alt="Pidoz Shah, penasihat jualan kereta recond" width="900" height="985" fetchpriority="high"></picture><span class="hname"><b>Pidoz Shah</b>Sales Advisor · Fidoz Shah Recond Expert</span></div><div id="hlead"></div></div>
   </div></div>
 
   <div class="band ptn" aria-label="Rakan dealer dan partner"><div class="wrap"><p class="ptn-h">Rakan dealer &amp; partner kami</p></div>
@@ -625,7 +628,7 @@ function model(k){
  const grp=(id,h,sub,list)=>{if(!list.length)return '';const ys=[...new Set(list.map(c=>c.y))].sort((a,b)=>b-a);return `<div class="grp" id="${id}"><h2>${h} <span>${list.length} unit</span></h2>${sub?`<p class="note">${sub}</p>`:''}${ys.map(y=>{const l=list.filter(c=>c.y==y);return `<details class="yr" ${ys[0]==y?'open':''}><summary>Tahun ${y} · ${l.length} unit</summary><div class="grid">${l.map(unitH).join('')}</div></details>`}).join('')}</div>`};
  const ready=u.filter(c=>c.st=='ready'&&!c.bk),inc=u.filter(c=>c.st=='incoming'&&!c.bk),bk=u.filter(c=>c.bk);
  const pc=m.u.find(c=>c.cv&&c.st=='ready'&&!c.bk)||m.u.find(c=>c.cv);
- v.innerHTML=`<div class="band mhero dark"><div class="wrap"><div><div class="crumb"><a href="#utama">Utama</a> / <a href="#kategori-${cat.k}">${esc(cat.n)}</a> / ${esc(m.n)}</div>${leadF(m)}</div><div class="adv">${pc?`<div class="pic">${car(m.s,m.hex,1)}${photo(pc)}</div>`:`<div class="pic drive" style="aspect-ratio:16/10">${car(m.s,m.hex,1)}</div>`}<div class="advc"><b>Pidoz Shah</b><span>Penasihat jualan kereta recond · Bandar Baru Bangi</span></div></div></div></div>
+ v.innerHTML=`<div class="band mhero dark"><div class="wrap"><div><div class="crumb"><a href="#utama">Utama</a> / <a href="#kategori-${cat.k}">${esc(cat.n)}</a> / ${esc(m.n)}</div>${leadF(m)}</div><div class="adv">${pc?`<div class="pic"><img src="img/pidoz-shah-sm.jpg" alt="Pidoz Shah" width="600" height="550" style="position:static;width:100%;height:auto;display:block;object-fit:cover"></div>`:`<div class="pic"><img src="img/pidoz-shah-sm.jpg" alt="Pidoz Shah" width="600" height="550" style="position:static;width:100%;height:auto;display:block"></div>`}<div class="advc"><b>Pidoz Shah</b><span>Penasihat jualan kereta recond · Bandar Baru Bangi</span></div></div></div></div>
  <div class="band"><div class="wrap">
   <div class="srch"><input id="ms" type="search" placeholder="Cari dalam ${esc(m.n)}: no. stok, varian, warna, tahun…" aria-label="Cari stok" value="${esc(MQ)}"><span id="msn" class="note"></span></div>
   <div class="jump"><a href="#model-${m.k}" data-j="g-ready">Ready stock</a><a href="#model-${m.k}" data-j="g-inc">Incoming stock</a><a href="#model-${m.k}" data-j="g-bk">Semak booking</a></div>
