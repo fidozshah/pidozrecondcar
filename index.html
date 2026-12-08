@@ -688,50 +688,65 @@ const sharePanel=c=>`<details class="shr" open><summary>Kongsi unit</summary><di
  <button class="btn b-line" type="button" data-sh="copy">Salin teks + link</button>${navigator.share?'<button class="btn b-line" type="button" data-sh="native">Lain-lain…</button>':''}
 </div><p class="note" id="sh-s" aria-live="polite">Messenger hanya dibuka di telefon yang ada app Messenger. Di komputer, guna "Salin teks + link".</p></details>`;
 const hookShare=c=>document.querySelectorAll('[data-sh]').forEach(b=>b.addEventListener('click',async()=>{const s=document.getElementById('sh-s');if(b.dataset.sh=='copy'){try{await navigator.clipboard.writeText(shareText(c));s.textContent='Disalin! Tampal (paste) dalam chat prospek.'}catch{s.textContent=shareUrl(c)}}else{try{await navigator.share({title:title(c),text:shareText(c)})}catch{}}}));
-const jpegFrom=(src,bg,w,h,pad)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const W=w||im.naturalWidth,H=h||im.naturalHeight;const cv=document.createElement('canvas');const s=Math.min((W-2*(pad||0))/im.naturalWidth,(H-2*(pad||0))/im.naturalHeight);cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,W,H);const dw=im.naturalWidth*s,dh=im.naturalHeight*s;x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);const d=atob(cv.toDataURL('image/jpeg',.9).split(',')[1]);ok({w:W,h:H,d})};im.onerror=no;im.src=src});
+const jpegFrom=(src,bg,w,h,pad)=>new Promise((ok,no)=>{const im=new Image();if(/^https?:/.test(src)){im.crossOrigin='anonymous';im.referrerPolicy='no-referrer'}im.onload=()=>{const W=w||im.naturalWidth,H=h||im.naturalHeight;const cv=document.createElement('canvas');const s=Math.min((W-2*(pad||0))/im.naturalWidth,(H-2*(pad||0))/im.naturalHeight);cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,W,H);const dw=im.naturalWidth*s,dh=im.naturalHeight*s;x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);const d=atob(cv.toDataURL('image/jpeg',.9).split(',')[1]);ok({w:W,h:H,d})};im.onerror=no;im.src=src});
 const HW=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]];
 async function quotePdf(c,f,who){
  const logo=await jpegFrom('img/logo-fidoz.png','#0f3d2a',1000,330,10);
+ const pid=c.cv||COV[fid(c)];let pic=null;
+ if(pid)for(const u of [`https://lh3.googleusercontent.com/d/${pid}=w1200`,thumb(pid,1200)]){try{pic=await jpegFrom(u,'#f0f2f1',1046,500,0);break}catch(e){}}
  const clean=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').replace(/[–—]/g,'-').replace(/·/g,'-').replace(/[^ -~]/g,' ');const tw=(s,sz,b)=>[...clean(s)].reduce((a,ch)=>a+HW[b?1:0][ch.charCodeAt(0)-32],0)*sz/1000;
- const enc=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').replace(/[–—]/g,'-').replace(/·/g,'-').replace(/[^ -~]/g,' ').replace(/[\\()]/g,m=>'\\'+m);
- const C=[],links=[];const W=595,H=842;
+ const enc=s=>clean(s).replace(/[\\()]/g,m=>'\\'+m);
+ const C=[],links=[];const W=595,H=842,M=36;
  const box=(x,y,w,h,col)=>C.push(`${col} rg ${x} ${y} ${w} ${h} re f`);
  const line=(x1,y1,x2,y2,col,lw=1)=>C.push(`${col} RG ${lw} w ${x1} ${y1} m ${x2} ${y2} l S`);
- const tx=(s,x,y,sz,col='0.08 0.08 0.1',b=0,right=0)=>{const t=enc(s);const xx=right?x-tw(s,sz,b):x;C.push(`BT /${b?'F2':'F1'} ${sz} Tf ${col} rg ${xx.toFixed(1)} ${y} Td (${t}) Tj ET`)};
- const GREEN='0.06 0.24 0.165',GOLD='0.60 0.45 0.13',GOLDL='0.85 0.71 0.29',MUT='0.36 0.38 0.41',SIL='0.82 0.84 0.86';
- box(0,H-120,W,120,GREEN);box(0,H-124,W,4,GOLDL);
- C.push(`q 200 0 0 66 36 ${H-93} cm /Im1 Do Q`);
- tx('SEBUT HARGA ANGGARAN',W-36,H-55,15,'0.95 0.85 0.55',1,1);
+ const tx=(s,x,y,sz,col='0.08 0.08 0.1',b=0,al=0)=>{const xx=al==1?x-tw(s,sz,b):al==2?x-tw(s,sz,b)/2:x;C.push(`BT /${b?'F2':'F1'} ${sz} Tf ${col} rg ${xx.toFixed(1)} ${y.toFixed(1)} Td (${enc(s)}) Tj ET`)};
+ const GREEN='0.06 0.24 0.165',BTN='0.07 0.52 0.29',GOLD='0.60 0.45 0.13',GOLDL='0.85 0.71 0.29',MUT='0.36 0.38 0.41',INK='0.08 0.1 0.12',ZEB='0.94 0.95 0.945',WA='0.15 0.6 0.32';
+ // header
+ box(0,H-100,W,100,GREEN);box(0,H-103,W,3,GOLDL);
+ C.push(`q 170 0 0 56 ${M} ${H-78} cm /Im1 Do Q`);
  const dt=new Intl.DateTimeFormat('ms-MY',{dateStyle:'long',timeZone:'Asia/Kuala_Lumpur'}).format(new Date());
- tx(dt,W-36,H-75,10,'0.85 0.88 0.86',0,1);tx('Rujukan: '+c.id.replace(/\s/g,''),W-36,H-90,10,'0.85 0.88 0.86',0,1);
- let y=H-160;
- if(who){tx('Untuk: '+who,36,y,11,MUT);y-=22}
- const tl=(title(c)).match(/.{1,52}(\s|$)|.{1,52}/g)||[];tl.slice(0,2).forEach(l=>{tx(l.trim(),36,y,17,GREEN,1);y-=22});
- tx([c.id,c.c,c.ym||c.y].filter(Boolean).join('  |  '),36,y,10.5,MUT);y-=15;
- tx([c.cc.toLocaleString('en-MY')+' cc',c.sal?'Saloon':'Bukan saloon',c.km!=null?KMs(c.km):'',c.g?'Gred '+c.g:'',c.bk?'Sedang dibooking':c.st=='incoming'?'Incoming':'Ready stock'].filter(Boolean).join('  |  '),36,y,10.5,MUT);y-=15;
- if(c.f){const fl=c.f.match(/.{1,95}(\s|,|$)|.{1,95}/g)||[];fl.slice(0,2).forEach(l=>{tx(l.trim(),36,y,9.5,MUT);y-=13})}
- y-=12;
- const row=(a,b,bold,band)=>{if(band){box(36,y-7,W-72,24,band)}tx(a,46,y,bold?12:11,band?'1 1 1':'0.1 0.1 0.12',bold);tx(b,W-46,y,bold?12:11,band?'1 1 1':'0.1 0.1 0.12',bold,1);if(!band)line(36,y-8,W-36,y-8,SIL,.6);y-=26};
- tx('PECAHAN HARGA ATAS JALAN (OTR)',36,y,10,GOLD,1);y-=22;
- row('Harga body',RM2(f.body));row(`Insurans komprehensif (NCD ${f.ncd}%)`,RM2(f.ins));if(f.ws)row(`Premium windscreen (cover RM${f.ws.toLocaleString('en-MY')})`,RM2(f.wsp));
- row(`Road tax (${f.cc} cc, ${f.sal?'saloon':'bukan saloon'})`,RM2(f.tax));row('Waranti & processing fee',RM2(f.fee));row('JUMLAH OTR',RM2(f.otr),1,GREEN);
- y-=14;tx('ANGGARAN PINJAMAN',36,y,10,GOLD,1);y-=22;
- row('Deposit',RM2(f.deposit));row('Jumlah dibiayai',RM2(f.principal));row('Tempoh',f.years+' tahun');row('Kadar bank',`${f.rate}% ${f.method=='flat'?'rata (flat)':'efektif (EIR)'}`);row('ANSURAN BULANAN',RM2(f.monthly),1,GOLD);
- y-=10;box(36,y-46,W-72,56,'0.95 0.96 0.95');
- tx('Termasuk 8 Tahun Premium Waranti & 2 Tahun FREE Servis.',46,y-6,10,GREEN,1);
- tx('Anggaran untuk perbincangan. Harga & premium akhir tertakluk pada pengesahan Pidoz Shah.',46,y-21,9,MUT);
- tx('Kelulusan dan terma pinjaman tertakluk pada bank. Tempahan RM500, dipulangkan 100% jika batal.',46,y-34,9,MUT);
- box(0,0,W,92,GREEN);box(0,92,W,3,GOLDL);
- tx('Pidoz Shah  |  Penasihat Jualan Kereta Recond  |  Bandar Baru Bangi',36,64,10.5,'1 1 1',1);
- const L=[['WhatsApp 012-684 2677','https://wa.me/60126842677?text='+encodeURIComponent(`Salam Pidoz, saya nak tanya sebut harga ${c.id} ${title(c)}`)],['Lihat kereta & gambar',shareUrl(c)],['pidozrecondcar.com','https://pidozrecondcar.com/']];
- let lx=36;L.forEach(([t,u])=>{tx(t,lx,40,10.5,'0.95 0.85 0.55',1);const w=tw(t,10.5,1);links.push([lx,36,lx+w,52,u]);lx+=w+26});
- tx('TikTok & Instagram @fidozshah',36,20,9,'0.8 0.85 0.82');
+ tx('SEBUT HARGA ANGGARAN',300,H-42,15,'1 1 1',1);
+ tx('Pidoz Shah  |  012-684 2677',300,H-62,10.5,'0.95 0.85 0.55');
+ tx(dt+(who?'  |  Untuk: '+who:''),300,H-78,9,'0.85 0.88 0.86');
+ // title
+ let y=H-136;
+ const words=clean(title(c).replace(/^\d{4} /,'').toUpperCase()).split(' ');let ln='';const tl=[];words.forEach(w=>{if(tw(ln+' '+w,18,1)>W-2*M&&ln){tl.push(ln);ln=w}else ln=ln?ln+' '+w:w});tl.push(ln);
+ tl.slice(0,2).forEach(l=>{tx(l,M,y,18,INK,1);y-=22});
+ const st=c.bk?'Sedang dibooking':c.st=='incoming'?'Incoming':'Ready stock';
+ tx([c.y,'Stok '+c.id.replace(/\s/g,''),st].join('  |  '),M,y+2,10,INK,1);y-=14;
+ tx([c.c&&c.c.toUpperCase(),c.cc?c.cc.toLocaleString('en-MY')+' cc':'',c.km!=null?KMs(c.km):'',c.g?'GRED '+c.g:''].filter(Boolean).join('  |  '),M,y+2,9,MUT);y-=12;
+ // photo
+ const ph=250;box(M,y-ph,W-2*M,ph,'0.94 0.95 0.945');
+ if(pic){const iw=ph*pic.w/pic.h;C.push(`q ${iw.toFixed(1)} 0 0 ${ph} ${((W-iw)/2).toFixed(1)} ${y-ph} cm /Im2 Do Q`)}
+ else tx('Gambar penuh: '+shareUrl(c).replace('https://',''),W/2,y-ph/2,10,MUT,0,2);
+ y-=ph+14;
+ // OTR + monthly
+ const bh=58;box(M,y-bh,W-2*M,bh,GREEN);box(M,y-bh,4,bh,GOLDL);line(W/2,y-bh+12,W/2,y-12,GOLDL,1);
+ tx('ANGGARAN OTR',M+16,y-20,9,'0.85 0.88 0.86',1);tx(RM2(f.otr),M+16,y-44,20,'1 1 1',1);
+ tx('ANGGARAN SEBULAN',W/2+16,y-20,9,'0.95 0.85 0.55',1);tx(RM2(f.monthly),W/2+16,y-44,20,'0.95 0.85 0.55',1);
+ y-=bh+16;
+ tx(`NCD ${f.ncd}%   |   ${f.years} tahun   |   Kadar ${f.method=='flat'?'flat':'efektif'} ${f.rate}% setahun   |   Deposit ${RM2(f.deposit)}`,M,y,9,MUT);y-=22;
+ // table
+ tx('PECAHAN HARGA DAN PEMBIAYAAN',M,y,10.5,GREEN,1);y-=8;
+ const rows=[['Harga body',f.body],[`Jumlah insurans komprehensif (NCD ${f.ncd}%)`,f.ins],...(f.ws?[[`Premium windscreen (cover RM${f.ws.toLocaleString('en-MY')})`,f.wsp]]:[]),[`Road tax (${f.cc} cc, ${f.sal?'saloon':'bukan saloon'})`,f.tax],['Waranti & processing fee',f.fee],['Jumlah OTR',f.otr,1],['Deposit',f.deposit],['Jumlah dibiayai',f.principal],['Anggaran sebulan',f.monthly,1]];
+ rows.forEach(([a,v,b],i)=>{const rh=17;if(i%2==0)box(M,y-rh,W-2*M,rh,ZEB);tx(a,M+8,y-12,9.5,INK,b);tx(RM2(v),W-M-8,y-12,9.5,INK,1,1);y-=rh});
+ y-=14;
+ // buttons
+ const bw=(W-2*M-16)/3,bh2=26;const B=[['Lihat kereta & gambar',shareUrl(c),GREEN],['Telefon 012-684 2677','tel:+60126842677',BTN],['WhatsApp Pidoz','https://wa.me/60126842677?text='+encodeURIComponent(`Salam Pidoz, saya nak tanya sebut harga ${c.id} ${title(c)}`),WA]];
+ B.forEach(([t,u,col],i)=>{const x=M+i*(bw+8);box(x,y-bh2,bw,bh2,col);tx(t,x+bw/2,y-17,10,'1 1 1',1,2);links.push([x,y-bh2,x+bw,y,u])});
+ y-=bh2+16;
+ tx('Termasuk 8 Tahun Premium Waranti & 2 Tahun FREE Servis. Tempahan RM500, dipulangkan 100% jika batal.',M,y,9,GREEN,1);y-=13;
+ tx('Anggaran untuk perbincangan. Harga dan premium akhir tertakluk pada pengesahan Pidoz Shah.',M,y,8.5,MUT);y-=11;
+ tx('Kelulusan dan terma pinjaman tertakluk pada bank.',M,y,8.5,MUT);
+ // footer
+ box(0,0,W,26,GREEN);tx('Pidoz Recond Car  |  Bandar Baru Bangi  |  pidozrecondcar.com  |  TikTok & Instagram @fidozshah',W/2,9,8.5,'0.9 0.92 0.9',0,2);
+ links.push([W/2-60,4,W/2+60,22,'https://pidozrecondcar.com/']);
  const content=C.join('\n');
  const objs=[];const add=s=>{objs.push(s);return objs.length};
  const cat=add(''),pages=add(''),f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
- const im=add({img:logo});const cs=add({stream:content});
+ const im=add({img:logo});const im2=pic?add({img:pic}):0;const cs=add({stream:content});
  const annots=links.map(([a,b,c2,d,u])=>add(`<< /Type /Annot /Subtype /Link /Rect [${a.toFixed(1)} ${b} ${c2.toFixed(1)} ${d}] /Border [0 0 0] /A << /S /URI /URI (${enc(u)}) >> >>`));
- const page=add(`<< /Type /Page /Parent ${pages} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> /XObject << /Im1 ${im} 0 R >> >> /Contents ${cs} 0 R /Annots [${annots.map(n=>n+' 0 R').join(' ')}] >>`);
+ const page=add(`<< /Type /Page /Parent ${pages} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> /XObject << /Im1 ${im} 0 R${im2?` /Im2 ${im2} 0 R`:''} >> >> /Contents ${cs} 0 R /Annots [${annots.map(n=>n+' 0 R').join(' ')}] >>`);
  objs[cat-1]=`<< /Type /Catalog /Pages ${pages} 0 R >>`;objs[pages-1]=`<< /Type /Pages /Kids [${page} 0 R] /Count 1 >>`;
  const parts=['%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'];const off=[];let len=()=>parts.reduce((a,p)=>a+p.length,0);
  objs.forEach((o,i)=>{off.push(len());if(typeof o=='string')parts.push(`${i+1} 0 obj\n${o}\nendobj\n`);else if(o.img)parts.push(`${i+1} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${o.img.w} /Height ${o.img.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${o.img.d.length} >>\nstream\n`+o.img.d+'\nendstream\nendobj\n');else parts.push(`${i+1} 0 obj\n<< /Length ${o.stream.length} >>\nstream\n${o.stream}\nendstream\nendobj\n`)});
