@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pidoz Recond Car</title>
@@ -47,7 +48,7 @@ p{margin:0}
 .top{position:sticky;top:0;z-index:20;background:var(--asp);color:#fff;padding:8px max(5vw,16px)}
 .top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font:800 21px Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.logo b{background:linear-gradient(135deg,#f3d98b,#c9a13b 55%,#9a7420);color:#0f3d2a;padding:2px 8px;border-radius:4px}
+.logo img{height:58px;width:auto;display:block}.foot .logo img{height:72px}@media(max-width:600px){.top .logo img{height:46px}}.logo b{background:linear-gradient(135deg,#f3d98b,#c9a13b 55%,#9a7420);color:#0f3d2a;padding:2px 8px;border-radius:4px}
 .nav{display:flex;gap:2px;align-items:center}
 .nav a,.nav button{text-decoration:none;padding:10px 11px;border-radius:6px;font:500 15px Inter,sans-serif;background:none;border:0;color:inherit;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover,.nav button:hover,.nav .on{background:#ffffff1c}
@@ -256,7 +257,7 @@ a.ttl:hover{text-decoration:underline}
 </defs></svg>
 
 <header class="top"><div class="wrap">
-  <a class="logo" href="#utama"><b>P</b> Pidoz Recond Car</a>
+  <a class="logo" href="#utama" aria-label="Pidoz Recond Car, Fidoz Shah Recond Expert"><img src="img/logo-fidoz.png" alt="Fidoz Shah Recond Expert" width="640" height="212"></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav">
     <a href="#utama" data-v="utama">Utama</a>
@@ -432,7 +433,7 @@ a.ttl:hover{text-decoration:underline}
 
 <footer class="band foot" style="border-top:1px solid #ffffff1a"><div class="wrap">
   <div class="fcols">
-    <div><a class="logo" href="#utama"><b>P</b> Pidoz Recond Car</a><p style="margin-top:10px">Penasihat jualan kereta recond Jepun. Bantu anda pilih, kira dan urus loan dari awal sampai kereta di rumah.</p>
+    <div><a class="logo" href="#utama" aria-label="Pidoz Recond Car, Fidoz Shah Recond Expert"><img src="img/logo-fidoz.png" alt="Fidoz Shah Recond Expert" width="640" height="212"></a><p style="margin-top:10px">Penasihat jualan kereta recond Jepun. Bantu anda pilih, kira dan urus loan dari awal sampai kereta di rumah.</p>
       <div class="soc"><a href="https://www.tiktok.com/@fidozshah">TikTok @fidozshah</a><a href="https://www.instagram.com/fidozshah/">Instagram @fidozshah</a></div></div>
     <div><h3>Cari kereta</h3><div id="fcats"></div></div>
     <div><h3>Panduan &amp; bantuan</h3><a href="#panduan">Panduan kereta</a><a href="#tentang">Tentang kami</a><a href="#waranti">Butiran waranti</a><a href="#kalkulator">Kalkulator loan &amp; OTR</a></div>
