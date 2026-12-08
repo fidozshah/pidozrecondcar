@@ -110,6 +110,17 @@ a.card:hover{border-color:var(--red)}
 .post p{font-size:17px;line-height:1.65;margin:0 0 16px}
 .post h2{font-size:24px;margin:28px 0 10px}
 /* warranty */
+.wz{background:radial-gradient(circle at 80% 20%,#17573c,var(--asp) 60%)}.wty2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.wh{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.02em;color:#fff;margin:0}.wh span{display:block;color:var(--gold2)}.wfree{display:inline-block;margin:16px 0 0;padding:6px 14px;border:1px solid var(--gold2);border-radius:99px;color:var(--gold2);font-weight:700}
+.wl{font-size:18px;color:#dfe6e2;margin:18px 0 22px;max-width:560px}.wl b{color:#fff}
+.wtiles{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(217,181,74,.35);border-radius:14px;overflow:hidden;margin-bottom:18px}.wtiles div{padding:18px 20px;border:1px solid rgba(217,181,74,.18)}.wtiles b{color:#fff;font-size:17px}.wtiles b::before{content:"✓ ";color:var(--gold2)}.wtiles p{margin:6px 0 0;color:#c8d3cd;font-size:15px}
+.wn{color:#b9c6bf;font-size:14px;margin:0 0 16px;max-width:560px}
+.wwall{border:1px solid rgba(217,181,74,.3);border-radius:20px;padding:40px 24px 20px;text-align:center;background:rgba(0,0,0,.15);position:relative}.wwall::before{content:"";position:absolute;top:14px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--silver);transform:translateX(-50%)}
+.wframe{display:block;margin:0 auto;border:10px solid #1b1d1f;outline:2px solid var(--gold2);background:#f4f2ec;padding:14px;cursor:zoom-in;max-width:380px;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .25s}.wframe:hover{transform:scale(1.02)}.wmat img{display:block;width:100%;height:auto}
+.wopen{margin-top:20px;min-height:46px;padding:10px 22px;border-radius:10px;border:1px solid var(--gold2);background:transparent;color:var(--gold2);font:inherit;font-weight:700;cursor:pointer}.wopen:hover{background:var(--gold2);color:var(--asp)}.wcap{color:#9fb0a7;font-size:13px;margin:10px 0 0}
+.wdlg{position:fixed;inset:0;z-index:200;background:#0b2219;display:flex;flex-direction:column;color:#fff}.wdlg[hidden]{display:none}.wbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid rgba(217,181,74,.3)}.wbar small{display:block;color:#a9b8b0}.wtools{display:flex;gap:6px;flex-wrap:wrap}.wtools button{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid #4f6b5c;background:transparent;color:#fff;font:inherit;cursor:pointer}.wtools button.on{background:var(--gold2);color:var(--asp);border-color:var(--gold2)}
+.wbody{flex:1;overflow:auto;padding:16px}#wimg img{display:block;margin:0 auto;width:100%;max-width:var(--wzw,720px);height:auto}#wtxt{max-width:900px;margin:0 auto;columns:3 240px;gap:28px}#wtxt h4{color:var(--gold2);margin:0 0 6px;break-after:avoid}#wtxt ul{margin:0 0 18px;padding-left:18px;break-inside:avoid}#wtxt li{font-size:14px;color:#dfe6e2}
+@media(max-width:860px){.wty2{grid-template-columns:1fr}.wtiles{grid-template-columns:1fr}}
 .wty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
 .ticks{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}
 .ticks li{padding-left:30px;position:relative}
@@ -314,13 +325,25 @@ a.ttl:hover{text-decoration:underline}
     <div class="arts" id="info"></div>
   </div></div>
 
-  <div class="band" id="waranti"><div class="wrap wty">
+  <div class="band dark wz" id="waranti"><div class="wrap wty2">
     <div>
-      <h2>Premium waranti sehingga 8 tahun</h2>
-      <ul class="ticks"><li>8 tahun premium waranti</li><li>2 tahun servis percuma</li><li>Terma penuh diberi bersama sijil waranti semasa tempahan</li></ul>
-      <a class="btn b-wa" data-wa="Salam, saya nak tanya pasal waranti dan servis percuma."><svg class="wa-ic"><use href="#wa"/></svg>Tanya pasal waranti</a>
+      <h2 class="wh">Waranti recond <span>sehingga 8 tahun</span></h2>
+      <p class="wfree">+ 2 Tahun FREE Servis</p>
+      <p class="wl">Untuk kereta recond Jepun dan Continental yang belum berdaftar di Malaysia, tertakluk pada kelayakan unit dan terma polisi. Semak <b>17 kategori perlindungan</b> dalam carta asal EZCare Millennia Premier.</p>
+      <div class="wtiles">
+        <div><b>Unlimited Mileage</b><p>Tiada had mileage tahunan.</p></div>
+        <div><b>Unlimited Claim</b><p>Tiada had bilangan tuntutan. Setiap tuntutan dinilai mengikut terma polisi.</p></div>
+        <div><b>Open Workshop</b><p>Pilih bengkel yang diluluskan EZCare di seluruh Malaysia.</p></div>
+        <div><b>Bayaran tuntutan</b><p>Semak bayaran terus untuk kos pembaikan yang diluluskan sebelum kerja bermula.</p></div>
+      </div>
+      <p class="wn">Semak sijil waranti unit anda. Minta nombor sijil, tarikh mula dan tamat, syarat tahun tambahan, had bayaran serta pengecualian. Hubungi EZCare untuk kelulusan sebelum pembaikan.</p>
+      <a class="btn b-wa" data-wa="Salam Pidoz, saya nak semak sijil dan syarat waranti untuk unit pilihan saya."><svg class="wa-ic"><use href="#wa"/></svg>Semak sijil dengan Pidoz</a>
     </div>
-    <div class="cover"><div><b style="font:800 56px Archivo,sans-serif;color:var(--red)">8</b><small>tahun premium waranti</small></div><div><b style="font:800 56px Archivo,sans-serif;color:var(--red)">2</b><small>tahun FREE servis</small></div></div></div>
+    <div class="wside">
+      <div class="wwall"><button class="wframe" type="button" data-wc="img" aria-label="Buka dan zum carta perlindungan EZCare"><span class="wmat"><img src="https://fariqrecondcar.com/wp-content/uploads/2026/11/carta-waranti-ezcare-millennia-premier.jpg" alt="Carta perlindungan EZCare Millennia Premier" loading="lazy" width="760" height="1075"></span></button>
+      <button class="wopen" type="button" data-wc="img">Tekan untuk semakan perlindungan</button>
+      <p class="wcap">EZCare Millennia Premier · Carta dikemas kini 5 Ogos 2025</p></div>
+    </div>
   </div></div>
 
   <div class="band soft" id="katalog"><div class="wrap">
@@ -442,6 +465,7 @@ a.ttl:hover{text-decoration:underline}
   <p class="note" style="color:#a3a7b0;margin-top:30px">Harga, stok dan promosi boleh berubah. Sila sahkan dengan kami sebelum membuat sebarang bayaran. Stok dan harga ikut senarai harga 7 Dis 2026. © 2026 Pidoz Recond Car</p>
 </div></footer>
 
+<div class="wdlg" id="wdlg" hidden role="dialog" aria-modal="true" aria-label="Carta EZCare Millennia Premier"><div class="wbar"><div><b>Carta EZCare Millennia Premier</b><small>5 Ogos 2025 · Rujukan perlindungan pelan</small></div><div class="wtools"><button type="button" data-wm="img" class="on">Carta asal</button><button type="button" data-wm="txt">Baca teks</button><button type="button" data-wz="-1" aria-label="Zum keluar">−</button><button type="button" data-wz="1" aria-label="Zum masuk">+</button><button type="button" data-wx>Tutup ✕</button></div></div><div class="wbody"><div id="wimg"><img src="https://fariqrecondcar.com/wp-content/uploads/2026/11/carta-waranti-ezcare-millennia-premier.jpg" alt="Carta perlindungan EZCare Millennia Premier"></div><div id="wtxt" hidden></div></div></div>
 <div class="lb" id="lb" hidden role="dialog" aria-label="Galeri gambar"><div class="top2"><span id="lb-c"></span><button type="button" id="lb-x">Tutup ✕</button></div><div class="gtrack" id="lb-t"></div></div>
 <a class="float" data-wa="Salam, saya nak tanya pasal stok kereta recond." aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 
@@ -794,6 +818,15 @@ const autoOtr=()=>{const p=+$('#o-p').value||0,cc=+$('#o-cc').value||0;if(cc>0){
 $('#o-use').addEventListener('click',()=>{const t=otr();$('#l-p').value=t.toFixed(2);$('#l-d').value=Math.round(t*.1);loan();$('#loan').scrollIntoView({behavior:'smooth'})});
 $('#l-m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;meth=b.dataset.m;$('#l-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));$('#l-r').value=meth=='flat'?'3.0':'5.5';loan()});
 
+const WCOV=[['Engine','Camshaft Intake|Camshaft Exhaust|Camshaft Sensor Intake|Connecting Rod|Crankshaft|Crankshaft Sensor|Cylinder Block|Cylinder Head|Eccentric Shaft|EGR Valve|Emission Control Air Pump|Engine Oil Level Sensor|Engine Vacuum Pump|Engine Variable Solenoid Valve|Exhaust Valve|Intake Manifold|Intake Valve|Knock Sensor|Nozzle|NOX Sensor|Oil Pressure Sensor|Oil Pump|Oxygen Sensor|Piston Set|Pressure Regulator Valve|Rocker Arm|Throttle Body|Tappets|Valvetronic Motor|Variable Cam Timing'],['Transmission','All Types of Solenoid Valve|Gearbox Control Module|Gear Oil Pump|Gear Set|Gear Shaft|Gear Speed Sensor|Mechatronic|Primary & Secondary Pulley|Temperature Sensor|Torque Converter|Valve Body|CVT Belt / Steel Belt|Transmission Bearings'],['ECU','Engine Control Unit'],['ECM','Engine Control Module'],['TCM','Transmission Control Module'],['Turbo','Bearing Shaft|Control Air/Solenoid Valve|Pneumatic Control Cylinder|Turbiner'],['Supercharger','Phasing Gear|Supercharger Rotor|Supercharger Valve'],['Braking System','ABS/ASC/DCS Control Unit|ABS/ASC/DCS Pump|Brake Booster|Brake Master Pump|Parking Brake Motor'],['Air Conditioning','Air-Cond Compressor|Air-Cond Temperature Sensor|Air-Cond Control Module|Auxiliary Fan Motor|Blower Motor|Stepper Motor'],['Steering Mechanism','Active Steering|Slip Ring|Steering Column|Steering Motor|Steering Motor Adjustment|Steering Pump|Steering Rack'],['Fuel System','Fuel Float|Fuel Injector|Fuel Pump|Fuel Regulator|Fuel Level Sensor|Fuel Pressure Pump (excluding adblue pump assembly)'],['Electrical Component','Alternator / Generator|Power Boot Motor (factory fitted only)|Power Door Motor|Central Locking Actuator|Power Window Motor (excluding linkage)|Panoramatic Roof Motor (factory fitted only excluding sunshade, linkage & cable)|Wiper Motor'],['Cooling System','Coolant Temperature Sensor|Radiator Fan Motor|Water Pump'],['Ignition System','Ignition Coil|Starter Motor'],['Rear Axle','Differential Case|Planetary Gear Set|Rear End Gear|Ring Gear'],['Front Wheel & 4-Wheel Drive','Rear Differential|Transfer Case'],['Major Oil Leaks','Labour Only (Oil leaking which necessitates the removal of the engine, transmission to repair i.e. Flywheel & Torque Converter Oil Seals.)']];
+{let wz=720;const W=document.getElementById('wdlg');const mode=m=>{$('#wimg').hidden=m!='img';$('#wtxt').hidden=m!='txt';W.querySelectorAll('[data-wm]').forEach(b=>b.classList.toggle('on',b.dataset.wm==m))};
+ $('#wtxt').innerHTML='<p style="color:#a9b8b0;margin:0 0 16px;column-span:all">Transkripsi senarai komponen dan nota pada carta EZCare bertarikh 5 Ogos 2025.</p>'+WCOV.map(([h,l])=>`<div style="break-inside:avoid"><h4>${h}</h4><ul>${l.split('|').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-wc],[data-wm],[data-wz],[data-wx]');if(!t)return;
+  if(t.dataset.wc){W.hidden=false;document.body.style.overflow='hidden';mode('img');W.querySelector('[data-wx]').focus()}
+  else if(t.dataset.wm)mode(t.dataset.wm);
+  else if(t.dataset.wz){wz=Math.max(360,Math.min(2400,wz*(t.dataset.wz>0?1.3:1/1.3)));W.style.setProperty('--wzw',wz+'px');mode('img')}
+  else{W.hidden=true;document.body.style.overflow=''}});
+ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!W.hidden){W.hidden=true;document.body.style.overflow=''}})}
 const HOMEANCH=['waranti','testimoni','hubungi','katalog'];
 function route(){
  const h=location.hash.slice(1)||'utama';
