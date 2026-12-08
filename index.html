@@ -555,7 +555,7 @@ $('#shops').innerHTML=SHOPS.map(([n,a,col])=>`<div class="shop"><svg viewBox="0 
 
 let ctab='Semua',call=false;
 const mcardH=m=>{const r=m.u.filter(c=>c.st=='ready'&&!c.bk).length,i=m.u.filter(c=>c.st=='incoming'&&!c.bk).length,b=m.u.length-r-i;const pc=m.u.find(c=>c.cv||COV[fid(c)]);return `<a class="card" href="#model-${m.k}"><div class="pic">${car(m.s,m.hex)}${pc?photo(pc):''}</div><div class="bd"><b>${esc(m.n)}</b><div class="cnt">${r?`<span>${r} ready</span>`:''}${i?`<span class="i">${i} incoming</span>`:''}${b?`<span class="i" style="background:color-mix(in srgb,#b86e00 18%,transparent)">${b} dibooking</span>`:''}</div><div class="price"><span>Bodyprice dari</span><b>${RM(minP(m.u))}</b></div><span class="go">Lihat stok &amp; spesifikasi →</span></div></a>`};
-const PICK={};
+const PICK={'toyota-gr-yaris':'WN 41','porsche-911':'EW 611','volkswagen-golf-r':'EW 634','mazda-roadster':'SA 2012'};
 const mpick=m=>{const w=c=>(c.st=='ready'&&!c.bk?4:!c.bk?2:0)+(PICK[m.k]===c.id?9:0);return m.u.filter(c=>c.cv||COV[fid(c)]).sort((a,b)=>w(b)-w(a))[0]};
 const mpickH=m=>{const pc=mpick(m),b=m.u[0].b;return `<a class="mc" href="#model-${m.k}"><div class="mp">${pc?photo(pc):car(m.s,m.hex)}</div><div class="mb"><b>${esc(m.n.slice(b.length+1))}</b><span>${esc(b)}</span><i>Lihat ${m.u.length} unit →</i></div></a>`};
 function catalogue(){
