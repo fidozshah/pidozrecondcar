@@ -811,9 +811,47 @@ const sharePanel=c=>`<details class="shr" open><summary>Kongsi unit</summary><di
  <a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(c))}"><svg class="wa-ic"><use href="#wa"/></svg>WhatsApp</a>
  <a class="btn b-line" target="_blank" rel="noopener" href="fb-messenger://share/?link=${encodeURIComponent(shareUrl(c))}">Messenger</a>
  <a class="btn b-line" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(shareUrl(c))}&text=${encodeURIComponent(title(c))}">Telegram</a>
- <button class="btn b-line" type="button" data-sh="copy">Salin teks + link</button>${navigator.share?'<button class="btn b-line" type="button" data-sh="native">Lain-lain…</button>':''}
+ <button class="btn b-gold" type="button" data-sh="poster">Muat turun poster</button><button class="btn b-line" type="button" data-sh="copy">Salin teks + link</button>${navigator.share?'<button class="btn b-line" type="button" data-sh="native">Lain-lain…</button>':''}
 </div><p class="note" id="sh-s" aria-live="polite">Messenger hanya dibuka di telefon yang ada app Messenger. Di komputer, guna "Salin teks + link".</p></details>`;
-const hookShare=c=>document.querySelectorAll('[data-sh]').forEach(b=>b.addEventListener('click',async()=>{const s=document.getElementById('sh-s');if(b.dataset.sh=='copy'){try{await navigator.clipboard.writeText(shareText(c));s.textContent='Disalin! Tampal (paste) dalam chat prospek.'}catch{s.textContent=shareUrl(c)}}else{try{await navigator.share({title:title(c),text:shareText(c)})}catch{}}}));
+const hookShare=c=>document.querySelectorAll('[data-sh]').forEach(b=>b.addEventListener('click',async()=>{const s=document.getElementById('sh-s');if(b.dataset.sh=='poster'){s.textContent='Menjana poster…';try{await posterGo(c);s.textContent='Poster siap. Boleh terus post di TikTok / IG / FB.'}catch(e){if(e&&e.name=='AbortError'){s.textContent='';return}s.textContent='Gagal jana poster. Cuba lagi.'}}else if(b.dataset.sh=='copy'){try{await navigator.clipboard.writeText(shareText(c));s.textContent='Disalin! Tampal (paste) dalam chat prospek.'}catch{s.textContent=shareUrl(c)}}else{try{await navigator.share({title:title(c),text:shareText(c)})}catch{}}}));
+const imgLoad=src=>new Promise((ok,no)=>{const im=new Image();if(/^https?:/.test(src)){im.crossOrigin='anonymous';im.referrerPolicy='no-referrer'}im.onload=()=>ok(im);im.onerror=no;im.src=src});
+const imgDrive=async id=>{for(const u of [`https://lh3.googleusercontent.com/d/${id}=w1400`,thumb(id,1400)]){try{return await imgLoad(u)}catch(e){}}return null};
+async function posterMake(c){
+ try{await Promise.all(['800 64px Archivo','700 40px Archivo','500 30px Inter','600 30px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const GOLD='#d9b54a',GD=x.createLinearGradient(0,0,W,0);GD.addColorStop(0,'#f3d98b');GD.addColorStop(.55,'#c9a13b');GD.addColorStop(1,'#9a7420');
+ const cover=(im,dx,dy,dw,dh)=>{if(!im){x.fillStyle='#2b2e34';x.fillRect(dx,dy,dw,dh);return}const s=Math.max(dw/im.naturalWidth,dh/im.naturalHeight),sw=dw/s,sh=dh/s;x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,dx,dy,dw,dh)};
+ const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+ const fit=(t,f,max)=>{x.font=f;if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
+ const ids=[c.cv||COV[fid(c)],...(((GAL&&GAL[fid(c)])||[]).filter(i=>i!=(c.cv||COV[fid(c)])).slice(0,3))].filter(Boolean);
+ const [logo,...ph]=await Promise.all([imgLoad('img/logo-fidoz.png').catch(()=>null),...ids.map(imgDrive)]);
+ x.fillStyle='#141414';x.fillRect(0,0,W,H);
+ // header
+ if(logo){const h=86,w=logo.naturalWidth*h/logo.naturalHeight;x.drawImage(logo,48,30,w,h)}
+ const stT=c.bk?'SEDANG DIBOOKING':c.st=='ready'?'READY STOCK':'INCOMING';x.font='700 28px Archivo';const sw=x.measureText(stT).width+44;
+ x.fillStyle=c.st=='ready'&&!c.bk?GD:'#2b2e34';rr(W-48-sw,46,sw,54,27);x.fill();x.fillStyle=c.st=='ready'&&!c.bk?'#111':'#fff';x.textBaseline='middle';x.fillText(stT,W-48-sw+22,74);
+ // photos
+ const PY=146,th=ph.slice(1).filter(Boolean),PH=th.length?520:696;cover(ph[0],0,PY,W,PH);let ty=PY+PH;
+ if(th.length){const g=6,n=th.length,tw=(W-g*(n-1))/n;ty+=g;th.forEach((im,i)=>cover(im,i*(tw+g),ty,tw,170));ty+=170}
+ x.fillStyle=GD;x.fillRect(0,ty,W,6);ty+=6;
+ // text
+ x.textBaseline='alphabetic';let y=ty+82;
+ x.fillStyle='#fff';x.font='800 60px Archivo';x.fillText(fit(`${c.b} ${c.m}`.toUpperCase(),x.font,W-96),48,y);
+ if(c.v&&c.v!='Standard'){y+=48;x.fillStyle='#c0c5cc';x.font='600 34px Inter';x.fillText(fit(c.v,x.font,W-96),48,y)}
+ y+=56;x.fillStyle=GOLD;x.font='600 30px Inter';x.fillText(fit([c.y,c.c&&colEN(c.c),c.km!=null&&Number(c.km).toLocaleString('en-MY')+' KM',c.g&&'GRED '+c.g].filter(Boolean).join('  •  '),x.font,W-96),48,y);
+ const feats=(c.f||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,4);
+ x.font='500 27px Inter';x.fillStyle='#e6e8eb';feats.forEach((t,i)=>{const cx=48+(i%2)*((W-96)/2),cy=y+52+Math.floor(i/2)*42;x.fillStyle=GOLD;x.fillText('✓',cx,cy);x.fillStyle='#e6e8eb';x.fillText(fit(t.toUpperCase(),x.font,(W-96)/2-50),cx+34,cy)});
+ // footer
+ const FH=170,FY=H-FH;x.fillStyle='#0b0b0b';x.fillRect(0,FY,W,FH);x.fillStyle=GD;x.fillRect(0,FY,W,4);
+ x.fillStyle='#c0c5cc';x.font='600 26px Inter';x.fillText('HARGA',48,FY+56);x.fillStyle=GOLD;x.font='800 72px Archivo';x.fillText(c.p?RM(c.p):'Hubungi kami',48,FY+132);
+ x.textAlign='right';x.fillStyle='#25d366';x.font='800 40px Archivo';x.fillText('WhatsApp 012-684 2677',W-48,FY+62);
+ x.fillStyle='#fff';x.font='600 26px Inter';x.fillText('Pidoz Shah  •  pidozrecondcar.com',W-48,FY+104);
+ x.fillStyle=GOLD;x.font='500 22px Inter';x.fillText('8 Tahun Premium Waranti & 2 Tahun FREE Servis',W-48,FY+140);x.textAlign='left';
+ return await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.92)}catch(e){no(e)}});
+}
+async function posterGo(c){const blob=await posterMake(c);const name=`Poster-${title(c).replace(/\W+/g,'-')}.jpg`;const file=new File([blob],name,{type:'image/jpeg'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 const jpegFrom=(src,bg,w,h,pad)=>new Promise((ok,no)=>{const im=new Image();if(/^https?:/.test(src)){im.crossOrigin='anonymous';im.referrerPolicy='no-referrer'}im.onload=()=>{const W=w||im.naturalWidth,H=h||im.naturalHeight;const cv=document.createElement('canvas');const s=Math.min((W-2*(pad||0))/im.naturalWidth,(H-2*(pad||0))/im.naturalHeight);cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,W,H);const dw=im.naturalWidth*s,dh=im.naturalHeight*s;x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);const d=atob(cv.toDataURL('image/jpeg',.9).split(',')[1]);ok({w:W,h:H,d})};im.onerror=no;im.src=src});
 const HW=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]];
 async function quotePdf(c,f,who){
