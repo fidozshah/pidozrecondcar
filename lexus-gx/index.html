@@ -817,36 +817,50 @@ const hookShare=c=>document.querySelectorAll('[data-sh]').forEach(b=>b.addEventL
 const imgLoad=src=>new Promise((ok,no)=>{const im=new Image();if(/^https?:/.test(src)){im.crossOrigin='anonymous';im.referrerPolicy='no-referrer'}im.onload=()=>ok(im);im.onerror=no;im.src=src});
 const imgDrive=async id=>{for(const u of [`https://lh3.googleusercontent.com/d/${id}=w1400`,thumb(id,1400)]){try{return await imgLoad(u)}catch(e){}}return null};
 async function posterMake(c){
- try{await Promise.all(['800 64px Archivo','700 40px Archivo','500 30px Inter','600 30px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
- const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
- const GOLD='#d9b54a',GD=x.createLinearGradient(0,0,W,0);GD.addColorStop(0,'#f3d98b');GD.addColorStop(.55,'#c9a13b');GD.addColorStop(1,'#9a7420');
- const cover=(im,dx,dy,dw,dh)=>{if(!im){x.fillStyle='#2b2e34';x.fillRect(dx,dy,dw,dh);return}const s=Math.max(dw/im.naturalWidth,dh/im.naturalHeight),sw=dw/s,sh=dh/s;x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,dx,dy,dw,dh)};
- const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
- const fit=(t,f,max)=>{x.font=f;if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
- const ids=[c.cv||COV[fid(c)],...(((GAL&&GAL[fid(c)])||[]).filter(i=>i!=(c.cv||COV[fid(c)])).slice(0,3))].filter(Boolean);
+ try{await Promise.all(['italic 900 120px Archivo','800 60px Archivo','700 30px Inter','600 26px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+ const W=1080,H=1080,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const lg=(x0,y0,x1,y1,st)=>{const g=x.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,c])=>g.addColorStop(o,c));return g};
+ const GOLDS=[[0,'#fff1b8'],[.35,'#e2b84e'],[.6,'#a77a1c'],[.8,'#f0d27a'],[1,'#8a6414']];
+ const SILV=[[0,'#ffffff'],[.45,'#e3e7ec'],[.55,'#8f959d'],[.8,'#dfe3e8'],[1,'#ffffff']];
+ const cover=(im,dx,dy,dw,dh,r=10)=>{x.save();x.beginPath();x.roundRect?x.roundRect(dx,dy,dw,dh,r):x.rect(dx,dy,dw,dh);x.clip();if(im){const s=Math.max(dw/im.naturalWidth,dh/im.naturalHeight),sw=dw/s,sh=dh/s;x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,dx,dy,dw,dh)}else{x.fillStyle='#22252b';x.fillRect(dx,dy,dw,dh)}x.restore();x.lineWidth=3;x.strokeStyle=lg(dx,dy,dx+dw,dy+dh,GOLDS);x.beginPath();x.roundRect?x.roundRect(dx,dy,dw,dh,r):x.rect(dx,dy,dw,dh);x.stroke()};
+ const fitSz=(t,w8,base,max)=>{let z=base;x.font=`${w8} ${z}px Archivo`;while(z>28&&x.measureText(t).width>max){z-=4;x.font=`${w8} ${z}px Archivo`}return z};
+ const cvId=c.cv||COV[fid(c)];const ids=[cvId,...(((GAL&&GAL[fid(c)])||[]).filter(i=>i!=cvId).slice(0,8))].filter(Boolean);
  const [logo,...ph]=await Promise.all([imgLoad('img/logo-fidoz.png').catch(()=>null),...ids.map(imgDrive)]);
- x.fillStyle='#141414';x.fillRect(0,0,W,H);
- // header
- if(logo){const h=86,w=logo.naturalWidth*h/logo.naturalHeight;x.drawImage(logo,48,30,w,h)}
- const stT=c.bk?'SEDANG DIBOOKING':c.st=='ready'?'READY STOCK':'INCOMING';x.font='700 28px Archivo';const sw=x.measureText(stT).width+44;
- x.fillStyle=c.st=='ready'&&!c.bk?GD:'#2b2e34';rr(W-48-sw,46,sw,54,27);x.fill();x.fillStyle=c.st=='ready'&&!c.bk?'#111':'#fff';x.textBaseline='middle';x.fillText(stT,W-48-sw+22,74);
- // photos
- const PY=146,th=ph.slice(1).filter(Boolean),PH=th.length?520:696;cover(ph[0],0,PY,W,PH);let ty=PY+PH;
- if(th.length){const g=6,n=th.length,tw=(W-g*(n-1))/n;ty+=g;th.forEach((im,i)=>cover(im,i*(tw+g),ty,tw,170));ty+=170}
- x.fillStyle=GD;x.fillRect(0,ty,W,6);ty+=6;
- // text
- x.textBaseline='alphabetic';let y=ty+82;
- x.fillStyle='#fff';x.font='800 60px Archivo';x.fillText(fit(`${c.b} ${c.m}`.toUpperCase(),x.font,W-96),48,y);
- if(c.v&&c.v!='Standard'){y+=48;x.fillStyle='#c0c5cc';x.font='600 34px Inter';x.fillText(fit(c.v,x.font,W-96),48,y)}
- y+=56;x.fillStyle=GOLD;x.font='600 30px Inter';x.fillText(fit([c.y,c.c&&colEN(c.c),c.km!=null&&Number(c.km).toLocaleString('en-MY')+' KM',c.g&&'GRED '+c.g].filter(Boolean).join('  •  '),x.font,W-96),48,y);
- const feats=(c.f||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,4);
- x.font='500 27px Inter';x.fillStyle='#e6e8eb';feats.forEach((t,i)=>{const cx=48+(i%2)*((W-96)/2),cy=y+52+Math.floor(i/2)*42;x.fillStyle=GOLD;x.fillText('✓',cx,cy);x.fillStyle='#e6e8eb';x.fillText(fit(t.toUpperCase(),x.font,(W-96)/2-50),cx+34,cy)});
- // footer
- const FH=170,FY=H-FH;x.fillStyle='#0b0b0b';x.fillRect(0,FY,W,FH);x.fillStyle=GD;x.fillRect(0,FY,W,4);
- x.fillStyle='#c0c5cc';x.font='600 26px Inter';x.fillText('HARGA',48,FY+56);x.fillStyle=GOLD;x.font='800 72px Archivo';x.fillText(c.p?RM(c.p):'Hubungi kami',48,FY+132);
- x.textAlign='right';x.fillStyle='#25d366';x.font='800 40px Archivo';x.fillText('WhatsApp 012-684 2677',W-48,FY+62);
- x.fillStyle='#fff';x.font='600 26px Inter';x.fillText('Pidoz Shah  •  pidozrecondcar.com',W-48,FY+104);
- x.fillStyle=GOLD;x.font='500 22px Inter';x.fillText('8 Tahun Premium Waranti & 2 Tahun FREE Servis',W-48,FY+140);x.textAlign='left';
+ const ex=ph.slice(1).filter(Boolean);
+ // background
+ x.fillStyle=lg(0,0,W,H,[[0,'#0d1018'],[.5,'#161a24'],[1,'#07080c']]);x.fillRect(0,0,W,H);
+ x.save();x.globalCompositeOperation='lighter';[[-80,420,520,-40,.55],[620,1080,1160,520,.4],[-40,700,300,420,.25],[700,0,1080,300,.3]].forEach(([a,b,c2,d,o])=>{x.strokeStyle=lg(a,b,c2,d,[[0,'rgba(226,184,78,0)'],[.5,`rgba(240,210,122,${o})`],[1,'rgba(226,184,78,0)']]);x.lineWidth=5;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()});x.restore();
+ // title
+ x.textBaseline='alphabetic';x.fillStyle=lg(0,30,0,70,SILV);x.font='800 40px Archivo';x.fillText(c.b.toUpperCase(),40,66);
+ const nm=c.m.toUpperCase(),vr=(c.v&&c.v!='Standard'?c.v:'').toUpperCase();
+ let z=fitSz(nm+(vr?' '+vr:''),'italic 900',118,W-80);x.font=`italic 900 ${z}px Archivo`;
+ const nw=x.measureText(nm+' ').width;x.lineWidth=4;x.strokeStyle='#0a0b0f';x.strokeText(nm,40,72+z*.86);x.fillStyle=lg(0,72,0,72+z,SILV);x.fillText(nm,40,72+z*.86);
+ if(vr){x.strokeText(vr,40+nw,72+z*.86);x.fillStyle=lg(0,72,0,72+z,GOLDS);x.fillText(vr,40+nw,72+z*.86)}
+ if(logo){const h=54,w=logo.naturalWidth*h/logo.naturalHeight;x.drawImage(logo,W-40-w,24,w,h)}
+ // layout
+ const top=96+z*.86,hasL=ex.length>=3,hasS=ex.length>=8,colY=hasL?(hasS?640:700):H;
+ const carB=(hasL?colY-64:H-120);
+ cover(ph[0],30,top,690,carB-top,14);
+ // price badge
+ const RX=740,RW=310;x.fillStyle=lg(RX,top,RX+RW,top+150,GOLDS);x.beginPath();x.roundRect?x.roundRect(RX,top,RW,150,16):x.rect(RX,top,RW,150);x.fill();
+ x.strokeStyle='#fff6d0';x.lineWidth=2;x.stroke();x.fillStyle='#111';x.font='800 34px Archivo';x.fillText('HARGA',RX+24,top+46);
+ const pr=c.p?(c.p%1000?RM(c.p):'RM'+(c.p/1000).toLocaleString('en-MY')+'K'):'TANYA';let pz=fitSz(pr,'900',78,RW-40);x.font=`900 ${pz}px Archivo`;x.fillText(pr,RX+22,top+120);
+ // shield
+ const SY=top+172,SH=Math.min(carB-SY,250),sx=RX+RW/2,sw2=110;
+ x.save();x.translate(sx,SY);const sc=SH/250;x.scale(sc,sc);
+ const shp=()=>{x.beginPath();x.moveTo(0,0);x.lineTo(sw2,22);x.lineTo(sw2,120);x.quadraticCurveTo(sw2,200,0,250);x.quadraticCurveTo(-sw2,200,-sw2,120);x.lineTo(-sw2,22);x.closePath()};
+ shp();x.fillStyle=lg(-sw2,0,sw2,250,GOLDS);x.fill();x.scale(.88,.9);x.translate(0,12);shp();x.fillStyle='#0b0c10';x.fill();x.restore();
+ x.textAlign='center';x.fillStyle=lg(0,SY+20,0,SY+150*sc,GOLDS);x.font=`900 ${Math.round(120*sc)}px Archivo`;x.fillText('8',sx,SY+128*sc);x.font=`800 ${Math.round(30*sc)}px Archivo`;x.fillText('TAHUN',sx,SY+162*sc);
+ const rbY=SY+178*sc,rbH=58*sc;x.fillStyle=lg(RX,0,RX+RW,0,GOLDS);x.fillRect(RX+6,rbY,RW-12,rbH);x.fillStyle='#111';x.font=`800 ${Math.round(24*sc)}px Archivo`;x.fillText('PREMIUM WARRANTY',sx,rbY+rbH*.48);x.font=`700 ${Math.round(17*sc)}px Archivo`;x.fillText('+ 2 TAHUN FREE SERVIS',sx,rbY+rbH*.86);x.textAlign='left';
+ // info strip
+ const IY=carB+12,IH=44;x.fillStyle='rgba(255,255,255,.06)';x.fillRect(30,IY,W-60,IH);x.fillStyle=lg(30,0,W-30,0,GOLDS);x.fillRect(30,IY,W-60,2);x.fillRect(30,IY+IH-2,W-60,2);
+ const info=[['TAHUN',c.y],['MILEAGE',c.km!=null?Number(c.km).toLocaleString('en-MY')+' KM':'-'],['GRED',c.g||'-']];let ix=46;
+ info.forEach(([k,v])=>{x.font='600 20px Inter';x.fillStyle='#c0c5cc';x.fillText(k,ix,IY+30);ix+=x.measureText(k).width+10;x.font='800 26px Archivo';x.fillStyle='#f0d27a';x.fillText(String(v),ix,IY+31);ix+=x.measureText(String(v)).width+34});
+ x.textAlign='right';x.font='800 24px Archivo';x.fillStyle='#25d366';x.fillText('WhatsApp 012-684 2677',W-46,IY+31);x.textAlign='left';
+ // collage
+ if(hasL){const g=10,lw=(W-60-2*g)/3,lh=hasS?236:H-colY-30;ex.slice(0,3).forEach((im,i)=>cover(im,30+i*(lw+g),colY,lw,lh,10));
+  if(hasS){const sw3=(W-60-4*g)/5,sy=colY+lh+g;ex.slice(3,8).forEach((im,i)=>cover(im,30+i*(sw3+g),sy,sw3,H-sy-24,8))}}
+ else{x.textAlign='center';x.font='600 22px Inter';x.fillStyle='#c0c5cc';x.fillText("Pidoz Shah  •  pidozrecondcar.com",W/2,H-24);x.textAlign='left'}
  return await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.92)}catch(e){no(e)}});
 }
 async function posterGo(c){const blob=await posterMake(c);const name=`Poster-${title(c).replace(/\W+/g,'-')}.jpg`;const file=new File([blob],name,{type:'image/jpeg'});
