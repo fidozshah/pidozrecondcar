@@ -204,9 +204,12 @@ a.card:hover{border-color:var(--red)}
 .step p{color:#c9ccd2;font-size:15px}
 .prog{height:4px;background:#ffffff22;border-radius:2px;margin-top:16px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--red);width:16%;transition:width .3s}
-.vid{border-radius:14px;aspect-ratio:9/14;background:var(--asp);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;position:relative;overflow:hidden;border:1px dashed #ffffff40}
-.vid svg{position:absolute;inset:0;width:100%;height:100%}
-.vid div{position:relative}
+.vid{color:#fff;display:flex;flex-direction:column;gap:10px}
+.vid .vf{border-radius:14px;aspect-ratio:9/16;background:#000;position:relative;overflow:hidden;border:1px solid #ffffff26}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .vf .ld{position:absolute;inset:0;display:grid;place-items:center;color:#c9ccd2;font-size:13px}
+.vid b{font-size:14px;line-height:1.35}
+#vids>*{flex:0 0 min(72%,260px)}
 /* showroom */
 .shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .shop{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
@@ -653,7 +656,12 @@ const artH=p=>`<a class="art" href="#artikel-${p.k}"><span class="k">${p.c}</spa
 $('#info').innerHTML=POSTS.slice(0,3).map(artH).join('');
 $('#blog').innerHTML=POSTS.slice(3,6).map(artH).join('');
 $('#allposts').innerHTML=POSTS.map(artH).join('');
-$('#vids').innerHTML=['Video penghantaran 1','Video review unit','Video pelanggan ambil kereta','Video penghantaran 2'].map((t,i)=>`<div class="vid"><svg viewBox="0 0 180 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="180" height="280" fill="${['#2b2e34','#3a2326','#23303a','#2d3527'][i]}"/><circle cx="90" cy="120" r="28" fill="#ffffff22"/><path d="M82,106 L104,120 L82,134Z" fill="#fff"/></svg><div><b>${t}</b><p class="note" style="color:#c9ccd2">Tempat video TikTok / YouTube anda</p></div></div>`).join('');
+const VIDS=[['7713911840895520018','Deliver Kereta Toyota Yaris RS kepada Tuan Hakim dari Johor'],['7703600049858596114','Deliver Kereta Toyota Alphard SC kepada Tuan Muhammad di Sungai Besar'],['7615841634822966536','Deliver Kereta Mercedes GLB35 kepada Mr Sven dari Germany'],['7658259801801067784','Deliver Kereta Mercedes CLA45 Street Style Edition kepada Tuan Jerry dari Kelantan'],['7628070899358502162','Deliver Kereta Stepwagon Spada Cool Spirit kepada Tuan Sani di Kuala Terengganu'],['7688324129023446280','Deliver Kereta Toyota Voxy S-Z kepada Abang Hadi di Dengkil'],['7677049130191162631','Deliver Kereta Toyota Harrier kepada Mr Nagen di Johor Bahru'],['7645227190497332498','Deliver Kereta Toyota Voxy Kirameki 3 kepada Tuan Hafiz di Penang'],['7657169602429914376','Deliver Kereta Toyota Noah S-Z kepada Tuan Hadi di Setapak, KL']];
+$('#vids').innerHTML=VIDS.map(([id,t])=>`<div class="vid"><div class="vf" data-tt="${id}"><span class="ld">Memuatkan video…</span></div><b>${t}</b></div>`).join('');
+{const ttSrc=id=>`https://www.tiktok.com/player/v1/${id}?music_info=0&description=0&rel=0&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=1&native_context_menu=0&closed_caption=0`;
+const ttLoad=el=>{if(el.dataset.ok)return;el.dataset.ok=1;el.insertAdjacentHTML('beforeend',`<iframe src="${ttSrc(el.dataset.tt)}" title="Video TikTok" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`)};
+const els=document.querySelectorAll('#vids [data-tt]');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ttLoad(e.target);io.unobserve(e.target)}}),{rootMargin:'200px 300px'});els.forEach(el=>io.observe(el))}else els.forEach(ttLoad)}
 $('#shops').innerHTML=SHOPS.map(([n,a,col])=>`<div class="shop"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="300" height="130" fill="#2b2e34"/><rect x="28" y="38" width="244" height="76" fill="#3b3f47"/><rect x="28" y="28" width="244" height="16" fill="${col}"/><rect x="42" y="56" width="216" height="50" fill="#9fb4c8" opacity=".5"/><g transform="translate(70,48) scale(.5)">${carIn('SUV','#eef0f2')}</g><rect y="114" width="300" height="16" fill="#1d1f23"/></svg><div><h3>${n}</h3><p class="mut">${a}</p><a class="btn b-line" style="min-height:40px" data-wa="Salam, saya nak datang tengok kereta di ${n}. Boleh share lokasi?">Minta lokasi</a></div></div>`).join('');
 
 let ctab='Semua',call=false;
