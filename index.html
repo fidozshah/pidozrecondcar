@@ -784,7 +784,9 @@ const hookFin=c=>{const g=id=>document.getElementById(id);if(!g('fin'))return;le
   else s.textContent='PDF dimuat turun.';
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}catch(e){if(e&&e.name=='AbortError'){s.textContent='';return}s.textContent='Gagal jana PDF. Cuba lagi.'}}))};
 const shareUrl=c=>`https://pidozrecondcar.com/u/${uslug(c)}/`;
-const shareText=c=>`${title(c)}\n${c.c?c.c+' · ':''}${c.id}${c.km!=null?' · '+KMs(c.km):''}${c.g?' · Gred '+c.g:''}\nHarga: ${c.p?RM(c.p):'Hubungi kami'}${c.f?'\n'+c.f:''}\n\nGambar & kalkulator: ${shareUrl(c)}\nPidoz Shah · WhatsApp 012-684 2677`;
+const CEN={putih:'WHITE',hitam:'BLACK',kelabu:'GREY',merah:'RED',biru:'BLUE',perak:'SILVER',emas:'GOLD',hijau:'GREEN',mutiara:'PEARL',oren:'ORANGE',kuning:'YELLOW',gangsa:'BRONZE'};
+const colEN=x=>String(x||'').split(/(\s+|\/)/).map(w=>CEN[w.toLowerCase()]||w.toUpperCase()).join('');
+const shareText=c=>[`${title(c).replace(/^\d{4} /,'').toUpperCase()}`,'',`YEAR : ${c.y}`,...(c.c?[`COLOR : ${colEN(c.c)}`]:[]),c.id,...(c.f?['','SPEC :',...c.f.split(',').map(x=>x.trim()).filter(Boolean).map(x=>'✅ '+x.toUpperCase())]:[]),'',...(c.km!=null?[`MILLAGE : ${Number(c.km).toLocaleString('en-MY')}KM`]:[]),...(c.g?[`GRADE : ${c.g}`]:[]),'',`Link Gambar ${shareUrl(c)}`].join('\n');
 const sharePanel=c=>`<details class="shr" open><summary>Kongsi unit</summary><div class="shb">
  <a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(c))}"><svg class="wa-ic"><use href="#wa"/></svg>WhatsApp</a>
  <a class="btn b-line" target="_blank" rel="noopener" href="fb-messenger://share/?link=${encodeURIComponent(shareUrl(c))}">Messenger</a>
