@@ -574,6 +574,7 @@ let CARS=[];let COV={};
 const fid=c=>{const m=/folders\/([\w-]+)/.exec(c.l||'');return m?m[1]:''};
 const img=(id,alt)=>id&&/^[\w-]+$/.test(id)?`<img src="https://drive.google.com/thumbnail?id=${id}&sz=w800" loading="lazy" alt="${esc(alt)}" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
 const photo=c=>img(c.cv||COV[fid(c)],title(c));
+const SID=c=>{const m=/^([A-Za-z]+)\s*(\d+)/.exec(c.id);return m?`FS${m[1].toUpperCase()}[${m[2]}]`:'FS'+c.id};
 const uslug=c=>c.id.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const thumb=(id,w)=>`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
 let GAL=null,AUC={},galP=null;
@@ -620,7 +621,7 @@ const renderHero=()=>{
  $('#hchips').innerHTML='<span>Popular:</span>'+MODELS.slice(0,6).map(m=>`<a href="#model-${m.k}">${esc(m.n.replace(/^(Toyota|Honda|Mercedes-Benz|Lexus) /,''))}</a>`).join('');
  const q=$('#hq'),l=$('#hsl');
  const find=t=>{t=t.trim().toLowerCase();if(!t)return[];const ms=MODELS.filter(m=>m.n.toLowerCase().includes(t)||m.k.includes(t.replace(/\s+/g,'-'))).slice(0,6).map(m=>({h:'#model-'+m.k,t:m.n,s:m.u.length+' unit · dari '+RM(minP(m.u))}));
-  const us=CARS.filter(c=>c.id.toLowerCase().replace(/\s/g,'').includes(t.replace(/\s/g,''))||(c.y+' '+c.b+' '+c.m+' '+c.v).toLowerCase().includes(t)).slice(0,ms.length?4:8).map(c=>({h:'#kereta-'+uslug(c),t:title(c),s:c.id+(c.p?' · '+RM(c.p):'')}));return ms.concat(us)};
+  const us=CARS.filter(c=>SID(c).toLowerCase().includes(t.replace(/\s/g,''))||c.id.toLowerCase().replace(/\s/g,'').includes(t.replace(/\s/g,''))||(c.y+' '+c.b+' '+c.m+' '+c.v).toLowerCase().includes(t)).slice(0,ms.length?4:8).map(c=>({h:'#kereta-'+uslug(c),t:title(c),s:SID(c)+(c.p?' · '+RM(c.p):'')}));return ms.concat(us)};
  const show=()=>{const r=find(q.value);l.hidden=!q.value.trim();l.innerHTML=r.length?r.map(x=>`<a href="${x.h}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></a>`).join(''):'<p>Tiada padanan. Cuba nama model lain, atau WhatsApp kami.</p>'};
  q.addEventListener('input',show);
  $('#hs').addEventListener('submit',e=>{e.preventDefault();const r=find(q.value);if(r.length)location.hash=r[0].h;else show()});
@@ -709,7 +710,7 @@ function category(k){
 }
 
 let vt='';
-const unitH=c=>`<article class="card"><a class="pic" href="#kereta-${uslug(c)}" aria-label="Lihat ${esc(title(c))}">${car(c.s,c.hex)}${photo(c)}<div class="tags">${c.bk?'<span class="tag bk">Dibooking</span>':c.st=='incoming'?'<span class="tag in">Incoming</span>':'<span class="tag">Ready</span>'}${c.bk&&c.st=='incoming'?'<span class="tag in">Incoming</span>':''}</div></a><div class="bd"><span class="note">${c.l?`<a href="${esc(c.l)}" title="Lihat gambar">${esc(c.id)}</a>`:esc(c.id)}${c.ch?' · '+esc(c.ch):''}${c.g?' · Gred '+esc(c.g):''}</span><a class="ttl" href="#kereta-${uslug(c)}">${esc(title(c))}</a><dl class="kv"><dt>Warna</dt><dd>${esc(c.c)}</dd><dt>Tahun/bulan</dt><dd>${esc(c.ym)}</dd><dt>Mileage</dt><dd>${KMs(c.km)}</dd></dl>${c.f?`<p class="spec">${esc(c.f)}</p>`:''}<div class="price">${c.p?`<b>${RM(c.p)}</b><span>~${RM(c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p))}/bln</span>`:'<b>Hubungi kami</b>'}</div></div><div class="uacts"><a class="btn b-wa" data-wa="${esc(`Salam, saya nak semak harga OTR untuk stok ${c.id}, ${title(c)}.`)}">Semak OTR</a><a class="btn b-line" data-wa="${esc(`Salam, stok ${c.id}, ${title(c)} masih ada?`)}">Semak status</a><a class="btn b-line full" href="#kereta-${uslug(c)}">Lihat gambar &amp; detail</a></div></article>`;
+const unitH=c=>`<article class="card"><a class="pic" href="#kereta-${uslug(c)}" aria-label="Lihat ${esc(title(c))}">${car(c.s,c.hex)}${photo(c)}<div class="tags">${c.bk?'<span class="tag bk">Dibooking</span>':c.st=='incoming'?'<span class="tag in">Incoming</span>':'<span class="tag">Ready</span>'}${c.bk&&c.st=='incoming'?'<span class="tag in">Incoming</span>':''}</div></a><div class="bd"><span class="note">${c.l?`<a href="${esc(c.l)}" title="Lihat gambar">${esc(SID(c))}</a>`:esc(SID(c))}${c.ch?' · '+esc(c.ch):''}${c.g?' · Gred '+esc(c.g):''}</span><a class="ttl" href="#kereta-${uslug(c)}">${esc(title(c))}</a><dl class="kv"><dt>Warna</dt><dd>${esc(c.c)}</dd><dt>Tahun/bulan</dt><dd>${esc(c.ym)}</dd><dt>Mileage</dt><dd>${KMs(c.km)}</dd></dl>${c.f?`<p class="spec">${esc(c.f)}</p>`:''}<div class="price">${c.p?`<b>${RM(c.p)}</b><span>~${RM(c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p))}/bln</span>`:'<b>Hubungi kami</b>'}</div></div><div class="uacts"><a class="btn b-wa" data-wa="${esc(`Salam, saya nak semak harga OTR untuk stok ${SID(c)}, ${title(c)}.`)}">Semak OTR</a><a class="btn b-line" data-wa="${esc(`Salam, stok ${SID(c)}, ${title(c)} masih ada?`)}">Semak status</a><a class="btn b-line full" href="#kereta-${uslug(c)}">Lihat gambar &amp; detail</a></div></article>`;
 let USORT='y';
 document.addEventListener('click',e=>{const t=e.target.closest('[data-us]');if(!t)return;USORT=t.dataset.us;const h=location.hash.slice(7);const y=scrollY;model(h);scrollTo(0,y)});
 function model(k){
@@ -753,9 +754,9 @@ function detail(k){
   const others=m?m.u.filter(x=>x!==c&&!x.bk).slice(0,3):[];
   const st=c.bk?'Sedang dibooking':c.st=='incoming'?'Incoming, dalam perjalanan dari Jepun':'Ready stock';
   const mon=c.p?(c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p)):0;
-  v.innerHTML=`<div class="crumb"><a href="#utama">Utama</a> / <a href="#kategori-${cat.k}">${esc(cat.n)}</a> / ${m?`<a href="#model-${m.k}">${esc(m.n)}</a> / `:''}${esc(c.id)}</div>
+  v.innerHTML=`<div class="crumb"><a href="#utama">Utama</a> / <a href="#kategori-${cat.k}">${esc(cat.n)}</a> / ${m?`<a href="#model-${m.k}">${esc(m.n)}</a> / `:''}${esc(SID(c))}</div>
   <div class="ucw"><article class="uc">
-   <header class="uch"><img src="img/logo-fidoz.png" alt="Pidoz Recond Car" width="640" height="212"><span class="ucs">Stok ${esc(c.id)}</span></header>
+   <header class="uch"><img src="img/logo-fidoz.png" alt="Pidoz Recond Car" width="640" height="212"><span class="ucs">Stok ${esc(SID(c))}</span></header>
    <div class="ucb">
     <span class="uct ${c.bk?'bk':c.st=='incoming'?'in':'rd'}">${c.bk?'Sedang dibooking':c.st=='incoming'?'Incoming':'Ready stock'}</span>
     <h1>${esc(c.b+' '+c.m)}</h1>
@@ -769,10 +770,10 @@ function detail(k){
     <p class="ucf">${esc([c.c&&c.c!='-'?c.c.toUpperCase():'',c.f||''].filter(Boolean).join(' · '))}</p>
     <p class="note" style="margin:0">${c.bk?'Sedang dibooking':c.st=='incoming'?'Incoming, dalam perjalanan dari Jepun':'Ready stock'} · Harga dan status tertakluk kepada pengesahan.</p>
    </div>
-   <footer class="ucft"><a data-wa="${esc(`Salam Pidoz, saya berminat dengan ${c.id}, ${title(c)}.`)}">WhatsApp <u>012-684 2677</u></a><span>pidozrecondcar.com</span></footer>
+   <footer class="ucft"><a data-wa="${esc(`Salam Pidoz, saya berminat dengan ${SID(c)}, ${title(c)}.`)}">WhatsApp <u>012-684 2677</u></a><span>pidozrecondcar.com</span></footer>
   </article>
   <div class="uca">
-   <a class="btn b-wa" data-wa="${esc(`Salam Pidoz, saya berminat dengan ${c.id}, ${title(c)}. Boleh bagi harga OTR dan status unit?`)}"><svg class="wa-ic"><use href="#wa"/></svg>Saya berminat!</a>
+   <a class="btn b-wa" data-wa="${esc(`Salam Pidoz, saya berminat dengan ${SID(c)}, ${title(c)}. Boleh bagi harga OTR dan status unit?`)}"><svg class="wa-ic"><use href="#wa"/></svg>Saya berminat!</a>
    ${finPanel(c)?`<button class="btn b-gold" type="button" id="otrb" aria-expanded="false" aria-controls="otrw">Semak harga OTR &amp; Ansuran ▾</button><div id="otrw" hidden>${finPanel(c)}</div>`:''}
    ${au.length?`<button class="btn b-line" type="button" data-au="0">📄 Lihat auction report (${au.length})</button>`:''}
    ${sharePanel(c)}
@@ -816,13 +817,13 @@ const hookFin=c=>{const g=id=>document.getElementById(id);if(!g('fin'))return;le
   g('f-loan').innerHTML=`<div><dt>Deposit</dt><dd>${RM2(f.deposit)}</dd></div><div><dt>Jumlah dibiayai</dt><dd>${RM2(f.principal)}</dd></div><div class="tot"><dt>Anggaran sebulan</dt><dd>${RM2(f.monthly)}</dd></div>`;D.fin=f};
  ['f-ncd','f-ws','f-y','f-d','f-c','f-m'].forEach(id=>g(id).addEventListener('input',up));up();
  document.querySelectorAll('#qt [data-q]').forEach(b=>b.addEventListener('click',async()=>{const s=g('q-s');s.textContent='Menjana PDF…';try{const blob=await quotePdf(c,D.fin,g('q-n').value.trim());const name=`Sebut-harga-${c.id.replace(/\W+/g,'')}.pdf`;
-  if(b.dataset.q=='sh'){const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Sebut harga '+c.id,text:title(c)});s.textContent='';return}s.textContent='Peranti ini tak boleh kongsi fail terus. PDF dimuat turun, hantar secara manual.'}
+  if(b.dataset.q=='sh'){const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Sebut harga '+SID(c),text:title(c)});s.textContent='';return}s.textContent='Peranti ini tak boleh kongsi fail terus. PDF dimuat turun, hantar secara manual.'}
   else s.textContent='PDF dimuat turun.';
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}catch(e){if(e&&e.name=='AbortError'){s.textContent='';return}s.textContent='Gagal jana PDF. Cuba lagi.'}}))};
 const shareUrl=c=>`https://pidozrecondcar.com/u/${uslug(c)}/`;
 const CEN={putih:'WHITE',hitam:'BLACK',kelabu:'GREY',merah:'RED',biru:'BLUE',perak:'SILVER',emas:'GOLD',hijau:'GREEN',mutiara:'PEARL',oren:'ORANGE',kuning:'YELLOW',gangsa:'BRONZE'};
 const colEN=x=>String(x||'').split(/(\s+|\/)/).map(w=>CEN[w.toLowerCase()]||w.toUpperCase()).join('');
-const shareText=c=>[`${title(c).replace(/^\d{4} /,'').toUpperCase()}`,'',`YEAR : ${c.y}`,...(c.c?[`COLOR : ${colEN(c.c)}`]:[]),c.id,...(c.f?['','SPEC :',...c.f.split(',').map(x=>x.trim()).filter(Boolean).map(x=>'✅ '+x.toUpperCase())]:[]),'',...(c.km!=null?[`MILLAGE : ${Number(c.km).toLocaleString('en-MY')}KM`]:[]),...(c.g?[`GRADE : ${c.g}`]:[]),'',`Link Gambar ${shareUrl(c)}`].join('\n');
+const shareText=c=>[`${title(c).replace(/^\d{4} /,'').toUpperCase()}`,'',`YEAR : ${c.y}`,...(c.c?[`COLOR : ${colEN(c.c)}`]:[]),SID(c),...(c.f?['','SPEC :',...c.f.split(',').map(x=>x.trim()).filter(Boolean).map(x=>'✅ '+x.toUpperCase())]:[]),'',...(c.km!=null?[`MILLAGE : ${Number(c.km).toLocaleString('en-MY')}KM`]:[]),...(c.g?[`GRADE : ${c.g}`]:[]),'',`Link Gambar ${shareUrl(c)}`].join('\n');
 const sharePanel=c=>`<details class="shr" open><summary>Kongsi unit</summary><div class="shb">
  <a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(c))}"><svg class="wa-ic"><use href="#wa"/></svg>WhatsApp</a>
  <button class="btn b-gold" type="button" data-sh="poster">Muat turun poster</button><button class="btn b-line" type="button" data-sh="copy">Salin teks + link</button>
@@ -845,7 +846,7 @@ async function posterMake(c){
  // header
  x.fillStyle=DARK;x.fillRect(0,0,W,124);x.fillStyle=lg(0,0,W,0,GOLD);x.fillRect(0,124,W,7);
  if(logo){const h=66,w=logo.naturalWidth*h/logo.naturalHeight;x.drawImage(logo,40,29,w,h)}
- const sk='Stok '+c.id;x.font='800 34px Archivo';const skw=x.measureText(sk).width+44;x.fillStyle=lg(W-40-skw,30,W-40,94,GOLD);rr(W-40-skw,30,skw,64,14);x.fill();x.fillStyle=DARK;x.textBaseline='middle';x.fillText(sk,W-40-skw+22,63);
+ const sk='Stok '+SID(c);x.font='800 34px Archivo';const skw=x.measureText(sk).width+44;x.fillStyle=lg(W-40-skw,30,W-40,94,GOLD);rr(W-40-skw,30,skw,64,14);x.fill();x.fillStyle=DARK;x.textBaseline='middle';x.fillText(sk,W-40-skw+22,63);
  // tag
  const tg=c.bk?'SEDANG DIBOOKING':c.st=='incoming'?'INCOMING':'READY STOCK';x.font='800 24px Inter';const tw=x.measureText(tg).width+40;
  x.fillStyle=c.bk?'#b86e00':c.st=='incoming'?lg(40,0,40+tw,0,GOLD):'#e6f6ec';rr(40,156,tw,46,10);x.fill();x.fillStyle=c.bk?'#fff':c.st=='incoming'?DARK:'#0d6b3a';x.fillText(tg,60,180);
@@ -903,7 +904,7 @@ async function quotePdf(c,f,who){
  const words=clean(title(c).replace(/^\d{4} /,'').toUpperCase()).split(' ');let ln='';const tl=[];words.forEach(w=>{if(tw(ln+' '+w,18,1)>W-2*M&&ln){tl.push(ln);ln=w}else ln=ln?ln+' '+w:w});tl.push(ln);
  tl.slice(0,2).forEach(l=>{tx(l,M,y,18,INK,1);y-=22});
  const st=c.bk?'Sedang dibooking':c.st=='incoming'?'Incoming':'Ready stock';
- tx([c.y,'Stok '+c.id.replace(/\s/g,''),st].join('  |  '),M,y+2,10,INK,1);y-=14;
+ tx([c.y,'Stok '+SID(c).replace(/\s/g,''),st].join('  |  '),M,y+2,10,INK,1);y-=14;
  tx([c.c&&c.c.toUpperCase(),c.cc?c.cc.toLocaleString('en-MY')+' cc':'',c.km!=null?KMs(c.km):'',c.g?'GRED '+c.g:''].filter(Boolean).join('  |  '),M,y+2,9,MUT);y-=12;
  // photo
  const ph=250;box(M,y-ph,W-2*M,ph,'0.94 0.95 0.945');
@@ -922,7 +923,7 @@ async function quotePdf(c,f,who){
  rows.forEach(([a,v,b],i)=>{const rh=17;if(i%2==0)box(M,y-rh,W-2*M,rh,ZEB);tx(a,M+8,y-12,9.5,INK,b);tx(RM2(v),W-M-8,y-12,9.5,INK,1,1);y-=rh});
  y-=14;
  // buttons
- const bw=(W-2*M-16)/3,bh2=26;const B=[['Lihat kereta & gambar',shareUrl(c),GREEN],['Telefon 012-684 2677','tel:+60126842677',BTN],['WhatsApp Pidoz','https://wa.me/60126842677?text='+encodeURIComponent(`Salam Pidoz, saya nak tanya sebut harga ${c.id} ${title(c)}`),WA]];
+ const bw=(W-2*M-16)/3,bh2=26;const B=[['Lihat kereta & gambar',shareUrl(c),GREEN],['Telefon 012-684 2677','tel:+60126842677',BTN],['WhatsApp Pidoz','https://wa.me/60126842677?text='+encodeURIComponent(`Salam Pidoz, saya nak tanya sebut harga ${SID(c)} ${title(c)}`),WA]];
  B.forEach(([t,u,col],i)=>{const x=M+i*(bw+8);box(x,y-bh2,bw,bh2,col);tx(t,x+bw/2,y-17,10,'1 1 1',1,2);links.push([x,y-bh2,x+bw,y,u])});
  y-=bh2+16;
  tx('Termasuk 8 Tahun Premium Waranti & 2 Tahun FREE Servis. Tempahan RM500, dipulangkan 100% jika batal.',M,y,9,GREEN,1);y-=13;
