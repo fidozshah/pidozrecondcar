@@ -832,50 +832,48 @@ const hookShare=c=>document.querySelectorAll('[data-sh]').forEach(b=>b.addEventL
 const imgLoad=src=>new Promise((ok,no)=>{const im=new Image();if(/^https?:/.test(src)){im.crossOrigin='anonymous';im.referrerPolicy='no-referrer'}im.onload=()=>ok(im);im.onerror=no;im.src=src});
 const imgDrive=async id=>{for(const u of [`https://lh3.googleusercontent.com/d/${id}=w1400`,thumb(id,1400)]){try{return await imgLoad(u)}catch(e){}}return null};
 async function posterMake(c){
- try{await Promise.all(['italic 900 120px Archivo','800 60px Archivo','700 30px Inter','600 26px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
- const W=1080,H=1080,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ try{await Promise.all(['800 64px Archivo','900 60px Archivo','800 30px Inter','700 26px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const lg=(x0,y0,x1,y1,st)=>{const g=x.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,c])=>g.addColorStop(o,c));return g};
- const GOLDS=[[0,'#fff1b8'],[.35,'#e2b84e'],[.6,'#a77a1c'],[.8,'#f0d27a'],[1,'#8a6414']];
- const SILV=[[0,'#ffffff'],[.45,'#e3e7ec'],[.55,'#8f959d'],[.8,'#dfe3e8'],[1,'#ffffff']];
- const cover=(im,dx,dy,dw,dh,r=10)=>{x.save();x.beginPath();x.roundRect?x.roundRect(dx,dy,dw,dh,r):x.rect(dx,dy,dw,dh);x.clip();if(im){const s=Math.max(dw/im.naturalWidth,dh/im.naturalHeight),sw=dw/s,sh=dh/s;x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,dx,dy,dw,dh)}else{x.fillStyle='#22252b';x.fillRect(dx,dy,dw,dh)}x.restore();x.lineWidth=3;x.strokeStyle=lg(dx,dy,dx+dw,dy+dh,GOLDS);x.beginPath();x.roundRect?x.roundRect(dx,dy,dw,dh,r):x.rect(dx,dy,dw,dh);x.stroke()};
- const fitSz=(t,w8,base,max)=>{let z=base;x.font=`${w8} ${z}px Archivo`;while(z>28&&x.measureText(t).width>max){z-=4;x.font=`${w8} ${z}px Archivo`}return z};
- const cvId=c.cv||COV[fid(c)];const ids=[cvId,...(((GAL&&GAL[fid(c)])||[]).filter(i=>i!=cvId).slice(0,8))].filter(Boolean);
+ const GOLD=[[0,'#f3d98b'],[.55,'#d9b54a'],[1,'#b08a2c']];const DARK='#141414';
+ const rr=(a,b,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)};
+ const cover=(im,dx,dy,dw,dh,r)=>{x.save();rr(dx,dy,dw,dh,r);x.clip();if(im){const s=Math.max(dw/im.naturalWidth,dh/im.naturalHeight),sw=dw/s,sh=dh/s;x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,dx,dy,dw,dh)}else{x.fillStyle='#2a2d33';x.fillRect(dx,dy,dw,dh)}x.restore()};
+ const fit=(t,font,z,max)=>{x.font=font.replace('Z',z);while(z>16&&x.measureText(t).width>max){z-=2;x.font=font.replace('Z',z)}return z};
+ const cvId=c.cv||COV[fid(c)];const ids=[cvId,...(((GAL&&GAL[fid(c)])||[]).filter(i=>i!=cvId).slice(0,5))].filter(Boolean);
  const [logo,...ph]=await Promise.all([imgLoad('img/logo-fidoz.png').catch(()=>null),...ids.map(imgDrive)]);
- const ex=ph.slice(1).filter(Boolean);
- // background
- x.fillStyle=lg(0,0,W,H,[[0,'#0d1018'],[.5,'#161a24'],[1,'#07080c']]);x.fillRect(0,0,W,H);
- x.save();x.globalCompositeOperation='lighter';[[-80,420,520,-40,.55],[620,1080,1160,520,.4],[-40,700,300,420,.25],[700,0,1080,300,.3]].forEach(([a,b,c2,d,o])=>{x.strokeStyle=lg(a,b,c2,d,[[0,'rgba(226,184,78,0)'],[.5,`rgba(240,210,122,${o})`],[1,'rgba(226,184,78,0)']]);x.lineWidth=5;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()});x.restore();
+ // page
+ x.fillStyle=lg(0,0,0,H,[[0,'#ffffff'],[1,'#f3f0e7']]);x.fillRect(0,0,W,H);
+ // header
+ x.fillStyle=DARK;x.fillRect(0,0,W,124);x.fillStyle=lg(0,0,W,0,GOLD);x.fillRect(0,124,W,7);
+ if(logo){const h=66,w=logo.naturalWidth*h/logo.naturalHeight;x.drawImage(logo,40,29,w,h)}
+ const sk='Stok '+c.id;x.font='800 34px Archivo';const skw=x.measureText(sk).width+44;x.fillStyle=lg(W-40-skw,30,W-40,94,GOLD);rr(W-40-skw,30,skw,64,14);x.fill();x.fillStyle=DARK;x.textBaseline='middle';x.fillText(sk,W-40-skw+22,63);
+ // tag
+ const tg=c.bk?'SEDANG DIBOOKING':c.st=='incoming'?'INCOMING':'READY STOCK';x.font='800 24px Inter';const tw=x.measureText(tg).width+40;
+ x.fillStyle=c.bk?'#b86e00':c.st=='incoming'?lg(40,0,40+tw,0,GOLD):'#e6f6ec';rr(40,156,tw,46,10);x.fill();x.fillStyle=c.bk?'#fff':c.st=='incoming'?DARK:'#0d6b3a';x.fillText(tg,60,180);
  // title
- x.textBaseline='alphabetic';x.fillStyle=lg(0,30,0,70,SILV);x.font='800 40px Archivo';x.fillText(c.b.toUpperCase(),40,66);
- const nm=c.m.toUpperCase(),vr=(c.v&&c.v!='Standard'?c.v:'').toUpperCase();
- let z=fitSz(nm+(vr?' '+vr:''),'italic 900',118,W-80);x.font=`italic 900 ${z}px Archivo`;
- const nw=x.measureText(nm+' ').width;x.lineWidth=4;x.strokeStyle='#0a0b0f';x.strokeText(nm,40,72+z*.86);x.fillStyle=lg(0,72,0,72+z,SILV);x.fillText(nm,40,72+z*.86);
- if(vr){x.strokeText(vr,40+nw,72+z*.86);x.fillStyle=lg(0,72,0,72+z,GOLDS);x.fillText(vr,40+nw,72+z*.86)}
- if(logo){const h=54,w=logo.naturalWidth*h/logo.naturalHeight;x.drawImage(logo,W-40-w,24,w,h)}
- // layout
- const top=96+z*.86,hasL=ex.length>=3,hasS=ex.length>=8,colY=hasL?(hasS?640:700):H;
- const carB=(hasL?colY-64:H-120);
- cover(ph[0],30,top,690,carB-top,14);
- // price badge
- const RX=740,RW=310;x.fillStyle=lg(RX,top,RX+RW,top+150,GOLDS);x.beginPath();x.roundRect?x.roundRect(RX,top,RW,150,16):x.rect(RX,top,RW,150);x.fill();
- x.strokeStyle='#fff6d0';x.lineWidth=2;x.stroke();x.fillStyle='#111';x.font='800 34px Archivo';x.fillText('HARGA',RX+24,top+46);
- const pr=c.p?(c.p%1000?RM(c.p):'RM'+(c.p/1000).toLocaleString('en-MY')+'K'):'TANYA';let pz=fitSz(pr,'900',78,RW-40);x.font=`900 ${pz}px Archivo`;x.fillText(pr,RX+22,top+120);
- // shield
- const SY=top+172,SH=Math.min(carB-SY,250),sx=RX+RW/2,sw2=110;
- x.save();x.translate(sx,SY);const sc=SH/250;x.scale(sc,sc);
- const shp=()=>{x.beginPath();x.moveTo(0,0);x.lineTo(sw2,22);x.lineTo(sw2,120);x.quadraticCurveTo(sw2,200,0,250);x.quadraticCurveTo(-sw2,200,-sw2,120);x.lineTo(-sw2,22);x.closePath()};
- shp();x.fillStyle=lg(-sw2,0,sw2,250,GOLDS);x.fill();x.scale(.88,.9);x.translate(0,12);shp();x.fillStyle='#0b0c10';x.fill();x.restore();
- x.textAlign='center';x.fillStyle=lg(0,SY+20,0,SY+150*sc,GOLDS);x.font=`900 ${Math.round(120*sc)}px Archivo`;x.fillText('8',sx,SY+128*sc);x.font=`800 ${Math.round(30*sc)}px Archivo`;x.fillText('TAHUN',sx,SY+162*sc);
- const rbY=SY+178*sc,rbH=58*sc;x.fillStyle=lg(RX,0,RX+RW,0,GOLDS);x.fillRect(RX+6,rbY,RW-12,rbH);x.fillStyle='#111';x.font=`800 ${Math.round(24*sc)}px Archivo`;x.fillText('PREMIUM WARRANTY',sx,rbY+rbH*.48);x.font=`700 ${Math.round(17*sc)}px Archivo`;x.fillText('+ 2 TAHUN FREE SERVIS',sx,rbY+rbH*.86);x.textAlign='left';
- // info strip
- const IY=carB+12,IH=44;x.fillStyle='rgba(255,255,255,.06)';x.fillRect(30,IY,W-60,IH);x.fillStyle=lg(30,0,W-30,0,GOLDS);x.fillRect(30,IY,W-60,2);x.fillRect(30,IY+IH-2,W-60,2);
- const info=[['TAHUN',c.y],['MILEAGE',c.km!=null?Number(c.km).toLocaleString('en-MY')+' KM':'-'],['GRED',c.g||'-']];let ix=46;
- info.forEach(([k,v])=>{x.font='600 20px Inter';x.fillStyle='#c0c5cc';x.fillText(k,ix,IY+30);ix+=x.measureText(k).width+10;x.font='800 26px Archivo';x.fillStyle='#f0d27a';x.fillText(String(v),ix,IY+31);ix+=x.measureText(String(v)).width+34});
- x.textAlign='right';x.font='800 24px Archivo';x.fillStyle='#25d366';x.fillText('WhatsApp 012-684 2677',W-46,IY+31);x.textAlign='left';
- // collage
- if(hasL){const g=10,lw=(W-60-2*g)/3,lh=hasS?236:H-colY-30;ex.slice(0,3).forEach((im,i)=>cover(im,30+i*(lw+g),colY,lw,lh,10));
-  if(hasS){const sw3=(W-60-4*g)/5,sy=colY+lh+g;ex.slice(3,8).forEach((im,i)=>cover(im,30+i*(sw3+g),sy,sw3,H-sy-24,8))}}
- else{x.textAlign='center';x.font='600 22px Inter';x.fillStyle='#c0c5cc';x.fillText("Pidoz Shah  •  pidozrecondcar.com",W/2,H-24);x.textAlign='left'}
+ x.textBaseline='alphabetic';const nm=c.b+' '+c.m;fit(nm,'800 Zpx Archivo',68,W-80);x.fillStyle=DARK;x.fillText(nm,40,272);
+ const vr=(c.v&&c.v!='Standard'?c.v:'').toUpperCase();if(vr){fit(vr,'700 Zpx Inter',32,W-80);x.fillStyle='#5d6068';x.fillText(vr,40,316)}
+ // photo
+ const PY=340,PH=500;cover(ph[0],40,PY,W-80,PH,22);x.lineWidth=6;x.strokeStyle=DARK;rr(40,PY,W-80,PH,22);x.stroke();
+ // price box
+ const pr=c.p?RM(c.p):'Hubungi kami';x.font='900 60px Archivo';const pw=Math.max(300,x.measureText(pr).width+48),ph2=122,px=W-62-pw,py=PY+PH-92;
+ x.fillStyle=DARK;rr(px,py+10,pw,ph2,18);x.fill();x.fillStyle=lg(px,py,px+pw,py+ph2,GOLD);rr(px,py,pw,ph2,18);x.fill();x.lineWidth=5;x.strokeStyle=DARK;x.stroke();
+ x.fillStyle=DARK;x.font='700 26px Inter';x.fillText('Harga jualan',px+24,py+40);x.font='900 60px Archivo';x.fillText(pr,px+24,py+102);
+ // monthly
+ let y=PY+PH+92;if(c.p){const mon=c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p);x.font='800 30px Inter';x.fillStyle=DARK;x.fillText(('Anggaran bulanan · '+RM(mon)+' / bulan').toUpperCase(),40,y)}
+ // thumbs
+ y+=26;const tn=6,g=12,tw2=(W-80-g*(tn-1))/tn,th=104;
+ for(let i=0;i<tn;i++){const im=ph[i];if(!im&&i)continue;const tx=40+i*(tw2+g);cover(im,tx,y,tw2,th,12);x.lineWidth=i?2:5;x.strokeStyle=i?'#c0c5cc':'#b08a2c';rr(tx,y,tw2,th,12);x.stroke()}
+ // tiles
+ y+=th+22;const tl=[[c.ym||String(c.y),'Tahun'],[c.km!=null?Number(c.km).toLocaleString('en-MY')+' km':'-','Mileage'],[c.g||'Semak','Gred']],tg2=16,tw3=(W-80-2*tg2)/3,TH=112;
+ tl.forEach(([v,k],i)=>{const tx=40+i*(tw3+tg2);x.fillStyle='#fff';rr(tx,y,tw3,TH,16);x.fill();x.lineWidth=2;x.strokeStyle='#c0c5cc';x.stroke();x.save();rr(tx,y,tw3,TH,16);x.clip();x.fillStyle=lg(tx,0,tx+tw3,0,GOLD);x.fillRect(tx,y,tw3,6);x.restore();
+  fit(v,'800 Zpx Archivo',42,tw3-36);x.fillStyle=DARK;x.fillText(v,tx+20,y+60);x.font='600 24px Inter';x.fillStyle='#5d6068';x.fillText(k,tx+20,y+94)});
+ // spec
+ y+=TH+44;const sp=[c.c&&c.c!='-'?c.c.toUpperCase():'',c.f||''].filter(Boolean).join(' · ');x.font='800 26px Inter';x.fillStyle=DARK;
+ let sl=sp;fit(sl,'800 Zpx Inter',26,W-80);if(x.measureText(sl).width>W-80){while(sl&&x.measureText(sl+' …').width>W-80)sl=sl.replace(/\s*\S+$/,'');sl+=' …'}x.fillText(sl,40,y);
+ // footer
+ const FY=H-84;x.fillStyle=DARK;x.fillRect(0,FY,W,84);x.fillStyle=lg(0,0,W,0,GOLD);x.fillRect(0,FY,W,6);
+ x.textBaseline='middle';x.font='800 32px Inter';x.fillStyle='#d9b54a';x.fillText('WhatsApp 012-684 2677',40,FY+45);x.textAlign='right';x.fillStyle='#fff';x.font='700 30px Inter';x.fillText('pidozrecondcar.com',W-40,FY+45);x.textAlign='left';x.textBaseline='alphabetic';
  return await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.92)}catch(e){no(e)}});
 }
 async function posterGo(c){const blob=await posterMake(c);const name=`Poster-${title(c).replace(/\W+/g,'-')}.jpg`;const file=new File([blob],name,{type:'image/jpeg'});
