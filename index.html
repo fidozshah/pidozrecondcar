@@ -393,7 +393,7 @@ a.ttl:hover{text-decoration:underline}
   <nav class="nav" id="nav">
     <a href="#utama" data-v="utama">Utama</a>
     <div class="ddw"><button type="button" id="ddb" aria-expanded="false" data-v="stok">Stok kereta ▾</button><div class="dd" id="dd" hidden></div></div>
-    <a href="#panduan" data-v="panduan">Panduan kereta</a>
+    <a href="#panduan" data-v="panduan">Artikel</a>
     <a href="#tentang" data-v="tentang">Tentang kami</a>
     <a href="#waranti" data-v="waranti">Servis &amp; waranti</a>
     <a href="#testimoni" data-v="testimoni">Testimoni</a>
@@ -518,8 +518,8 @@ a.ttl:hover{text-decoration:underline}
 <section class="view band" id="v-kereta" hidden><div class="wrap" id="det"></div></section>
 
 <section class="view band" id="v-panduan" hidden><div class="wrap">
-  <div class="crumb"><a href="#utama">Utama</a> / Panduan kereta</div>
-  <h1>Panduan kereta recond</h1>
+  <div class="crumb"><a href="#utama">Utama</a> / Artikel</div>
+  <h1>Artikel &amp; panduan kereta recond</h1>
   <p class="lead mut" style="margin-bottom:28px">Perkara asas tentang gred auction, harga OTR, loan dan waranti.</p>
   <div class="arts" id="allposts"></div>
 </div></section>
@@ -576,7 +576,7 @@ a.ttl:hover{text-decoration:underline}
     <div><a class="logo" href="#utama" aria-label="Pidoz Recond Car, Fidoz Shah Recond Expert"><img src="img/logo-fidoz.png" alt="Fidoz Shah Recond Expert" width="640" height="212"></a><p style="margin-top:10px">Penasihat jualan kereta recond Jepun. Bantu anda pilih, kira dan urus loan dari awal sampai kereta di rumah.</p>
       <div class="soc"><a href="https://www.tiktok.com/@fidozshah">TikTok @fidozshah</a><a href="https://www.instagram.com/fidozshah/">Instagram @fidozshah</a></div></div>
     <div><h3>Cari kereta</h3><div id="fcats"></div></div>
-    <div><h3>Panduan &amp; bantuan</h3><a href="#panduan">Panduan kereta</a><a href="#tentang">Tentang kami</a><a href="#waranti">Butiran waranti</a><a href="#kalkulator">Kalkulator loan &amp; OTR</a></div>
+    <div><h3>Panduan &amp; bantuan</h3><a href="#panduan">Artikel</a><a href="#tentang">Tentang kami</a><a href="#waranti">Butiran waranti</a><a href="#kalkulator">Kalkulator loan &amp; OTR</a></div>
     <div><h3>Hubungi kami</h3><p>Pidoz Shah<br>Tel / WhatsApp <span class="nw">012-684 2677</span><br>Bandar Baru Bangi, Selangor</p><a data-wa="Salam, saya nak tanya pasal stok kereta recond." style="color:#8fe0b0">WhatsApp sekarang →</a></div>
   </div>
   <p class="note" style="color:#a3a7b0;margin-top:30px">Harga, stok dan promosi boleh berubah. Sila sahkan dengan kami sebelum membuat sebarang bayaran. Stok dan harga ikut senarai harga 7 Dis 2026. © 2026 Pidoz Recond Car</p>
@@ -1003,7 +1003,7 @@ $('#lb-x').addEventListener('click',closeLb);
 
 function article(k){
  const p=POSTS.find(x=>x.k==k);
- $('#post').innerHTML=p?`<div class="post"><div class="crumb"><a href="#utama">Utama</a> / <a href="#panduan">Panduan</a> / ${p.c}</div><h1>${esc(p.t)}</h1><p class="note" style="margin:12px 0 24px">${p.d}</p>${p.b.map(x=>`<p>${esc(x)}</p>`).join('')}<h2>Ada soalan lain?</h2><p><a class="btn b-wa" data-wa="Salam, saya baca artikel '${esc(p.t)}' dan ada soalan."><svg class="wa-ic"><use href="#wa"/></svg>WhatsApp kami</a></p><h2>Artikel lain</h2><div class="arts">${POSTS.filter(x=>x.k!=k).slice(0,2).map(artH).join('')}</div></div>`:'<div class="empty"><h2>Artikel tidak dijumpai</h2><a class="btn b-red" href="#panduan">Semua panduan</a></div>';
+ $('#post').innerHTML=p?`<div class="post"><div class="crumb"><a href="#utama">Utama</a> / <a href="#panduan">Artikel</a> / ${p.c}</div><h1>${esc(p.t)}</h1><p class="note" style="margin:12px 0 24px">${p.d}</p>${p.b.map(x=>`<p>${esc(x)}</p>`).join('')}<h2>Ada soalan lain?</h2><p><a class="btn b-wa" data-wa="Salam, saya baca artikel '${esc(p.t)}' dan ada soalan."><svg class="wa-ic"><use href="#wa"/></svg>WhatsApp kami</a></p><h2>Artikel lain</h2><div class="arts">${POSTS.filter(x=>x.k!=k).slice(0,2).map(artH).join('')}</div></div>`:'<div class="empty"><h2>Artikel tidak dijumpai</h2><a class="btn b-red" href="#panduan">Semua panduan</a></div>';
  waLinks($('#post'));
 }
 
