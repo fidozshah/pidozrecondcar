@@ -359,6 +359,24 @@ a.ttl:hover{text-decoration:underline}
 .mc{border-color:#e3dccb;box-shadow:0 8px 22px #0c332614}.mb{background:var(--asp);position:relative;padding-right:56px}.mb b{color:#fff}.mb span{color:#cfe0d7}.mb i{color:#f3d98b}.mb:after{content:'→';position:absolute;right:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3d98b,#d9b54a 50%,#a77d1f);color:#0c3326;font-weight:900}
 @media(max-width:640px){.mb{padding-right:44px}.mb:after{width:26px;height:26px;right:10px;font-size:13px}}
 .float{width:auto;height:auto;border-radius:99px;padding:11px 20px 11px 16px;display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:700 16px Inter,sans-serif;box-shadow:0 8px 22px #0c332640}.float svg{width:24px;height:24px}@media(max-width:600px){body{padding-bottom:62px}.float{right:12px;bottom:12px;padding:9px 16px 9px 13px;font-size:14.5px}.float svg{width:21px;height:21px}}
+
+/* MIND-MAP FLOW */
+.mflow{list-style:none;margin:26px 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;position:relative;counter-reset:m}
+.mflow>li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.mflow>li:not(:last-child)::after{content:"";position:absolute;top:62px;left:calc(50% + 66px);width:calc(100% - 132px + 34px);height:3px;background:linear-gradient(90deg,#d9b54a,#0c3326)}
+.mflow>li:not(:last-child)::before{content:"";position:absolute;top:56px;right:calc(-34px - 50% + 66px + 1px);border:7.5px solid transparent;border-left:11px solid #0c3326;border-right:0;z-index:1}
+.mnode{width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1d5a44,#0c3326);color:#fff;border:4px solid #d9b54a;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 10px 24px rgba(12,51,38,.22)}
+.mnode svg{width:34px;height:34px;color:#f3d98b;margin-bottom:4px}.mnode b{font:800 19px/1.1 Archivo,sans-serif}.mnode small{font-size:11.5px;opacity:.85;margin-top:2px;padding:0 10px}
+.mno{position:absolute;top:-8px;right:-2px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f3d98b,#d9b54a 50%,#a77d1f);color:#0c3326;font-weight:800;display:grid;place-items:center;font-size:15px;border:3px solid #fff}
+.mflow ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;position:relative}
+.mflow ul::before{content:"";position:absolute;top:-16px;left:50%;width:2px;height:16px;background:#d9b54a}
+.mflow ul li{background:#fff;border:1.5px solid #d9b54a;border-radius:99px;padding:7px 14px;font-size:13.5px;color:#0c3326;font-weight:600}
+.mnote{text-align:center;color:var(--mut);font-size:14px;margin:0 auto 14px;max-width:640px}
+@media(max-width:860px){.mflow{grid-template-columns:1fr;gap:30px}.mflow>li{flex-direction:row;align-items:center;text-align:left;gap:16px}
+.mnode{width:104px;height:104px;flex:none;text-align:center}.mnode small{padding:0 14px}.mnode svg{width:26px;height:26px}.mnode b{font-size:16px}.mnode small{font-size:10.5px}
+.mflow>li:not(:last-child)::after{top:104px;left:51px;width:3px;height:30px;background:linear-gradient(180deg,#d9b54a,#0c3326)}
+.mflow>li:not(:last-child)::before{top:auto;bottom:-31px;left:46px;right:auto;border:6.5px solid transparent;border-top:10px solid #0c3326;border-bottom:0}
+.mflow ul{margin:0;align-items:flex-start}.mflow ul::before{top:50%;left:-16px;width:16px;height:2px}.mflow ul li{font-size:13px}}
 </style>
 </head>
 <body>
@@ -413,10 +431,8 @@ a.ttl:hover{text-decoration:underline}
 
   <div class="band npb" id="proses"><div class="wrap">
     <h2 class="nh">Proses Booking &amp; <span>Pembelian</span></h2>
-    <div class="nseg" role="tablist" aria-label="Jenis unit"><button type="button" role="tab" class="on" data-pt="r" aria-selected="true">Ready Stock</button><button type="button" role="tab" data-pt="i" aria-selected="false">Incoming Stock</button></div>
-    <p class="ncount" id="pcount" aria-live="polite"></p>
-    <div class="ntabs" id="ptabs" role="tablist" aria-label="Langkah pembelian"></div>
-    <div class="nmain"><div class="nvis" id="pvis"></div><div class="ninfo" id="pinfo"></div></div>
+    <ol class="mflow"><li><div class="mnode"><span class="mno">1</span><svg viewBox="0 0 100 104" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 34l26-26h30v30L50 64z"/><circle cx="62" cy="22" r="5"/><path d="M20 84h56"/></svg><b>RM500</b><small>Booking</small></div><ul><li>Unit dikhaskan untuk anda</li><li>100% refundable</li></ul></li><li><div class="mnode"><span class="mno">2</span><svg viewBox="0 0 100 104" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 40L48 18l34 22z"/><path d="M22 44v30M38 44v30M58 44v30M74 44v30M14 80h68"/></svg><b>Loan</b><small>Mohon pembiayaan</small></div><ul><li>Kami bantu sedia dokumen</li><li>Status bank dipantau</li></ul></li><li><div class="mnode"><span class="mno">3</span><svg viewBox="0 0 100 104" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12h34l16 16v58H24z"/><path d="M58 12v16h16M34 44h28M34 56h28M34 68h16"/></svg><b>Agreement</b><small>Tandatangan perjanjian</small></div><ul><li>Selepas loan lulus</li><li>Daftar, insurans & cukai jalan</li></ul></li><li><div class="mnode"><span class="mno">4</span><svg viewBox="0 0 100 104" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="52" r="16"/><circle cx="30" cy="52" r="5"/><path d="M46 52h40M74 52v12M84 52v8"/></svg><b>Serahan</b><small>Ambil kereta</small></div><ul><li>PDI siap sebelum serahan</li><li>8 Tahun Waranti · 2 Tahun FREE Servis</li></ul></li></ol>
+    <p class="mnote">Unit incoming: loan boleh mula awal, tapi perjanjian hanya ditandatangan selepas kereta sampai dan anda puas hati.</p>
     <p class="nref"><b>Booking refundable 100%.</b> Anda boleh tukar unit atau batalkan booking. Jika batal, wang booking dipulangkan sepenuhnya. Beli tunai? Kami terangkan langkah bayaran selepas tempahan.</p>
     <button type="button" class="nlink" data-goto="penyediaan">Lihat proses penyediaan sebelum delivery ↓</button>
   </div></div>
@@ -668,7 +684,6 @@ const renderProc=()=>{const L=PROC[ptab];pstep=Math.min(pstep,L.length-1);const 
  $('#pinfo').innerHTML=`<div class="nin" key="${ptab}${pstep}"><h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${bl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="nbtns"><button type="button" class="nb2" data-pn="-1" ${pstep==0?'disabled':''}>Sebelumnya</button><button type="button" class="nb1" data-pn="1">${pstep==L.length-1?'Mula semula':'Seterusnya'}</button></div>`};
 const pAuto=()=>{clearInterval(ptimer);if(pplay)ptimer=setInterval(()=>{if(document.hidden||!pVis)return;const SB=PROC[ptab][pstep][6];if(SB&&psub<SB.length-1){psub++;renderProc();return}if(++ptick<2)return;ptick=0;psub=0;pstep=(pstep+1)%PROC[ptab].length;renderProc()},3000)};
 let pVis=false;new IntersectionObserver(es=>{pVis=es[0].isIntersecting},{threshold:.35}).observe($('#proses'));
-renderProc();pAuto();
 document.addEventListener('click',e=>{const t=e.target.closest('[data-pt],[data-ps],[data-pn],[data-pp],[data-goto],[data-psub],[data-preplay]');if(!t)return;ptick=0;if(t.dataset.psub){psub=+t.dataset.psub;renderProc();pAuto();return}if(t.hasAttribute('data-preplay')){psub=0;pplay=true;renderProc();pAuto();return}psub=0;
  if(t.dataset.goto){document.getElementById(t.dataset.goto).scrollIntoView({behavior:'smooth'});return}
  if(t.dataset.pt){ptab=t.dataset.pt;pstep=0}else if(t.dataset.ps)pstep=+t.dataset.ps;else if(t.dataset.pn){const n=PROC[ptab].length;pstep=(pstep+ +t.dataset.pn+n)%n}else{pplay=!pplay}
