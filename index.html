@@ -551,14 +551,14 @@ a.ttl:hover{text-decoration:underline}
       <div class="two"><div><label for="o-i">Insurans selepas NCD (RM)</label><input id="o-i" type="number" inputmode="decimal" value="3850"></div><div><label for="o-r">Cukai jalan (RM)</label><input id="o-r" type="number" inputmode="decimal" value="380"></div></div>
       <div><label for="o-o">Waranti &amp; processing fee (RM)</label><input id="o-o" type="number" inputmode="decimal" value="3000"></div>
       <div class="res" aria-live="polite"><small>Anggaran harga OTR</small><div class="big" id="o-out"></div></div>
-      <button class="btn b-line" type="button" id="o-use">Kira loan untuk harga kereta ini</button>
+      <button class="btn b-line" type="button" id="o-use">Kira full loan untuk harga OTR ini</button>
       <p class="note">Insurans & road tax dikira automatik ikut harga, cc dan jenis kenderaan (Semenanjung, persendirian). Boleh ubah sendiri jika perlu.</p>
     </div>
     <div class="cbox" id="loan">
       <h2 style="font-size:24px">Kira ansuran bulanan</h2>
       <div class="two"><div><label for="l-p">Harga kereta atau OTR (RM)</label><input id="l-p" type="number" inputmode="decimal" value="168000"></div><div><label for="l-d">Deposit (RM)</label><input id="l-d" type="number" inputmode="decimal" value="16800"></div></div>
-      <div><label>Kaedah faedah</label><div class="seg" id="l-m"><button type="button" class="on" data-m="flat">Kadar rata (flat)</button><button type="button" data-m="eir">Baki berkurangan (EIR)</button></div></div>
-      <div class="two"><div><label for="l-r">Kadar faedah (% setahun)</label><input id="l-r" type="number" step="0.01" inputmode="decimal" value="2.25"></div><div><label for="l-t">Tempoh pinjaman</label><select id="l-t"></select></div></div>
+      
+      <div class="two"><div><label for="l-r">Kadar faedah (variable rate)</label><input id="l-r" type="number" value="2.25" readonly></div><div><label for="l-t">Tempoh pinjaman</label><select id="l-t"></select></div></div>
       <div class="res" aria-live="polite"><small>Anggaran ansuran bulanan</small><div class="big" id="l-out"></div><table id="l-tab"></table></div>
       <a class="btn b-wa" id="l-wa"><svg class="wa-ic"><use href="#wa"/></svg>Minta sebut harga sebenar</a>
     </div>
@@ -834,16 +834,15 @@ const FIN={rate:2.25,fee:3000};
 const rtax=(cc,sal)=>{const T=sal?[[1000,20,0],[1200,55,0],[1400,70,0],[1600,90,0],[1800,200,.4,1600],[2000,280,.5,1800],[2500,380,1,2000],[3000,880,2.5,2500],[1e9,2130,4.5,3000]]:[[1000,20,0],[1200,85,0],[1400,100,0],[1600,120,0],[1800,300,.3,1600],[2000,360,.4,1800],[2500,440,.8,2000],[3000,840,1.6,2500],[1e9,1640,1.6,3000]];const b=T.find(x=>cc<=x[0]);return +(b[1]+(b[2]?b[2]*(cc-b[3]):0)).toFixed(2)};
 const prem=(si,cc)=>{const B=[[1400,273.8],[1650,305.5],[2200,339.1],[3050,372.6],[4100,404.3],[4250,436],[4400,469.6],[1e9,501.1]].find(x=>cc<=x[0])[1];return +(B+26*Math.max(0,Math.ceil(si/1000)-1)).toFixed(2)};
 const r2=v=>Math.round((v+Number.EPSILON)*100)/100;
-const finCalc=({body,cc,sal,ncd=0,ws=0,years=9,dep=10,custom=null,method='flat',rate=FIN.rate})=>{const tax=rtax(cc,sal),p=prem(body,cc),wsp=r2(ws*.15),ins=r2((p*(1-ncd/100)+wsp)*1.08+10),otr=r2(body+tax+FIN.fee+ins);const deposit=r2(custom!=null?custom:body*dep/100);const principal=r2(Math.max(0,body-deposit)),n=years*12,R=rate/100,pm=R/12;const upfront=r2(otr-principal);const monthly=r2(method=='flat'?principal*(1+R*years)/n:principal*pm/(1-Math.pow(1+pm,-n)));return {body,tax,fee:FIN.fee,wsp,ins,otr,deposit,principal,upfront,monthly,cc,sal,ncd,ws,years,method,rate}};
+const finCalc=({body,cc,sal,ncd=0,ws=0,years=9,dep=10,custom=null,method='flat',rate=FIN.rate})=>{const tax=rtax(cc,sal),p=prem(body,cc),wsp=r2(ws*.15),ins=r2((p*(1-ncd/100)+wsp)*1.08+10),otr=r2(body+tax+FIN.fee+ins);const deposit=r2(custom!=null?custom:body*dep/100);const principal=r2(Math.max(0,otr-deposit)),n=years*12,R=rate/100,pm=R/12;const upfront=r2(otr-principal);const monthly=r2(method=='flat'?principal*(1+R*years)/n:principal*pm/(1-Math.pow(1+pm,-n)));return {body,tax,fee:FIN.fee,wsp,ins,otr,deposit,principal,upfront,monthly,cc,sal,ncd,ws,years,method,rate}};
 const RM2=n=>'RM '+Number(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
 const finPanel=c=>!c.p||!c.cc?'':`<section class="fin" id="fin"><h2>Harga OTR &amp; ansuran</h2><p class="note">Anggaran kereta persendirian · Semenanjung Malaysia · ${c.cc.toLocaleString('en-MY')} cc · ${c.sal?'Saloon':'Bukan saloon'}</p>
  <h3>Pecahan harga OTR</h3>
  <div class="two"><div><label for="f-ncd">NCD insurans</label><select id="f-ncd">${[0,25,30,38.33,45,55].map(x=>`<option value="${x}">${x}%</option>`).join('')}</select></div><div><label for="f-ws">Perlindungan windscreen</label><select id="f-ws"><option value="0">Tanpa perlindungan</option>${[3000,4000,5000,6000].map(x=>`<option value="${x}">RM${x.toLocaleString('en-MY')}</option>`).join('')}</select></div></div>
  <dl class="fl" id="f-otr"></dl>
  <h3>Ansuran bulanan</h3>
- <div class="two"><div><label for="f-y">Tempoh pinjaman</label><select id="f-y">${[9,8,7,6,5,4,3,2,1].map(x=>`<option value="${x}">${x} tahun</option>`).join('')}</select></div><div><label for="f-d">Deposit</label><select id="f-d"><option value="10">10%</option><option value="0">0%</option><option value="20">20%</option><option value="c">RM (masukkan sendiri)</option></select></div></div>
+ <div class="two"><div><label for="f-y">Tempoh pinjaman</label><select id="f-y">${[9,8,7,6,5,4,3,2,1].map(x=>`<option value="${x}">${x} tahun</option>`).join('')}</select></div><div><label for="f-d">Deposit</label><select id="f-d"><option value="10">10%</option><option value="0">0% (Full loan)</option><option value="20">20%</option><option value="c">RM (masukkan sendiri)</option></select></div></div>
  <div id="f-cw" hidden><label for="f-c">Deposit (RM)</label><input id="f-c" type="number" inputmode="decimal" min="0"></div>
- <div><label for="f-m">Jenis kadar bank</label><select id="f-m"><option value="flat">Rata (flat) ${FIN.rate}%</option><option value="eir">Efektif (EIR) ${FIN.rate}%</option></select></div>
  <dl class="fl" id="f-loan"></dl>
  <p class="note">Anggaran untuk perbincangan. Premium insurans & harga akhir tertakluk pada pengesahan. Kelulusan & terma pinjaman tertakluk pada bank.</p>
 </section>
@@ -852,10 +851,10 @@ const finPanel=c=>!c.p||!c.cc?'':`<section class="fin" id="fin"><h2>Harga OTR &a
  <div class="qb"><button type="button" class="btn b-gold" data-q="dl">⬇ Muat turun PDF</button><button type="button" class="btn b-line" data-q="sh">📤 Kongsi PDF</button></div><p class="note" id="q-s" aria-live="polite"></p></section>`;
 const hookFin=c=>{const g=id=>document.getElementById(id);if(!g('fin'))return;let last;
  const up=()=>{const dsel=g('f-d').value;g('f-cw').hidden=dsel!='c';const custom=dsel=='c'?(g('f-c').valueAsNumber||0):null;
-  last=finCalc({body:c.p,cc:c.cc,sal:c.sal,ncd:+g('f-ncd').value,ws:+g('f-ws').value,years:+g('f-y').value,dep:dsel=='c'?0:+dsel,custom,method:g('f-m').value});const f=last;
+  last=finCalc({body:c.p,cc:c.cc,sal:c.sal,ncd:+g('f-ncd').value,ws:+g('f-ws').value,years:+g('f-y').value,dep:dsel=='c'?0:+dsel,custom,method:'flat'});const f=last;
   g('f-otr').innerHTML=[['Harga body',f.body],['Jumlah insurans komprehensif',f.ins],...(f.ws?[[`Premium windscreen (cover RM${f.ws.toLocaleString('en-MY')})`,f.wsp]]:[]),['Road tax',f.tax],['Waranti & processing fee',f.fee]].map(([a,b])=>`<div><dt>${a}</dt><dd>${RM2(b)}</dd></div>`).join('')+`<div class="tot"><dt>Jumlah OTR</dt><dd>${RM2(f.otr)}</dd></div>`;
-  g('f-loan').innerHTML=`<div><dt>Deposit (dari harga kereta)</dt><dd>${RM2(f.deposit)}</dd></div><div><dt>Jumlah pinjaman bank</dt><dd>${RM2(f.principal)}</dd></div><div><dt>Bayaran awal (deposit + insurans + road tax + fee)</dt><dd>${RM2(f.upfront)}</dd></div><div class="tot"><dt>Anggaran sebulan</dt><dd>${RM2(f.monthly)}</dd></div>`;D.fin=f};
- ['f-ncd','f-ws','f-y','f-d','f-c','f-m'].forEach(id=>g(id).addEventListener('input',up));up();
+  g('f-loan').innerHTML=`<div><dt>Deposit (dari harga kereta)</dt><dd>${RM2(f.deposit)}</dd></div><div><dt>Jumlah pinjaman (OTR tolak deposit)</dt><dd>${RM2(f.principal)}</dd></div><div><dt>Kadar faedah</dt><dd>${f.rate}% (variable rate) · ${f.years} tahun</dd></div><div class="tot"><dt>Anggaran sebulan</dt><dd>${RM2(f.monthly)}</dd></div>`;D.fin=f};
+ ['f-ncd','f-ws','f-y','f-d','f-c'].forEach(id=>g(id).addEventListener('input',up));up();
  document.querySelectorAll('#qt [data-q]').forEach(b=>b.addEventListener('click',async()=>{const s=g('q-s');s.textContent='Menjana PDF…';try{const blob=await quotePdf(c,D.fin,g('q-n').value.trim());const name=`Sebut-harga-${c.id.replace(/\W+/g,'')}.pdf`;
   if(b.dataset.q=='sh'){const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Sebut harga '+SID(c),text:title(c)});s.textContent='';return}s.textContent='Peranti ini tak boleh kongsi fail terus. PDF dimuat turun, hantar secara manual.'}
   else s.textContent='PDF dimuat turun.';
@@ -956,10 +955,10 @@ async function quotePdf(c,f,who){
  tx('ANGGARAN OTR',M+16,y-20,9,'0.85 0.88 0.86',1);tx(RM2(f.otr),M+16,y-44,20,'1 1 1',1);
  tx('ANGGARAN SEBULAN',W/2+16,y-20,9,'0.95 0.85 0.55',1);tx(RM2(f.monthly),W/2+16,y-44,20,'0.95 0.85 0.55',1);
  y-=bh+16;
- tx(`NCD ${f.ncd}%   |   ${f.years} tahun   |   Kadar ${f.method=='flat'?'flat':'efektif'} ${f.rate}% setahun   |   Deposit ${RM2(f.deposit)}`,M,y,9,MUT);y-=22;
+ tx(`NCD ${f.ncd}%   |   ${f.years} tahun   |   Kadar ${f.rate}% (variable rate)   |   Deposit ${RM2(f.deposit)}`,M,y,9,MUT);y-=22;
  // table
  tx('PECAHAN HARGA DAN PEMBIAYAAN',M,y,10.5,GREEN,1);y-=8;
- const rows=[['Harga body',f.body],[`Jumlah insurans komprehensif (NCD ${f.ncd}%)`,f.ins],...(f.ws?[[`Premium windscreen (cover RM${f.ws.toLocaleString('en-MY')})`,f.wsp]]:[]),[`Road tax (${f.cc} cc, ${f.sal?'saloon':'bukan saloon'})`,f.tax],['Waranti & processing fee',f.fee],['Jumlah OTR',f.otr,1],['Deposit (dari harga kereta)',f.deposit],['Jumlah pinjaman bank',f.principal],['Bayaran awal (deposit + insurans + road tax + fee)',f.upfront],['Anggaran sebulan',f.monthly,1]];
+ const rows=[['Harga body',f.body],[`Jumlah insurans komprehensif (NCD ${f.ncd}%)`,f.ins],...(f.ws?[[`Premium windscreen (cover RM${f.ws.toLocaleString('en-MY')})`,f.wsp]]:[]),[`Road tax (${f.cc} cc, ${f.sal?'saloon':'bukan saloon'})`,f.tax],['Waranti & processing fee',f.fee],['Jumlah OTR',f.otr,1],['Deposit (dari harga kereta)',f.deposit],['Jumlah pinjaman (OTR tolak deposit)',f.principal],['Anggaran sebulan',f.monthly,1]];
  rows.forEach(([a,v,b],i)=>{const rh=17;if(i%2==0)box(M,y-rh,W-2*M,rh,ZEB);tx(a,M+8,y-12,9.5,INK,b);tx(RM2(v),W-M-8,y-12,9.5,INK,1,1);y-=rh});
  y-=14;
  // buttons
@@ -1023,8 +1022,8 @@ function loan(){
 const autoOtr=()=>{const p=+$('#o-p').value||0,cc=+$('#o-cc').value||0;if(cc>0){const f=finCalc({body:p,cc,sal:+$('#o-t').value,ncd:+$('#o-n').value});$('#o-i').value=f.ins.toFixed(2);$('#o-r').value=f.tax.toFixed(2)}otr()};
 ['#o-p','#o-cc','#o-t','#o-n'].forEach(s=>$(s).addEventListener('input',autoOtr));['#o-i','#o-r','#o-o'].forEach(s=>$(s).addEventListener('input',otr));autoOtr();
 ['#l-p','#l-d','#l-r','#l-t'].forEach(s=>$(s).addEventListener('input',loan));
-$('#o-use').addEventListener('click',()=>{otr();const t=+$('#o-p').value||0;$('#l-p').value=t.toFixed(2);$('#l-d').value=Math.round(t*.1);loan();$('#loan').scrollIntoView({behavior:'smooth'})});
-$('#l-m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;meth=b.dataset.m;$('#l-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));$('#l-r').value=meth=='flat'?'3.0':'5.5';loan()});
+$('#o-use').addEventListener('click',()=>{const t=otr();$('#l-p').value=t.toFixed(2);$('#l-d').value=0;loan();$('#loan').scrollIntoView({behavior:'smooth'})});
+
 
 const WCOV=[['Engine','Camshaft Intake|Camshaft Exhaust|Camshaft Sensor Intake|Connecting Rod|Crankshaft|Crankshaft Sensor|Cylinder Block|Cylinder Head|Eccentric Shaft|EGR Valve|Emission Control Air Pump|Engine Oil Level Sensor|Engine Vacuum Pump|Engine Variable Solenoid Valve|Exhaust Valve|Intake Manifold|Intake Valve|Knock Sensor|Nozzle|NOX Sensor|Oil Pressure Sensor|Oil Pump|Oxygen Sensor|Piston Set|Pressure Regulator Valve|Rocker Arm|Throttle Body|Tappets|Valvetronic Motor|Variable Cam Timing'],['Transmission','All Types of Solenoid Valve|Gearbox Control Module|Gear Oil Pump|Gear Set|Gear Shaft|Gear Speed Sensor|Mechatronic|Primary & Secondary Pulley|Temperature Sensor|Torque Converter|Valve Body|CVT Belt / Steel Belt|Transmission Bearings'],['ECU','Engine Control Unit'],['ECM','Engine Control Module'],['TCM','Transmission Control Module'],['Turbo','Bearing Shaft|Control Air/Solenoid Valve|Pneumatic Control Cylinder|Turbiner'],['Supercharger','Phasing Gear|Supercharger Rotor|Supercharger Valve'],['Braking System','ABS/ASC/DCS Control Unit|ABS/ASC/DCS Pump|Brake Booster|Brake Master Pump|Parking Brake Motor'],['Air Conditioning','Air-Cond Compressor|Air-Cond Temperature Sensor|Air-Cond Control Module|Auxiliary Fan Motor|Blower Motor|Stepper Motor'],['Steering Mechanism','Active Steering|Slip Ring|Steering Column|Steering Motor|Steering Motor Adjustment|Steering Pump|Steering Rack'],['Fuel System','Fuel Float|Fuel Injector|Fuel Pump|Fuel Regulator|Fuel Level Sensor|Fuel Pressure Pump (excluding adblue pump assembly)'],['Electrical Component','Alternator / Generator|Power Boot Motor (factory fitted only)|Power Door Motor|Central Locking Actuator|Power Window Motor (excluding linkage)|Panoramatic Roof Motor (factory fitted only excluding sunshade, linkage & cable)|Wiper Motor'],['Cooling System','Coolant Temperature Sensor|Radiator Fan Motor|Water Pump'],['Ignition System','Ignition Coil|Starter Motor'],['Rear Axle','Differential Case|Planetary Gear Set|Rear End Gear|Ring Gear'],['Front Wheel & 4-Wheel Drive','Rear Differential|Transfer Case'],['Major Oil Leaks','Labour Only (Oil leaking which necessitates the removal of the engine, transmission to repair i.e. Flywheel & Torque Converter Oil Seals.)']];
 {let wz=720;const W=document.getElementById('wdlg');const mode=m=>{$('#wimg').hidden=m!='img';$('#wtxt').hidden=m!='txt';W.querySelectorAll('[data-wm]').forEach(b=>b.classList.toggle('on',b.dataset.wm==m))};
