@@ -378,6 +378,8 @@ a.ttl:hover{text-decoration:underline}
 .mflow>li:not(:last-child)::before{top:auto;bottom:-31px;left:46px;right:auto;border:6.5px solid transparent;border-top:10px solid #0c3326;border-bottom:0}
 .mflow ul{margin:0;align-items:flex-start}.mflow ul::before{top:50%;left:-16px;width:16px;height:2px}.mflow ul li{font-size:13px}}
 .pcov{width:100%;height:auto;border-radius:14px;margin:0 0 24px;display:block}.art .acov{width:100%;height:auto;aspect-ratio:1600/840;object-fit:cover;border-radius:12px;margin:0 0 12px;display:block}
+.kwf{display:flex;gap:10px;margin-top:16px;max-width:640px}.kwf input{flex:1;min-width:0;padding:12px 14px;border:1px solid #cfd5d2;border-radius:12px;font:inherit}.kwf .btn{white-space:nowrap}
+.kwc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.kwc a{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #d9dfdc;color:#0c3326;text-decoration:none;font-size:.9rem}.kwc a b{color:#9a7420;margin-left:4px}
 </style>
 </head>
 <body>
@@ -516,6 +518,7 @@ a.ttl:hover{text-decoration:underline}
 
 <section class="view" id="v-kategori" hidden></section>
 <section class="view" id="v-model" hidden></section>
+<section class="view" id="v-cari" hidden></section>
 <section class="view band" id="v-kereta" hidden><div class="wrap" id="det"></div></section>
 
 <section class="view band" id="v-panduan" hidden><div class="wrap">
@@ -654,10 +657,8 @@ $('#fcats').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).
 const renderCats=()=>{if($('#cats'))$('#cats').innerHTML=CATS.map(c=>{const n=CARS.filter(x=>x.k.includes(c.k)).length;return `<a class="card cat" href="#kategori-${c.k}"><div class="pic">${car(c.s,c.hex)}${(pc=>pc?photo(pc):'')(CARS.find(x=>x.id==c.u&&x.cv)||CARS.find(x=>x.k.includes(c.k)&&x.cv&&x.st=='ready'&&!x.bk))}</div><div class="bd"><b>${esc(c.n)}</b><p>${esc(c.d)}</p><span class="go">${n} unit →</span></div></a>`}).join('');
  const r=CARS.filter(c=>c.st=='ready'&&!c.bk).length,i=CARS.filter(c=>c.st=='incoming'&&!c.bk).length;if($('#hero-n'))$('#hero-n').textContent=`${CARS.length} unit dalam senarai harga ${PL_DATE}: ${r} ready stock, ${i} dalam perjalanan dari Jepun.`;renderHero();renderLive()};
 const renderHero=()=>{
- $('#hlead').innerHTML=`<form class="lf" data-qlead role="search"><h2>Cari model kereta</h2><input name="q" list="hlead-l" placeholder="Taip model, cth: Alphard, Civic, Harrier" autocomplete="off" aria-label="Model"><datalist id="hlead-l">${MODELS.map(x=>`<option value="${esc(x.n)}">`).join('')}</datalist><button class="btn b-gold" type="submit">🔍 Cari</button><p class="note" id="hlead-n" hidden></p></form>`;
- $('#hlead form').addEventListener('submit',ev=>{ev.preventDefault();const t=new FormData(ev.target).get('q').trim().toLowerCase(),n=$('#hlead-n');if(!t){location.hash='#katalog';return}
-  const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,''),tt=norm(t);const m=MODELS.find(x=>x.n.toLowerCase()==t)||MODELS.find(x=>norm(x.n).endsWith(tt))||MODELS.find(x=>norm(x.n).includes(tt));
-  if(m){n.hidden=true;location.hash='#model-'+m.k}else{n.hidden=false;n.textContent='Model tu takde dalam stok sekarang. Cuba nama lain, atau lihat semua model.';setTimeout(()=>location.hash='#katalog',1800)}});
+ $('#hlead').innerHTML=`<form class="lf" data-qlead role="search"><h2>Cari model kereta</h2><input name="q" list="hlead-l" placeholder="Taip apa-apa: Alphard SC, 118i, Civic Type R, WN 324" autocomplete="off" aria-label="Model"><datalist id="hlead-l">${SUGG().map(x=>`<option value="${esc(x)}">`).join('')}</datalist><button class="btn b-gold" type="submit">🔍 Cari</button><p class="note" id="hlead-n" hidden></p></form>`;
+ $('#hlead form').addEventListener('submit',ev=>{ev.preventDefault();const t=new FormData(ev.target).get('q').trim();if(!t){location.hash='#katalog';return}location.hash='#cari-'+encodeURIComponent(t)});
  if(!$('#hs'))return;
  $('#hchips').innerHTML='<span>Popular:</span>'+MODELS.slice(0,6).map(m=>`<a href="#model-${m.k}">${esc(m.n.replace(/^(Toyota|Honda|Mercedes-Benz|Lexus) /,''))}</a>`).join('');
  const q=$('#hq'),l=$('#hsl');
@@ -753,6 +754,27 @@ let vt='';
 const unitH=c=>`<article class="card"><a class="pic" href="#kereta-${uslug(c)}" aria-label="Lihat ${esc(title(c))}">${car(c.s,c.hex)}${photo(c)}<div class="tags">${c.bk?'<span class="tag bk">Dibooking</span>':c.st=='incoming'?'<span class="tag in">Incoming</span>':'<span class="tag">Ready</span>'}${c.bk&&c.st=='incoming'?'<span class="tag in">Incoming</span>':''}</div></a><div class="bd"><span class="note">${c.l?`<a href="${esc(c.l)}" title="Lihat gambar">${esc(SID(c))}</a>`:esc(SID(c))}${c.ch?' · '+esc(c.ch):''}${c.g?' · Gred '+esc(c.g):''}</span><a class="ttl" href="#kereta-${uslug(c)}">${esc(title(c))}</a><dl class="kv"><dt>Warna</dt><dd>${esc(c.c)}</dd><dt>Tahun/bulan</dt><dd>${esc(c.ym)}</dd><dt>Mileage</dt><dd>${KMs(c.km)}</dd></dl>${c.f?`<p class="spec">${esc(c.f)}</p>`:''}<div class="price">${c.p?`<b>${RM(c.p)}</b><span>~${RM(c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p))}/bln</span>`:'<b>Hubungi kami</b>'}</div></div><div class="uacts"><a class="btn b-wa" data-wa="${esc(`Salam, saya nak semak harga OTR untuk stok ${SID(c)}, ${title(c)}.`)}">Semak OTR</a><a class="btn b-line" data-wa="${esc(`Salam, stok ${SID(c)}, ${title(c)} masih ada?`)}">Semak status</a><a class="btn b-line full" href="#kereta-${uslug(c)}">Lihat gambar &amp; detail</a></div></article>`;
 let USORT='y';
 document.addEventListener('click',e=>{const t=e.target.closest('[data-us]');if(!t)return;USORT=t.dataset.us;const h=location.hash.slice(7);const y=scrollY;model(h);scrollTo(0,y)});
+// KEYWORD SEARCH (user 27 Dec): type any words (model, variant, year, stock no, colour); every word must match
+const SUGG=()=>{const o=[];MODELS.forEach(m=>{o.push(m.n);o.push(m.n.replace(/^\S+(?:-\S+)? /,''));[...new Set(m.u.map(c=>c.v))].forEach(v=>{if(v!='Standard')o.push(m.n.replace(/^(Toyota|Honda|Mercedes-Benz|Lexus|BMW|MINI|Porsche|Suzuki|Mazda|Nissan|Jeep|Subaru|Volkswagen|Ferrari|Land Rover) /,'')+' '+v)})});return [...new Set(o)]};
+const kwFind=q=>{const toks=q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);if(!toks.length)return[];
+ return CARS.filter(c=>{const core=[c.b,c.m,c.v,c.y,c.ym,c.c,c.s,c.id,SID(c)].join(' ').toLowerCase();const words=core.split(/[^a-z0-9]+/).filter(Boolean),comp=core.replace(/[^a-z0-9]/g,'');
+  return toks.every(t=>words.some(w=>w.startsWith(t))||(t.length>=3&&comp.includes(t)))})};
+function cari(raw){
+ let q='';try{q=decodeURIComponent(raw)}catch(e){q=raw}
+ const v=$('#v-cari'),r=kwFind(q);
+ const srt=l=>[...l].sort((a,b)=>a.y-b.y||(a.p||9e9)-(b.p||9e9));
+ const ready=srt(r.filter(c=>c.st=='ready')),inc=srt(r.filter(c=>c.st=='incoming'));
+ const grp={};r.forEach(c=>{const k=slug(c)+'|'+c.v;(grp[k]=grp[k]||{m:MODELS.find(x=>x.k==slug(c)),v:c.v,n:0}).n++});
+ const chips=Object.values(grp).sort((a,b)=>b.n-a.n).slice(0,12).map(g=>`<a href="#model-${g.m.k}">${esc(g.m.n)}${g.v=='Standard'?'':' '+esc(g.v)} <b>${g.n}</b></a>`).join('');
+ const sec=(id,h,l)=>l.length?`<div class="grp" id="${id}"><h2>${h} <span>${l.length} unit</span></h2><div class="grid">${l.map(unitH).join('')}</div></div>`:'';
+ v.innerHTML=`<div class="band mtop"><div class="wrap"><div class="crumb"><a href="#utama">Utama</a> / Carian</div><h1>Hasil carian: <span>${esc(q)}</span></h1><p class="mut">${r.length} unit dijumpai${minP(r)?` · dari ${RM(minP(r))}`:''} · Senarai harga ${PL_DATE}</p>
+ <form class="kwf" role="search"><input name="q" type="search" list="hlead-l2" value="${esc(q)}" aria-label="Cari kereta" placeholder="cth. Alphard SC, 118i, Harrier 2023"><datalist id="hlead-l2">${SUGG().map(x=>`<option value="${esc(x)}">`).join('')}</datalist><button class="btn b-gold" type="submit">🔍 Cari</button></form>
+ ${chips?`<div class="kwc">${chips}</div>`:''}</div></div>
+ <div class="band mlist"><div class="wrap">${r.length?sec('c-ready','Ready stock',ready)+sec('c-inc','Incoming stock',inc):`<div class="empty"><h2>Tiada unit untuk "${esc(q)}"</h2><p class="mut">Cuba perkataan lain, contoh nama model sahaja, atau lihat semua model.</p><a class="btn b-red" href="#katalog">Lihat semua model</a> <a class="btn b-wa" data-wa="Salam, saya cari ${esc(q)}. Ada stok tak?"><svg class="wa-ic"><use href="#wa"/></svg>Tanya Pidoz</a></div>`}
+ <div class="pl"><span>Harga dipapar ialah bodyprice. Insurans, cukai jalan dan caj proses ditambah untuk harga OTR.</span><span>Stok perlu disahkan sebelum bayaran.</span></div></div></div>`;
+ v.querySelector('.kwf').addEventListener('submit',ev=>{ev.preventDefault();const t=new FormData(ev.target).get('q').trim();if(t)location.hash='#cari-'+encodeURIComponent(t)});
+ waLinks(v);
+}
 function model(k){
  const m=MODELS.find(x=>x.k==k);const v=$('#v-model');
  if(!m){v.innerHTML='<div class="band"><div class="wrap empty"><h2>Model tidak dijumpai</h2><a class="btn b-red" href="#katalog">Lihat semua model</a></div></div>';return}
@@ -1038,10 +1060,10 @@ const HOMEANCH=['waranti','testimoni','hubungi','katalog'];
 function route(){
  const h=location.hash.slice(1)||'utama';
  const anc=HOMEANCH.includes(h);
- const pre=['kategori','model','artikel','kereta'].find(p=>h.startsWith(p+'-'));
+ const pre=['kategori','model','artikel','kereta','cari'].find(p=>h.startsWith(p+'-'));
  const v=pre||(anc?'utama':(['utama','panduan','tentang','kalkulator'].includes(h)?h:'utama'));
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!='v-'+v);
- const navv=anc&&h!='katalog'?h:(v=='kategori'||v=='model'||v=='kereta'||h=='katalog')?'stok':v=='artikel'?'panduan':v;
+ const navv=anc&&h!='katalog'?h:(v=='kategori'||v=='model'||v=='kereta'||v=='cari'||h=='katalog')?'stok':v=='artikel'?'panduan':v;
  document.querySelectorAll('#nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v==navv));
  $('#dd').hidden=true;$('#ddb').setAttribute('aria-expanded','false');$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
  if(v=='utama')catalogue();
@@ -1049,6 +1071,7 @@ function route(){
  if(v=='model'){vt='';model(h.slice(6))}
  if(v=='artikel')article(h.slice(8));
  if(v=='kereta')detail(h.slice(7));
+ if(v=='cari')cari(h.slice(5));
  if(v=='kalkulator'){otr();loan()}
  if(anc){const el=document.getElementById(h);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
 }
