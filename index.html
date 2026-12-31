@@ -241,7 +241,7 @@ details.q p{margin:0 0 16px;color:var(--mut)}
 .srch{max-width:420px;margin-top:18px}
 input,select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
-.band.mtop{padding-top:26px;padding-bottom:0}.mtop .crumb{margin-bottom:8px}.mtop .crumb a{color:inherit}.mtop h1{font-size:clamp(28px,4vw,44px);margin:0 0 4px;color:var(--asp)}.mtop h1 span{color:var(--red)}.mtop .mut{margin:0}.band.mlist{padding-top:18px}
+@media(min-width:1320px){.top .nav{gap:0}.top .nav a,.top .nav button{padding:10px 7px;font-size:14px}.top .wrap{gap:8px}}.band.mtl{padding:18px max(5vw,16px) 26px}.band.mtop{padding-top:26px;padding-bottom:0}.mtop .crumb{margin-bottom:8px}.mtop .crumb a{color:inherit}.mtop h1{font-size:clamp(28px,4vw,44px);margin:0 0 4px;color:var(--asp)}.mtop h1 span{color:var(--red)}.mtop .mut{margin:0}.band.mlist{padding-top:18px}
 .mhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
 .mhero .pic{background:none}.lf{background:#134434;border:1px solid var(--gold2);border-radius:14px;padding:20px;display:grid;gap:10px;margin-top:12px}.lf h1{font-size:clamp(24px,3vw,32px);margin:2px 0 4px}.lf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lf input,.lf select,.lf textarea{background:#fff;color:#141518;border-color:#fff}textarea{font:16px Inter,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);width:100%;resize:vertical}.lf .ck{display:flex;gap:8px;align-items:center;font-size:14px}.lf .ck input{width:18px;min-height:18px;height:18px}.lf .note{color:#c9ccd2;margin:0}.b-gold{background:linear-gradient(135deg,#f3d98b,#c9a13b 55%,#9a7420);color:#0c3326;border:0;font-weight:800}.adv{position:relative}.adv .pic{border-radius:14px;overflow:hidden;aspect-ratio:4/3;position:relative}.advc{position:absolute;left:12px;bottom:12px;background:#0c3326ee;border-left:3px solid var(--gold2);padding:8px 12px;border-radius:8px;display:grid}.advc span{font-size:13px;color:#c9ccd2}.srch{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.srch input{max-width:520px;border-color:var(--silver)}@media(max-width:560px){.lf .two{grid-template-columns:1fr}}
 .badge{display:inline-block;background:var(--red);color:#fff;font:800 15px Archivo,sans-serif;padding:4px 10px;border-radius:6px;margin-bottom:12px}
@@ -396,6 +396,7 @@ a.ttl:hover{text-decoration:underline}
   <nav class="nav" id="nav">
     <a href="#utama" data-v="utama">Utama</a>
     <div class="ddw"><button type="button" id="ddb" aria-expanded="false" data-v="stok">Stok kereta ▾</button><div class="dd" id="dd" hidden></div></div>
+    <a href="#motor" data-v="motor">Stok motor</a>
     <a href="#panduan" data-v="panduan">Artikel</a>
     <a href="#tentang" data-v="tentang">Tentang kami</a>
     <a href="#waranti" data-v="waranti">Servis &amp; waranti</a>
@@ -422,6 +423,13 @@ a.ttl:hover{text-decoration:underline}
     <div class="bgrid" id="ctabs" role="tablist" aria-label="Jenama"></div>
     <div class="mgrid" id="models"></div>
     <div class="mmore" id="mmore"></div>
+  </div></div>
+
+  <div class="band" id="katalog-motor" hidden><div class="wrap">
+    <div class="sec-h"><div><h2>Pilih motor anda</h2><p class="mut">Superbike, touring dan scooter recond. Pilih jenama dan model.</p></div><a class="btn b-line" href="#motor">Semua stok motor</a></div>
+    <div class="bgrid" data-mtabs role="tablist" aria-label="Jenama motor"></div>
+    <div class="mgrid" data-mmodels></div>
+    <div class="mmore" data-mmore></div>
   </div></div>
 
   <div class="band dark" id="testimoni"><div class="wrap">
@@ -516,6 +524,18 @@ a.ttl:hover{text-decoration:underline}
   </div></div>
 </section>
 
+<section class="view" id="v-motor" hidden>
+  <div class="band mtop"><div class="wrap"><div class="crumb"><a href="#utama">Utama</a> / Motor</div><h1>Motor <span>Recond</span></h1><p class="mut" id="mt-n"></p></div></div>
+  <div class="band lsb mtl"><div class="wrap"><div class="ls" id="mt-ls"></div><p class="lsu" id="mt-lsu"></p></div></div>
+  <div class="band soft"><div class="wrap">
+    <div class="sec-h"><div><h2>Pilih motor anda</h2><p class="mut">Pilih jenama dan model untuk lihat unit ready dan incoming.</p></div></div>
+    <div class="bgrid" data-mtabs role="tablist" aria-label="Jenama motor"></div>
+    <div class="mgrid" data-mmodels></div>
+    <div class="mmore" data-mmore></div>
+    <div class="pl"><span>Harga dipapar ialah harga motor sahaja, tidak termasuk insurans, cukai jalan dan caj proses.</span><span>Stok perlu disahkan sebelum bayaran.</span></div>
+    <div style="margin-top:20px"><a class="btn b-wa" data-wa="Salam Pidoz, tolong bantu saya pilih motor recond ikut bajet saya."><svg class="wa-ic"><use href="#wa"/></svg>Bantu saya pilih motor</a></div>
+  </div></div>
+</section>
 <section class="view" id="v-kategori" hidden></section>
 <section class="view" id="v-model" hidden></section>
 <section class="view" id="v-cari" hidden></section>
@@ -613,7 +633,8 @@ const CATS=[
  {k:'mini',u:'WN 227',n:'MINI Collection',s:'Sedan',hex:'#1f4fb5',d:'Cooper S, John Cooper Works dan Countryman.'},
  {k:'sedan',u:'SA 2291',n:'Sedan & Hatchback',s:'Sedan',hex:'#b9bdc3',d:'Lexus IS, Civic, BMW 1 Series, Golf R, Levorg.'}
 ];
-let CARS=[];let COV={};
+let CARS=[],MT={date:'',at:'',bk:[0,0],units:[]};let COV={};
+const plD=c=>c&&c.mt?MT.date:PL_DATE;
 const fid=c=>{const m=/folders\/([\w-]+)/.exec(c.l||'');return m?m[1]:''};
 const img=(id,alt)=>id&&/^[\w-]+$/.test(id)?`<img src="https://drive.google.com/thumbnail?id=${id}&sz=w800" loading="lazy" alt="${esc(alt)}" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
 const photo=c=>img(c.cv||COV[fid(c)],title(c));
@@ -642,7 +663,8 @@ const BODY={
 };
 const wheel=(x,y)=>`<circle cx="${x}" cy="${y}" r="23" fill="#0e0f11"/><circle cx="${x}" cy="${y}" r="13" fill="#b9bdc3"/><circle cx="${x}" cy="${y}" r="13" fill="url(#sh)"/><circle cx="${x}" cy="${y}" r="4" fill="#55595f"/>`;
 const carIn=(t,hex,fl)=>{const [b,w,[x1,x2]]=BODY[t]||BODY.MPV;return `<ellipse cx="160" cy="126" rx="150" ry="8" fill="#000" opacity="${fl?'.4':'.14'}"/><path d="${b}" fill="${hex}"/><path d="${b}" fill="url(#sh)"/><path d="${w}" fill="url(#gl)"/><path d="M20,96 L304,96 L304,104 L20,104Z" fill="#000" opacity=".22"/><path d="${w}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><rect x="290" y="74" width="12" height="6" rx="2" fill="#ffe7a8"/>${wheel(x1,104)}${wheel(x2,104)}`};
-const car=(t,hex,fl)=>`<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${carIn(t,hex,fl)}</svg>`;
+const BIKE=hex=>`<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#1b1c1f" stroke-width="7"><circle cx="86" cy="98" r="28"/><circle cx="236" cy="98" r="28"/><path d="M86 98l52-14 62-34 36 48M196 40l22-8" stroke-linecap="round"/></g><path d="M92 62l54-4 22-18q26-6 40 10l-22 34-50 14-22-20z" fill="${hex}"/></svg>`;
+const car=(t,hex,fl)=>t=='Motor'?BIKE(hex):`<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${carIn(t,hex,fl)}</svg>`;
 const inst=(p,dep=.1,r=3,y=9)=>{const L=p*(1-dep);return (L+L*r/100*y)/(y*12)};
 const title=c=>`${c.y} ${c.b} ${c.m}${c.v=='Standard'?'':' '+c.v}`;
 const slug=c=>(c.b+'-'+c.m).toLowerCase().replace(/[^a-z0-9]+/g,'-');
@@ -652,12 +674,12 @@ const minP=l=>{const v=l.map(c=>c.p).filter(Boolean);return v.length?Math.min(..
 const KMs=n=>n==null?'-':KM(n);
 const waLinks=root=>root.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.rel='noopener'});
 
-$('#dd').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('')+'<a href="#katalog"><b>Semua model</b></a>';
-$('#fcats').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('');
+$('#dd').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('')+'<a href="#katalog"><b>Semua model</b></a><a href="#motor"><b>Motor recond</b></a>';
+$('#fcats').innerHTML=CATS.map(c=>`<a href="#kategori-${c.k}">${esc(c.n)}</a>`).join('')+'<a href="#motor">Motor recond</a>';
 const renderCats=()=>{if($('#cats'))$('#cats').innerHTML=CATS.map(c=>{const n=CARS.filter(x=>x.k.includes(c.k)).length;return `<a class="card cat" href="#kategori-${c.k}"><div class="pic">${car(c.s,c.hex)}${(pc=>pc?photo(pc):'')(CARS.find(x=>x.id==c.u&&x.cv)||CARS.find(x=>x.k.includes(c.k)&&x.cv&&x.st=='ready'&&!x.bk))}</div><div class="bd"><b>${esc(c.n)}</b><p>${esc(c.d)}</p><span class="go">${n} unit →</span></div></a>`}).join('');
  const r=CARS.filter(c=>c.st=='ready'&&!c.bk).length,i=CARS.filter(c=>c.st=='incoming'&&!c.bk).length;if($('#hero-n'))$('#hero-n').textContent=`${CARS.length} unit dalam senarai harga ${PL_DATE}: ${r} ready stock, ${i} dalam perjalanan dari Jepun.`;renderHero();renderLive()};
 const renderHero=()=>{
- $('#hlead').innerHTML=`<form class="lf" data-qlead role="search"><h2>Cari model kereta</h2><input name="q" list="hlead-l" placeholder="Taip apa-apa: Alphard SC, 118i, Civic Type R, WN 324" autocomplete="off" aria-label="Model"><datalist id="hlead-l">${SUGG().map(x=>`<option value="${esc(x)}">`).join('')}</datalist><button class="btn b-gold" type="submit">🔍 Cari</button><p class="note" id="hlead-n" hidden></p></form>`;
+ $('#hlead').innerHTML=`<form class="lf" data-qlead role="search"><h2>Cari model kereta</h2><input name="q" list="hlead-l" placeholder="Taip apa-apa: Alphard SC, 118i, Civic Type R, X-ADV" autocomplete="off" aria-label="Model"><datalist id="hlead-l">${SUGG().map(x=>`<option value="${esc(x)}">`).join('')}</datalist><button class="btn b-gold" type="submit">🔍 Cari</button><p class="note" id="hlead-n" hidden></p></form>`;
  $('#hlead form').addEventListener('submit',ev=>{ev.preventDefault();const t=new FormData(ev.target).get('q').trim();if(!t){location.hash='#katalog';return}location.hash='#cari-'+encodeURIComponent(t)});
  if(!$('#hs'))return;
  $('#hchips').innerHTML='<span>Popular:</span>'+MODELS.slice(0,6).map(m=>`<a href="#model-${m.k}">${esc(m.n.replace(/^(Toyota|Honda|Mercedes-Benz|Lexus) /,''))}</a>`).join('');
@@ -722,16 +744,29 @@ $('#shops').innerHTML=SHOPS.map(([n,a,col])=>`<div class="shop"><picture><source
 
 let ctab='Semua',call=false;
 const mcardH=m=>{const r=m.u.filter(c=>c.st=='ready'&&!c.bk).length,i=m.u.filter(c=>c.st=='incoming'&&!c.bk).length,b=m.u.length-r-i;const pc=m.u.find(c=>c.cv||COV[fid(c)]);return `<a class="card" href="#model-${m.k}"><div class="pic">${car(m.s,m.hex)}${pc?photo(pc):''}</div><div class="bd"><b>${esc(m.n)}</b><div class="cnt">${r?`<span>${r} ready</span>`:''}${i?`<span class="i">${i} incoming</span>`:''}${b?`<span class="i" style="background:color-mix(in srgb,#b86e00 18%,transparent)">${b} dibooking</span>`:''}</div><div class="price"><span>Bodyprice dari</span><b>${RM(minP(m.u))}</b></div><span class="go">Lihat stok &amp; spesifikasi →</span></div></a>`};
-const PICK={'toyota-gr-yaris':'WN 41','porsche-911':'EW 611','volkswagen-golf-r':'EW 634','mazda-roadster':'SA 2012'};
+const PICK={'honda-forza-750':'WM 139','honda-x-adv':'SM 119','toyota-gr-yaris':'WN 41','porsche-911':'EW 611','volkswagen-golf-r':'EW 634','mazda-roadster':'SA 2012'};
 const mpick=m=>{const w=c=>(c.st=='ready'&&!c.bk?4:!c.bk?2:0)+(PICK[m.k]===c.id?9:0);return m.u.filter(c=>c.cv||COV[fid(c)]).sort((a,b)=>w(b)-w(a))[0]};
 const mpickH=m=>{const pc=mpick(m),b=m.u[0].b;return `<a class="mc" href="#model-${m.k}"><div class="mp">${pc?photo(pc):car(m.s,m.hex)}</div><div class="mb"><b>${esc(m.n.slice(b.length+1))}</b><span>${esc(b)}</span><i>Lihat ${m.u.length} unit →</i></div></a>`};
 function catalogue(){
- const br={};MODELS.forEach(m=>{const b=m.u[0].b;br[b]=(br[b]||0)+m.u.length});
+ const br={},CM=MODELS.filter(m=>!m.u[0].mt);CM.forEach(m=>{const b=m.u[0].b;br[b]=(br[b]||0)+m.u.length});
  $('#ctabs').innerHTML=['Semua',...Object.keys(br).sort((a,b)=>br[b]-br[a])].map(k=>`<button class="${k==ctab?'on':''}" role="tab" aria-selected="${k==ctab}" type="button" data-ct="${esc(k)}">${esc(k)}</button>`).join('');
- const L=MODELS.filter(m=>ctab=='Semua'||m.u[0].b==ctab),lim=call||L.length<=12?L.length:12;
+ const L=CM.filter(m=>ctab=='Semua'||m.u[0].b==ctab),lim=call||L.length<=12?L.length:12;
  $('#models').innerHTML=L.slice(0,lim).map(mpickH).join('');
  $('#mmore').innerHTML=lim<L.length?`<button type="button" class="btn b-line" data-ct="${esc(ctab)}" data-all="1">Tunjuk semua ${L.length} model</button>`:'';
 }
+
+// MOTOR (31 Dis 2026): data dalam stock-motor.json, unit ada mt:1. Dipapar di homepage (#katalog-motor) dan page #motor.
+let mtab='Semua',mall=false;
+function motorCat(){
+ const M=MODELS.filter(m=>m.u[0].mt),br={};M.forEach(m=>{const b=m.u[0].b;br[b]=(br[b]||0)+m.u.length});
+ $('#katalog-motor').hidden=!M.length;
+ const L=M.filter(m=>mtab=='Semua'||m.u[0].b==mtab);
+ document.querySelectorAll('[data-mtabs]').forEach(e=>e.innerHTML=['Semua',...Object.keys(br).sort((a,b)=>br[b]-br[a])].map(k=>`<button class="${k==mtab?'on':''}" role="tab" aria-selected="${k==mtab}" type="button" data-mb="${esc(k)}">${esc(k)}</button>`).join(''));
+ document.querySelectorAll('[data-mmodels]').forEach(e=>{const home=!!e.closest('#v-utama'),lim=home&&!mall&&L.length>8?8:L.length;
+  e.innerHTML=L.slice(0,lim).map(mpickH).join('')||'<p class="mut">Stok motor sedang dikemas kini. WhatsApp kami untuk stok terkini.</p>';
+  e.parentNode.querySelector('[data-mmore]').innerHTML=lim<L.length?`<button type="button" class="btn b-line" data-mb="${esc(mtab)}" data-all="1">Tunjuk semua ${L.length} model motor</button>`:''});
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-mb]');if(!t)return;mtab=t.dataset.mb;mall=!!t.dataset.all;motorCat()});
 
 const prepH=()=>`<div class="band dark"><div class="wrap"><div class="sec-h"><div><h2>Proses sebelum kereta sampai</h2><p class="mut">Setiap unit lalu 6 langkah ini selepas booking.</p></div><div class="rnav"><button type="button" data-r="prep" data-d="-1" aria-label="Sebelum">‹</button><button type="button" data-r="prep" data-d="1" aria-label="Seterusnya">›</button></div></div><div class="rail" id="prep">${PREP.map(([t,d],i)=>`<div class="step ${i?'':'on'}"><span class="n">Langkah ${i+1} daripada 6</span><b>${t}</b><p>${d}</p></div>`).join('')}</div><div class="prog"><i id="prog"></i></div><div style="margin-top:20px"><a class="btn b-wa" data-wa="Salam, saya berminat dan nak tahu lebih lanjut pasal proses pembelian."><svg class="wa-ic"><use href="#wa"/></svg>Berminat, nak tahu lebih</a></div></div></div>`;
 const bindProg=()=>{const r=$('#prep');if(!r)return;r.addEventListener('scroll',()=>{const f=r.scrollLeft/Math.max(1,r.scrollWidth-r.clientWidth);$('#prog').style.width=(16+84*f)+'%';const i=Math.round(f*5);r.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('on',j==i))},{passive:true})};
@@ -751,11 +786,11 @@ function category(k){
 }
 
 let vt='';
-const unitH=c=>`<article class="card"><a class="pic" href="#kereta-${uslug(c)}" aria-label="Lihat ${esc(title(c))}">${car(c.s,c.hex)}${photo(c)}<div class="tags">${c.bk?'<span class="tag bk">Dibooking</span>':c.st=='incoming'?'<span class="tag in">Incoming</span>':'<span class="tag">Ready</span>'}${c.bk&&c.st=='incoming'?'<span class="tag in">Incoming</span>':''}</div></a><div class="bd"><span class="note">${c.l?`<a href="${esc(c.l)}" title="Lihat gambar">${esc(SID(c))}</a>`:esc(SID(c))}${c.ch?' · '+esc(c.ch):''}${c.g?' · Gred '+esc(c.g):''}</span><a class="ttl" href="#kereta-${uslug(c)}">${esc(title(c))}</a><dl class="kv"><dt>Warna</dt><dd>${esc(c.c)}</dd><dt>Tahun/bulan</dt><dd>${esc(c.ym)}</dd><dt>Mileage</dt><dd>${KMs(c.km)}</dd></dl>${c.f?`<p class="spec">${esc(c.f)}</p>`:''}<div class="price">${c.p?`<b>${RM(c.p)}</b><span>~${RM(c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p))}/bln</span>`:'<b>Hubungi kami</b>'}</div></div><div class="uacts"><a class="btn b-wa" data-wa="${esc(`Salam, saya nak semak harga OTR untuk stok ${SID(c)}, ${title(c)}.`)}">Semak OTR</a><a class="btn b-line" data-wa="${esc(`Salam, stok ${SID(c)}, ${title(c)} masih ada?`)}">Semak status</a><a class="btn b-line full" href="#kereta-${uslug(c)}">Lihat gambar &amp; detail</a></div></article>`;
+const unitH=c=>`<article class="card"><a class="pic" href="#kereta-${uslug(c)}" aria-label="Lihat ${esc(title(c))}">${car(c.s,c.hex)}${photo(c)}<div class="tags">${c.bk?'<span class="tag bk">Dibooking</span>':c.st=='incoming'?'<span class="tag in">Incoming</span>':'<span class="tag">Ready</span>'}${c.bk&&c.st=='incoming'?'<span class="tag in">Incoming</span>':''}</div></a><div class="bd"><span class="note">${c.l?`<a href="${esc(c.l)}" title="Lihat gambar">${esc(SID(c))}</a>`:esc(SID(c))}${c.ch?' · '+esc(c.ch):''}${c.g?' · Gred '+esc(c.g):''}</span><a class="ttl" href="#kereta-${uslug(c)}">${esc(title(c))}</a><dl class="kv"><dt>Warna</dt><dd>${esc(c.c)}</dd><dt>Tahun/bulan</dt><dd>${esc(c.ym)}</dd><dt>Mileage</dt><dd>${KMs(c.km)}</dd></dl>${c.f?`<p class="spec">${esc(c.f)}</p>`:''}<div class="price">${c.p?`<b>${RM(c.p)}</b>${c.mt?'':`<span>~${RM(c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p))}/bln</span>`}`:'<b>Hubungi kami</b>'}</div></div><div class="uacts"><a class="btn b-wa" data-wa="${esc(`Salam, saya nak semak harga OTR untuk stok ${SID(c)}, ${title(c)}.`)}">Semak OTR</a><a class="btn b-line" data-wa="${esc(`Salam, stok ${SID(c)}, ${title(c)} masih ada?`)}">Semak status</a><a class="btn b-line full" href="#kereta-${uslug(c)}">Lihat gambar &amp; detail</a></div></article>`;
 let USORT='y';
 document.addEventListener('click',e=>{const t=e.target.closest('[data-us]');if(!t)return;USORT=t.dataset.us;const h=location.hash.slice(7);const y=scrollY;model(h);scrollTo(0,y)});
 // KEYWORD SEARCH (user 27 Dec): type any words (model, variant, year, stock no, colour); every word must match
-const SUGG=()=>{const o=[];MODELS.forEach(m=>{o.push(m.n);o.push(m.n.replace(/^\S+(?:-\S+)? /,''));[...new Set(m.u.map(c=>c.v))].forEach(v=>{if(v!='Standard')o.push(m.n.replace(/^(Toyota|Honda|Mercedes-Benz|Lexus|BMW|MINI|Porsche|Suzuki|Mazda|Nissan|Jeep|Subaru|Volkswagen|Ferrari|Land Rover) /,'')+' '+v)})});return [...new Set(o)]};
+const SUGG=()=>{const o=[];MODELS.forEach(m=>{o.push(m.n);o.push(m.n.replace(/^\S+(?:-\S+)? /,''));[...new Set(m.u.map(c=>c.v))].forEach(v=>{if(v!='Standard')o.push(m.n.replace(/^(Toyota|Honda|Mercedes-Benz|Lexus|BMW|MINI|Porsche|Suzuki|Mazda|Nissan|Jeep|Subaru|Volkswagen|Ferrari|Land Rover|Harley-Davidson|Ducati|Yamaha) /,'')+' '+v)})});return [...new Set(o)]};
 const kwFind=q=>{const toks=q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);if(!toks.length)return[];
  return CARS.filter(c=>{const core=[c.b,c.m,c.v,c.y,c.ym,c.c,c.s,c.id,SID(c)].join(' ').toLowerCase();const words=core.split(/[^a-z0-9]+/).filter(Boolean),comp=core.replace(/[^a-z0-9]/g,'');
   return toks.every(t=>words.some(w=>w.startsWith(t))||(t.length>=3&&comp.includes(t)))})};
@@ -780,22 +815,22 @@ function model(k){
  if(!m){v.innerHTML='<div class="band"><div class="wrap empty"><h2>Model tidak dijumpai</h2><a class="btn b-red" href="#katalog">Lihat semua model</a></div></div>';return}
  const vs=[...new Set(m.u.map(c=>c.v))];if(!vs.includes(vt))vt='';
  const u=m.u.filter(c=>!vt||c.v==vt);
- const cat=CATS.find(c=>c.k==m.cats[0])||CATS[0];
+ const cat=CATS.find(c=>c.k==m.cats[0])||CATS[0],mt=m.u[0].mt;
  const exp=c=>{const d=new Date(TODAY);d.setDate(d.getDate()+c.bk);return fdate(d)};
  const grp=(id,h,sub,list)=>{if(!list.length)return '';const ys=[...new Set(list.map(c=>c.y))].sort((a,b)=>a-b);const byP=[...list].sort((a,b)=>(a.p||9e9)-(b.p||9e9)||b.y-a.y);return `<div class="grp" id="${id}"><h2>${h} <span>${list.length} unit</span></h2>${sub?`<p class="note">${sub}</p>`:''}${USORT=='p'?`<div class="grid">${byP.map(unitH).join('')}</div>`:ys.map(y=>{const l=byP.filter(c=>c.y==y);return `<details class="yr" open><summary>Tahun ${y} · ${l.length} unit</summary><div class="grid">${l.map(unitH).join('')}</div></details>`}).join('')}</div>`};
  const ready=u.filter(c=>c.st=='ready'&&!c.bk),inc=u.filter(c=>c.st=='incoming'&&!c.bk),bk=u.filter(c=>c.bk);
  const pc=m.u.find(c=>c.cv&&c.st=='ready'&&!c.bk)||m.u.find(c=>c.cv);
- v.innerHTML=`<div class="band mtop"><div class="wrap"><div class="crumb"><a href="#utama">Utama</a> / <a href="#kategori-${cat.k}">${esc(cat.n)}</a> / ${esc(m.n)}</div><h1>${esc(m.n)} <span>Recond</span></h1><p class="mut">${m.u.length} unit${minP(m.u)?` · dari ${RM(minP(m.u))}`:''} · Senarai harga ${PL_DATE}</p></div></div>
+ v.innerHTML=`<div class="band mtop"><div class="wrap"><div class="crumb"><a href="#utama">Utama</a> / ${mt?'<a href="#motor">Motor</a>':`<a href="#kategori-${cat.k}">${esc(cat.n)}</a>`} / ${esc(m.n)}</div><h1>${esc(m.n)} <span>Recond</span></h1><p class="mut">${m.u.length} unit${minP(m.u)?` · dari ${RM(minP(m.u))}`:''} · Senarai harga ${plD(m.u[0])}</p></div></div>
  <div class="band mlist"><div class="wrap">
   <div class="srch"><input id="ms" type="search" placeholder="Cari dalam ${esc(m.n)}: no. stok, varian, warna, tahun…" aria-label="Cari stok" value="${esc(MQ)}"><span id="msn" class="note"></span></div>
   <div class="jump"><a href="#model-${m.k}" data-j="g-ready">Ready stock</a><a href="#model-${m.k}" data-j="g-inc">Incoming stock</a><a href="#model-${m.k}" data-j="g-bk">Semak booking</a></div>
   <div class="usort"><span>Susun ikut:</span><button type="button" class="${USORT=='y'?'on':''}" data-us="y">Tahun (lama → baru), harga murah → mahal</button><button type="button" class="${USORT=='p'?'on':''}" data-us="p">Harga sahaja</button></div><div class="tabs" role="tablist">${['',...vs].map(x=>`<button class="tab ${x==vt?'on':''}" type="button" data-vt="${esc(x)}">${x?esc(x):'Semua varian'} (${x?m.u.filter(c=>c.v==x).length:m.u.length})</button>`).join('')}</div>
-  ${grp('g-ready','Ready stock','',ready)}${grp('g-inc','Incoming stock','Unit dalam perjalanan dari Jepun. Boleh booking awal.',inc)}${grp('g-bk','Sedang dibooking','Unit ini sedang dibooking pelanggan lain. Jika booking tamat, unit dibuka semula. WhatsApp untuk masuk senarai menunggu.',bk)}
+  ${grp('g-ready','Ready stock','',ready)}${grp('g-inc','Incoming stock',mt?'Unit dalam perjalanan. Boleh booking awal.':'Unit dalam perjalanan dari Jepun. Boleh booking awal.',inc)}${grp('g-bk','Sedang dibooking','Unit ini sedang dibooking pelanggan lain. Jika booking tamat, unit dibuka semula. WhatsApp untuk masuk senarai menunggu.',bk)}
   ${!u.length?'<div class="empty">Tiada unit untuk varian ini.</div>':''}
-  <div class="pl"><span>Senarai harga sehingga <b>${PL_DATE}</b></span><span>Harga dipapar ialah bodyprice. Insurans, cukai jalan dan caj proses ditambah untuk harga OTR.</span><span>Stok perlu disahkan sebelum bayaran.</span></div>
+  <div class="pl"><span>Senarai harga sehingga <b>${plD(m.u[0])}</b></span><span>Harga dipapar ialah bodyprice. Insurans, cukai jalan dan caj proses ditambah untuk harga OTR.</span><span>Stok perlu disahkan sebelum bayaran.</span></div>
  </div></div>
- <div class="band soft"><div class="wrap wty"><div><h2>8 Tahun Premium Waranti &amp; 2 Tahun FREE Servis</h2><ul class="ticks"><li>8 tahun premium waranti</li><li>2 tahun servis percuma</li><li>Terma penuh bersama sijil waranti</li></ul></div><div><p class="lead" style="margin:0 0 16px">Ada soalan pasal keadaan unit atau waranti ${esc(m.n)}?</p><a class="btn b-wa" data-wa="Salam, saya ada soalan pasal keadaan dan waranti ${esc(m.n)}."><svg class="wa-ic"><use href="#wa"/></svg>Tanya kami</a></div></div></div>
- ${prepH()}`;
+ ${mt?`<div class="band soft"><div class="wrap"><p class="lead" style="margin:0 0 16px">Ada soalan pasal keadaan unit, waranti atau loan ${esc(m.n)}?</p><a class="btn b-wa" data-wa="Salam Pidoz, saya ada soalan pasal motor ${esc(m.n)}."><svg class="wa-ic"><use href="#wa"/></svg>Tanya kami</a></div></div>`:`<div class="band soft"><div class="wrap wty"><div><h2>8 Tahun Premium Waranti &amp; 2 Tahun FREE Servis</h2><ul class="ticks"><li>8 tahun premium waranti</li><li>2 tahun servis percuma</li><li>Terma penuh bersama sijil waranti</li></ul></div><div><p class="lead" style="margin:0 0 16px">Ada soalan pasal keadaan unit atau waranti ${esc(m.n)}?</p><a class="btn b-wa" data-wa="Salam, saya ada soalan pasal keadaan dan waranti ${esc(m.n)}."><svg class="wa-ic"><use href="#wa"/></svg>Tanya kami</a></div></div></div>
+ ${prepH()}`}`;
  waLinks(v);bindProg();
  hookLead(v);
  const ms=$('#ms'),filt=()=>{MQ=ms.value;const q=MQ.trim().toLowerCase();let n=0;v.querySelectorAll('.grp .card').forEach(c=>{const h=!q||c.textContent.toLowerCase().includes(q);c.hidden=!h;if(h)n++});v.querySelectorAll('.grp details').forEach(d=>{const any=[...d.querySelectorAll('.card')].some(c=>!c.hidden);d.hidden=!any;if(q&&any)d.open=true});v.querySelectorAll('.grp').forEach(g=>g.hidden=![...g.querySelectorAll('.card')].some(c=>!c.hidden));$('#msn').textContent=q?n+' unit dijumpai':''};
@@ -807,16 +842,16 @@ function detail(k){
  if(!c){v.innerHTML='<div class="empty"><h2>Unit tidak dijumpai</h2><p class="mut">Mungkin sudah terjual atau nombor stok berubah.</p><a class="btn b-red" href="#katalog">Lihat stok lain</a></div>';return}
  const m=MODELS.find(x=>x.k==slug(c));const cat=CATS.find(x=>x.k==c.k[0])||CATS[0];
  const render=()=>{
-  let ids=((GAL&&GAL[fid(c)])||[]).filter(x=>/^[\w-]+$/.test(x));
+  let ids=(c.gl||(GAL&&GAL[fid(c)])||[]).filter(x=>/^[\w-]+$/.test(x));
   if(!ids.length&&c.cv)ids=[c.cv];
   const n=ids.length;
   const au=((AUC[fid(c)])||[]).filter(x=>/^[\w-]+$/.test(x));D.au=au;
   const slides=n?ids.map((id,i)=>`<div><img src="${thumb(id,1400)}" alt="${esc(title(c))}, gambar ${i+1}" loading="${i<2?'eager':'lazy'}" referrerpolicy="no-referrer" data-gf="${i}"></div>`).join(''):`<div>${car(c.s,c.hex,1)}</div>`;
   const feats=(c.f||'').split(/,\s*/).map(x=>x.trim()).filter(Boolean);
   const others=m?m.u.filter(x=>x!==c&&!x.bk).slice(0,3):[];
-  const st=c.bk?'Sedang dibooking':c.st=='incoming'?'Incoming, dalam perjalanan dari Jepun':'Ready stock';
-  const mon=c.p?(c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p)):0;
-  v.innerHTML=`<div class="crumb"><a href="#utama">Utama</a> / <a href="#kategori-${cat.k}">${esc(cat.n)}</a> / ${m?`<a href="#model-${m.k}">${esc(m.n)}</a> / `:''}${esc(SID(c))}</div>
+  const st=c.bk?'Sedang dibooking':c.st=='incoming'?c.mt?'Incoming, dalam perjalanan':'Incoming, dalam perjalanan dari Jepun':'Ready stock';
+  const mon=c.p&&!c.mt?(c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p)):0;
+  v.innerHTML=`<div class="crumb"><a href="#utama">Utama</a> / ${c.mt?'<a href="#motor">Motor</a>':`<a href="#kategori-${cat.k}">${esc(cat.n)}</a>`} / ${m?`<a href="#model-${m.k}">${esc(m.n)}</a> / `:''}${esc(SID(c))}</div>
   <div class="ucw"><article class="uc">
    <header class="uch"><img src="img/logo-fidoz.png" alt="Pidoz Recond Car" width="640" height="212"><span class="ucs">Stok ${esc(SID(c))}</span></header>
    <div class="ucb">
@@ -827,10 +862,10 @@ function detail(k){
      <div class="ucp"><small>Harga jualan</small><b>${c.p?RM(c.p):'Hubungi kami'}</b></div></div>
     ${mon?`<p class="ucm">Anggaran bulanan · ${RM(mon)} / bulan</p>`:''}
     ${n>1?`<div class="thumbs" id="th">${ids.map((id,i)=>`<button type="button" data-gi="${i}" class="${i?'':'on'}" aria-label="Gambar ${i+1}"><img src="${thumb(id,200)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>`:''}
-    ${!n?'<p class="note">Gambar unit ini belum ada. WhatsApp kami untuk minta gambar.</p>':GAL?'':'<p class="note">Memuatkan semua gambar…</p>'}
+    ${!n?'<p class="note">Gambar unit ini belum ada. WhatsApp kami untuk minta gambar.</p>':GAL||c.gl?'':'<p class="note">Memuatkan semua gambar…</p>'}
     <div class="uck"><div><b>${esc(c.ym||String(c.y))}</b><span>Tahun</span></div><div><b>${c.km!=null?KMs(c.km):'-'}</b><span>Mileage</span></div><div><b>${esc(c.g||'Semak')}</b><span>Gred</span></div></div>
     <p class="ucf">${esc([c.c&&c.c!='-'?c.c.toUpperCase():'',c.f||''].filter(Boolean).join(' · '))}</p>
-    <p class="note" style="margin:0">${c.bk?'Sedang dibooking':c.st=='incoming'?'Incoming, dalam perjalanan dari Jepun':'Ready stock'} · Harga dan status tertakluk kepada pengesahan.</p>
+    <p class="note" style="margin:0">${c.bk?'Sedang dibooking':c.st=='incoming'?c.mt?'Incoming, dalam perjalanan':'Incoming, dalam perjalanan dari Jepun':'Ready stock'} · Harga dan status tertakluk kepada pengesahan.</p>
    </div>
    <footer class="ucft"><a data-wa="${esc(`Salam Pidoz, saya berminat dengan ${SID(c)}, ${title(c)}.`)}">WhatsApp <u>012-684 2677</u></a><span>pidozrecondcar.com</span></footer>
   </article>
@@ -839,7 +874,7 @@ function detail(k){
    ${finPanel(c)?`<button class="btn b-gold" type="button" id="otrb" aria-expanded="false" aria-controls="otrw">Semak harga OTR &amp; Ansuran ▾</button><div id="otrw" hidden>${finPanel(c)}</div>`:''}
    ${au.length?`<button class="btn b-line" type="button" data-au="0">📄 Lihat auction report (${au.length})</button>`:''}
    ${sharePanel(c)}
-   <p class="note" style="margin:0">8 Tahun Premium Waranti &amp; 2 Tahun FREE Servis.</p>
+   <p class="note" style="margin:0">${c.mt?'WhatsApp kami untuk harga OTR, waranti dan pembiayaan motor.':'8 Tahun Premium Waranti &amp; 2 Tahun FREE Servis.'}</p>
   </div></div>
   ${others.length?`<h2 style="margin:40px 0 16px">${esc(m.n)} lain dalam stok</h2><div class="grid">${others.map(unitH).join('')}</div>`:''}`;
   waLinks(v);
@@ -850,7 +885,7 @@ function detail(k){
   D.ids=ids;D.title=title(c);
  };
  render();
- if(!GAL)loadGal().then(()=>{if(location.hash=='#kereta-'+k)render()});
+ if(!GAL&&!c.gl)loadGal().then(()=>{if(location.hash=='#kereta-'+k)render()});
 }
 const FIN={rate:2.25,fee:3000};
 const rtax=(cc,sal)=>{const T=sal?[[1000,20,0],[1200,55,0],[1400,70,0],[1600,90,0],[1800,200,.4,1600],[2000,280,.5,1800],[2500,380,1,2000],[3000,880,2.5,2500],[1e9,2130,4.5,3000]]:[[1000,20,0],[1200,85,0],[1400,100,0],[1600,120,0],[1800,300,.3,1600],[2000,360,.4,1800],[2500,440,.8,2000],[3000,840,1.6,2500],[1e9,1640,1.6,3000]];const b=T.find(x=>cc<=x[0]);return +(b[1]+(b[2]?b[2]*(cc-b[3]):0)).toFixed(2)};
@@ -900,7 +935,7 @@ async function posterMake(c){
  const rr=(a,b,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)};
  const cover=(im,dx,dy,dw,dh,r)=>{x.save();rr(dx,dy,dw,dh,r);x.clip();if(im){const s=Math.max(dw/im.naturalWidth,dh/im.naturalHeight),sw=dw/s,sh=dh/s;x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,dx,dy,dw,dh)}else{x.fillStyle='#2a2d33';x.fillRect(dx,dy,dw,dh)}x.restore()};
  const fit=(t,font,z,max)=>{x.font=font.replace('Z',z);while(z>16&&x.measureText(t).width>max){z-=2;x.font=font.replace('Z',z)}return z};
- const cvId=c.cv||COV[fid(c)];const ids=[cvId,...(((GAL&&GAL[fid(c)])||[]).filter(i=>i!=cvId).slice(0,5))].filter(Boolean);
+ const cvId=c.cv||COV[fid(c)];const ids=[cvId,...((c.gl||(GAL&&GAL[fid(c)])||[]).filter(i=>i!=cvId).slice(0,5))].filter(Boolean);
  const [logo,...ph]=await Promise.all([imgLoad('img/logo-fidoz.png').catch(()=>null),...ids.map(imgDrive)]);
  // page
  x.fillStyle=lg(0,0,0,H,[[0,'#ffffff'],[1,'#f3f0e7']]);x.fillRect(0,0,W,H);
@@ -921,7 +956,7 @@ async function posterMake(c){
  x.fillStyle=DARK;rr(px,py+10,pw,ph2,18);x.fill();x.fillStyle=lg(px,py,px+pw,py+ph2,GOLD);rr(px,py,pw,ph2,18);x.fill();x.lineWidth=5;x.strokeStyle=DARK;x.stroke();
  x.fillStyle=DARK;x.font='700 26px Inter';x.fillText('Harga jualan',px+24,py+40);x.font='900 60px Archivo';x.fillText(pr,px+24,py+102);
  // monthly
- let y=PY+PH+92;if(c.p){const mon=c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p);x.font='800 30px Inter';x.fillStyle=DARK;x.fillText(('Anggaran bulanan · '+RM(mon)+' / bulan').toUpperCase(),40,y)}
+ let y=PY+PH+92;if(c.p&&!c.mt){const mon=c.cc?finCalc({body:c.p,cc:c.cc,sal:c.sal}).monthly:inst(c.p);x.font='800 30px Inter';x.fillStyle=DARK;x.fillText(('Anggaran bulanan · '+RM(mon)+' / bulan').toUpperCase(),40,y)}
  // thumbs
  y+=26;const tn=6,g=12,tw2=(W-80-g*(tn-1))/tn,th=104;
  for(let i=0;i<tn;i++){const im=ph[i];if(!im&&i)continue;const tx=40+i*(tw2+g);cover(im,tx,y,tw2,th,12);x.lineWidth=i?2:5;x.strokeStyle=i?'#c0c5cc':'#b08a2c';rr(tx,y,tw2,th,12);x.stroke()}
@@ -1004,11 +1039,12 @@ async function quotePdf(c,f,who){
  objs.forEach((o,i)=>{off.push(len());if(typeof o=='string')parts.push(`${i+1} 0 obj\n${o}\nendobj\n`);else if(o.img)parts.push(`${i+1} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${o.img.w} /Height ${o.img.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${o.img.d.length} >>\nstream\n`+o.img.d+'\nendstream\nendobj\n');else parts.push(`${i+1} 0 obj\n<< /Length ${o.stream.length} >>\nstream\n${o.stream}\nendstream\nendobj\n`)});
  const xo=len();parts.push(`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${xo}\n%%EOF`);
  const all=parts.join('');const u8=new Uint8Array(all.length);for(let i=0;i<all.length;i++)u8[i]=all.charCodeAt(i)&255;return new Blob([u8],{type:'application/pdf'})}
-const renderLive=()=>{const el=$('#ls');if(!el)return;const R=CARS.filter(c=>c.st=='ready'&&!c.bk).length,I=CARS.filter(c=>c.st=='incoming'&&!c.bk).length,BR=BK_LIVE[0],BI=BK_LIVE[1],B=BR+BI,T=(R+I+B)||1,pc=x=>Math.round(x*100/T)+'%';
+const live=(el,lsu,U,BK,at)=>{if(!el)return;const R=U.filter(c=>c.st=='ready'&&!c.bk).length,I=U.filter(c=>c.st=='incoming'&&!c.bk).length,BR=BK[0],BI=BK[1],B=BR+BI,T=(R+I+B)||1,pc=x=>Math.round(x*100/T)+'%';
  const card=(cl,ic,n,k,s,x)=>`<div class="lsc"><div class="lt"><span class="ic">${ic}</span><span class="pc ${cl}">${pc(n)}</span></div><div class="n ${cl}">${n}</div><div class="k">${k}</div><div class="bar ${cl}"><i style="width:${pc(n)}"></i></div>${x||`<div class="s">${s}</div>`}</div>`;
  const sp=(a,b,cl)=>`<div class="sp"><div><small>READY</small><b class="${cl}">${a}</b></div><div><small>INCOMING</small><b class="${cl}">${b}</b></div></div>`;
  el.innerHTML=card('c-r','✅',R+I,'Unit available','',sp(R,I,'c-r'))+card('c-b','📅',B,'Booking','',sp(BR,BI,'c-b'));
- $('#lsu').innerHTML=`<span class="lv">LIVE</span>Senarai harga dikemas kini <b>${PL_AT||PL_DATE}</b>`};
+ lsu.innerHTML=`<span class="lv">LIVE</span>Senarai harga dikemas kini <b>${at}</b>`};
+const renderLive=()=>{live($('#ls'),$('#lsu'),CARS.filter(c=>!c.mt),BK_LIVE,PL_AT||PL_DATE);live($('#mt-ls'),$('#mt-lsu'),MT.units,MT.bk,MT.at||MT.date);const M=MODELS.filter(m=>m.u[0].mt);$('#mt-n').textContent=`${MT.units.length} unit · ${M.length} model · dari ${RM(minP(MT.units))}`};
 const leadF=(m,h)=>`<form class="lf" data-lead autocomplete="on">${m?`<span class="badge">${esc(m.n.toUpperCase())} · ${m.u.length} UNIT</span>`:''}${h||`<h1>Pidoz bantu pilih ${esc(m.n)} anda</h1>`}<div class="two"><input name="n" placeholder="Nama anda" required autocomplete="name" aria-label="Nama anda"><input name="p" type="tel" placeholder="No. WhatsApp" required autocomplete="tel" aria-label="No. WhatsApp"></div><select name="m" aria-label="Model">${m?'':'<option value="">Pilih model (pilihan)</option>'}${MODELS.map(x=>`<option ${m&&x.k==m.k?'selected':''}>${esc(x.n)}</option>`).join('')}</select><textarea name="c" rows="2" placeholder="Bajet, varian, warna atau soalan (pilihan)" aria-label="Komen"></textarea><label class="ck"><input type="checkbox" name="ok" required> Saya setuju dihubungi melalui WhatsApp.</label><button class="btn b-gold" type="submit">Hantar pertanyaan →</button><p class="note">${m?`Bodyprice dari ${RM(minP(m.u))}. `:''}Butang ini buka WhatsApp dengan maklumat anda siap ditaip.</p></form>`;
 const hookLead=root=>root.querySelectorAll('form[data-lead]').forEach(fm=>{fm.querySelectorAll('input,textarea,select').forEach(e=>{if(LF[e.name]!==undefined){if(e.type=='checkbox')e.checked=LF[e.name];else if(e.name!='m')e.value=LF[e.name]}e.addEventListener('input',()=>LF[e.name]=e.type=='checkbox'?e.checked:e.value)});fm.addEventListener('submit',ev=>{ev.preventDefault();const f=new FormData(fm);const t=`Salam Pidoz, saya ${f.get('n')} (${f.get('p')}).`+(f.get('m')?` Saya berminat ${f.get('m')}.`:' Saya nak tanya pasal kereta recond.')+(f.get('c')?` ${f.get('c')}`:'');window.open(wa(t),'_blank','noopener')})});
 const D={ids:[],title:'',au:[]};let MQ='';const LF={};
@@ -1061,12 +1097,14 @@ function route(){
  const h=location.hash.slice(1)||'utama';
  const anc=HOMEANCH.includes(h);
  const pre=['kategori','model','artikel','kereta','cari'].find(p=>h.startsWith(p+'-'));
- const v=pre||(anc?'utama':(['utama','panduan','tentang','kalkulator'].includes(h)?h:'utama'));
+ const v=pre||(anc?'utama':(['utama','motor','panduan','tentang','kalkulator'].includes(h)?h:'utama'));
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!='v-'+v);
- const navv=anc&&h!='katalog'?h:(v=='kategori'||v=='model'||v=='kereta'||v=='cari'||h=='katalog')?'stok':v=='artikel'?'panduan':v;
+ const isM=(v=='model'&&(MODELS.find(x=>x.k==h.slice(6))||{u:[{}]}).u[0].mt)||(v=='kereta'&&(CARS.find(x=>uslug(x)==h.slice(7))||{}).mt);
+ const navv=isM?'motor':anc&&h!='katalog'?h:(v=='kategori'||v=='model'||v=='kereta'||v=='cari'||h=='katalog')?'stok':v=='artikel'?'panduan':v;
  document.querySelectorAll('#nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v==navv));
  $('#dd').hidden=true;$('#ddb').setAttribute('aria-expanded','false');$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
  if(v=='utama')catalogue();
+ if(v=='utama'||v=='motor')motorCat();
  if(v=='kategori')category(h.slice(9));
  if(v=='model'){vt='';model(h.slice(6))}
  if(v=='artikel')article(h.slice(8));
@@ -1096,7 +1134,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#dd').hidden=true
  const r=e.target.closest&&e.target.closest('.rail');if(r&&(e.key=='ArrowRight'||e.key=='ArrowLeft'))r.scrollBy({left:(e.key=='ArrowRight'?1:-1)*280,behavior:'smooth'})});
 waLinks(document);
 addEventListener('hashchange',route);
-fetch('stock.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CARS=d;buildModels();renderCats();route();if(PHOTO_API)fetch(PHOTO_API).then(r=>r.json()).then(j=>{COV=j||{};route()}).catch(()=>{})}).catch(()=>{$('#hero-n').textContent='Stok tidak dapat dimuatkan. Sila muat semula page.';route()});
+Promise.all([fetch('stock.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('stock-motor.json').then(r=>r.ok?r.json():MT).catch(()=>MT)]).then(([d,mo])=>{MT=mo;CARS=d.concat(MT.units);buildModels();renderCats();route();if(PHOTO_API)fetch(PHOTO_API).then(r=>r.json()).then(j=>{COV=j||{};route()}).catch(()=>{})}).catch(()=>{if($('#hero-n'))$('#hero-n').textContent='Stok tidak dapat dimuatkan. Sila muat semula page.';route()});
 }
 </script>
 </body>
